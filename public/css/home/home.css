@@ -1,0 +1,209 @@
+article {
+    width:100%;
+    margin-top:125px;
+    margin-bottom:125px;
+}
+a:hover{
+    text-decoration: none;
+}
+.article_wrap{
+    width:1400px;
+    height:500px;
+    margin: 0 auto;
+    margin-bottom:150px;
+}
+.article_wrap .line{
+    width:40px;
+    height: 20px;
+    border-top: 2px solid #e2cbb3;
+    margin-left:10px;
+}
+.article_wrap h2{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    margin-left:10px;
+    margin-bottom:5px;
+    font-size:1.9em;
+}
+.article_wrap .word{    
+    margin-left:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #888888;
+    margin-bottom:30px;
+}
+.new_bread_item_wrap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.new_bread_item{
+    float:left;
+    cursor: pointer;
+    margin-right:20px;    
+    position: relative;
+    
+}
+.new_bread_item:last-child{
+    margin-right: 0px;
+}
+.new_bread_item img{
+    width:330px;
+    height:330px;
+}
+.new_bread_item:hover .box{
+    display: flex;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+.new_bread_item .name{
+    margin-top:20px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+}
+
+.new_bread_item .price{
+    margin-top:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+    font-size:1.2em;
+    font-weight: 600;
+}
+.box{
+    width:330px;
+    height:50px;
+    background-color: rgba(1,1,1, 0.4);
+    position: absolute;
+    bottom:86px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+}
+.box p {
+    display: inline-block;
+    cursor: pointer;    
+    font-weight: 400;
+    line-height: 50px;
+    width:20%;
+    text-align: center;
+}
+.box p a:hover{
+    border-bottom: 1px solid #fff;    
+}
+
+.box p a{
+    color:#fff;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-bottom 0.3s ease; 
+}
+
+.article_wrap2{
+    width:1400px;
+    height:1000px;
+    margin: 0 auto;
+    margin-bottom:150px;
+}
+.article_wrap2 .line{
+    width:40px;
+    height: 20px;
+    border-top: 2px solid #e2cbb3;
+    margin-left:10px;
+}
+.article_wrap2 h2{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-weight: 400;
+    margin-left:10px;
+    margin-bottom:5px;
+    font-size:1.9em;
+}
+.article_wrap2 .word{    
+    margin-left:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #888888;
+    margin-bottom:30px;
+}
+.best_bread_item_wrap{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.best_bread_item{
+    float:left;
+    cursor: pointer;
+    margin-right:20px;    
+    position: relative;
+    margin-bottom: 40px;
+    
+}
+.best_bread_item:nth-child(4n){
+    margin-right: 0px;
+}
+.best_bread_item img{
+    width:330px;
+    height:330px;
+}
+.best_bread_item:hover .box{
+    display: flex;
+    opacity: 1;
+    transition: opacity 0.5s ease;
+}
+.best_bread_item .name{
+    margin-top:20px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+}
+
+.best_bread_item .price{
+    margin-top:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+    font-size:1.2em;
+    font-weight: 600;
+}
+.article_wrap3 {
+    height: 700px;
+    width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+    position: relative;
+    top:-30px;
+}
+
+.video video {
+    max-width: 1000px;
+    width: 100%;
+    height: auto;
+    margin-top:120px;
+}
+
+.ground{
+    width:50%;
+    height:500px;
+    background-color: #dbbfa4;
+    position: absolute;
+    z-index: 10;
+    left:0%;
+}
+.text{
+    width:1400px;
+    margin: 0 auto;
+}
+.text h2{
+    text-align: center;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+    font-size:1.8em;
+    font-weight: 400;
+    margin-bottom:15px;
+}
+.text p{
+    text-align: center;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #777
+}

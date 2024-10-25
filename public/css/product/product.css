@@ -1,0 +1,80 @@
+article {
+    width:100%;
+    margin-top:205px;
+    margin-bottom:125px;
+}
+a:hover{
+    text-decoration: none;
+}
+.article_wrap{
+    width:1400px;
+    height:auto;
+    margin: 0 auto;
+    margin-bottom:150px;
+}
+
+.product_container {
+    display: flex;
+    gap: 20px; /* 이미지와 제품 정보를 구분하는 간격 */
+    align-items: flex-start; /* 요소를 상단에 맞춰 정렬 */
+}
+
+.img {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left:80px;
+    margin-right:100px;
+}
+
+.thum_main {
+    width: 580px;
+    height: 580px;
+    margin-bottom: 10px;
+}
+
+.thum_wrap {
+    display: flex;
+}
+
+.thum {
+    width: 112px;
+    height: 112px;
+    cursor: pointer;
+    margin-right:5px;
+}
+.thum:nth-child(5){
+    margin-right: 0;
+}
+.product_info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;    
+    margin-top:20px;
+}
+.product_info h1{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    font-size:1.5em;
+    margin-bottom:20px;
+}
+.product_info p{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    line-height: 40px;
+}
+.product_info p:nth-of-type(2){
+    font-weight: bold;
+}
+.product_info p:last-child{
+    margin-top:30px;
+}
+.product_info p span{
+    width:150px;
+    display: inline-block;
+}
+
+.detail_img{
+    width:1400px;
+    margin: 0 auto;
+}
+

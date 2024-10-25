@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href="/css/home/home.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <%- include('../include/mainimg.ejs') %>
+    <article>
+        
+        <div class="article_wrap">
+            <p class="line"> </p>
+            <h2>New Product</h2>
+            <p class="word">새로 입고된 상품들을 알아보세요.</p>
+            <div class="new_bread_item_wrap">
+                <% 
+                    let sortedBreads = breads.sort((a, b) => new Date(b.B_REG_DATE) - new Date(a.B_REG_DATE)).slice(0, 4);
+                %>
+                <% sortedBreads.forEach(function(bread) { %>
+                    <div class="new_bread_item">                   
+                        <a href="/product/?no=<%= bread.B_NO %>"><img src="<%= bread.B_IMG_NAME1 %>"></a>    
+                        <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
+                        <div class="box">
+                            <p><a href="#none">WISH</a></p>
+                            <p><a href="none">ADD</a></p>
+                        </div>
+                        <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
+                        <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                    </div>
+                <% }); %>
+            </div>         
+        </div>
+        <div class="article_wrap2">
+            <p class="line"> </p>
+            <h2>Best Product</h2>
+            <p class="word">최고 인기 제품, 지금 확인해보세요</p>
+            <div class="best_bread_item_wrap">
+                <% 
+                    
+                    let rankedBreads = breads.sort((a, b) => b.B_RANK - a.B_RANK).slice(0, 8);
+                %>
+                <% rankedBreads.forEach(function(bread) { %>
+                    <div class="best_bread_item">
+                        <a href="#none"><img src="<%= bread.B_IMG_NAME1 %>"></a>
+                        <div class="box">
+                            <p><a href="#none">WISH</a></p>
+                            <p><a href="#none">ADD</a></p>
+                        </div>
+                        <a href="#none"><p class="name"><%= bread.B_NAME %></p></a>
+                        <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                    </div>
+                <% }); %>
+            </div>                     
+        </div>
+        <div class="ground">
+            
+        </div>
+        <div class="article_wrap3">
+            <div class="video">
+                <video src="/img/intro.mp4" autoplay muted loop></video>
+            </div>
+        </div>
+        <div class="text">
+            <h2>풍미와 정성이 어우러진 고품격 베이커리</h2>
+            <p>신선한 재료로 매일 구워낸 정성 가득한 풍부한 맛과 향을 즐겨보세요!</p>
+        </div>
+    </article>
+
+    
+    
+
+    <%- include('../include/footer.ejs') %>
+
+    
+</body>
+</html>

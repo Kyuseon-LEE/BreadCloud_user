@@ -1,7 +1,11 @@
 const router = require("express").Router();
+const homeService = require('../lib/home/homeService');
 
 router.get("/", (req, res) => {
-   res.render("home");
+   homeService.home(req, res);
+});
+router.get("/product", (req, res) => {
+   homeService.product(req, res);
 });
 
 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href="/css/category/category.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        
+        <div class="article_wrap2">
+            <h1>CAKE</h1>
+            <p class="line"> </p>
+            <h2>Cake</h2>
+            <p class="word">우아한 디자인과 깊은 맛이 어우러진 특별한 케이크를 만나보세요.</p>
+            <div class="best_bread_item_wrap">
+                <%                     
+                    let Breads = breads.filter(bread => bread.B_CATEGORY === "2");
+                %>
+                <% Breads.forEach(function(bread) { %>
+                    <div class="best_bread_item">
+                        <a href="/product/?no=<%= bread.B_NO %>"><img src="<%= bread.B_IMG_NAME1 %>"></a>
+                        <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
+                        <div class="box">
+                            <p><a href="#none">WISH</a></p>
+                            <p><a href="#none">ADD</a></p>
+                        </div>
+                        <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
+                        <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                    </div>
+                <% }); %>
+            </div>                     
+        </div>
+        
+    </article>  
+    
+
+    <%- include('../include/footer.ejs') %>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const itemWrap = document.querySelector(".best_bread_item_wrap");
+            const items = itemWrap.querySelectorAll(".best_bread_item");
+    
+            if (items.length % 4 !== 0) {
+                itemWrap.classList.add("left-align-last-row");
+            }
+        });
+    </script>
+
+    
+</body>
+</html>

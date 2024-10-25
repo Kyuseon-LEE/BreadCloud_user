@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href="/css/product/product.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        
+        <div class="article_wrap">
+            <% if (breads && breads.length > 0) { %>
+            <% const selectedBread = breads[0]; %>
+            <div class="product_container">
+                <div class="img">
+                    <% if (selectedBread.B_IMG_NAME1) { %>
+                        <img class="thum_main" src="<%= selectedBread.B_IMG_NAME1 %>" alt="<%= selectedBread.B_NAME %>">
+                    <% } %>
+                    <div class="thum_wrap">
+                        <% if (selectedBread.B_IMG_NAME2) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME2 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                        <% if (selectedBread.B_IMG_NAME3) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME3 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                        <% if (selectedBread.B_IMG_NAME4) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME4 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                        <% if (selectedBread.B_IMG_NAME5) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME5 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                        <% if (selectedBread.B_IMG_NAME6) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME6 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                        <% if (selectedBread.B_IMG_NAME7) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME7 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                        <% if (selectedBread.B_IMG_NAME8) { %>
+                            <img class="thum" src="<%= selectedBread.B_IMG_NAME8 %>" alt="<%= selectedBread.B_NAME %>">
+                        <% } %>
+                    </div>
+                </div>
+                <div class="product_info">
+                    <h1><%= selectedBread.B_NAME %></h1>
+                    <p><span>상품정보 </span>냠냠</p>
+                    <p><span>판매가 </span><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                    <p><span>국내·해외배송 </span>국내배송</p>
+                    <p><span>배송방법 </span>택배</p>
+                    <p><span>배송비 </span>2,500원(20,000원 이상 구매 시 무료)</p>
+                    
+                    <p>최소주문수량 1개 이상</p>
+                </div>
+            </div>
+              
+
+                            <% } else { %>
+                                <p>상품 정보를 불러올 수 없습니다.</p>
+                            <% } %>
+                    
+        </div>
+        
+    </article>    
+    
+
+<%- include('../include/footer.ejs') %>
+
+    
+</body>
+</html>
