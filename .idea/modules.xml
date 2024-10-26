@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/../breadcloud.iml" filepath="$PROJECT_DIR$/../breadcloud.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/BreadCloud.iml" filepath="$PROJECT_DIR$/.idea/BreadCloud.iml" />
     </modules>
   </component>
 </project>
