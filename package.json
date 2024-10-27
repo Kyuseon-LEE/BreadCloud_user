@@ -2,17 +2,20 @@
   "name": "breadcloud",
   "version": "0.0.0",
   "private": true,
-  "scripts": {},
+  "scripts": {
+    "dev": "pm2 start ecosystem.config.js --env dev --watch",
+    "local": "pm2 start ecosystem.config.js --env local --watch",
+    "prod": "pm2 start ecosystem.config.js --env prod --watch"
+  },
   "dependencies": {
     "bcrypt": "^5.1.1",
     "compression": "^1.7.4",
     "cookie-parser": "~1.4.4",
-    "csv-parser": "^3.0.0",
+    "dotenv": "^16.4.5",
     "ejs": "3.1.10",
     "express": "5.0.0",
     "express-session": "^1.18.1",
     "http-errors": "~1.6.3",
-    "init": "^0.1.2",
     "memorystore": "^1.6.7",
     "mysql2": "^3.11.3",
     "passport": "^0.7.0",

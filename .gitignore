@@ -1,2 +1,5 @@
 /lib/db/dbs.js
 /node_modules/
+/config/.env.dev
+/config/.env.prod
+/config/.env.local

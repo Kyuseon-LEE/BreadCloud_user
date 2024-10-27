@@ -4,7 +4,7 @@ const cookieParser = require('cookie-parser');
 const app = express();
 const homeRouter = require('./routes/homeRouter');
 const listRouter = require('./routes/listRouter');
-const membersRouter = require('./routes/memberRouter');
+const memberRouter = require('./routes/memberRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -36,6 +36,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', homeRouter);
 app.use('/category', listRouter)
 
-// app.use('/member', memberRouter);
+app.use('/member', memberRouter);
 
 app.listen(3000);

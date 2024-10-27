@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="/css/member/login_form.css" rel="stylesheet" type="text/css">
+    <script src="/js/member/login_form.js"></script>
+</head>
+<body>
+    
+    <%- include('../include/header.ejs')%>
+    <%- include('../include/nav.ejs')%>
+
+    <article>
+        <div class="article_wrap">
+            <div class="title">
+                <h4>로그인</h4>
+            </div>
+            <div class="content">
+                <form action="/member/login_confirm" name="login_form" method="post">
+                    <input type="text" name="m_id" placeholder="아이디"><br>
+                    <input type="password" name="m_pw" placeholder="비밀번호"><br>
+                    <input type="button" value="로그인" onclick="loginForm();">  
+                    <input type="reset" value="초기화">
+                </form>
+            </div>
+            <div class="signup_title">
+                <h4>아직 회원이 아니신가요?</h4>
+                <h3>지금 회원가입을 하시고<br> 다양한 혜택을 즐겨보세요!</h3>
+                <a href="/member/signup_form">회원가입</a>
+            </div>
+            <div class="sns_title">
+                <h4>SNS 로그인</h4>
+                <a href="#none">구글 로그인</a>
+                <a href="#none">카카오 로그인</a>
+            </div>
+        </div>
+    </article>
+
+    <%- include('../include/footer.ejs')%>
+    
+</body>
+</html>

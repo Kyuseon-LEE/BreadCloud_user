@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title><script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="/css/member/signup_form.css" rel="stylesheet" type="text/css">
+    <script src="/js/member/signup_form.js"></script>
+</head>
+<body>
+    
+    <%- include('../include/header.ejs')%>
+    <%- include('../include/nav.ejs')%>
+
+    <article>
+        <div class="article_wrap">
+            <div class="title">
+                <h4>회원가입</h4>
+            </div>
+            <div class="content">
+                <!-- <form action="/member/id_confirm" name="signup_form" method="post" enctype="multipart/form-data"> -->
+                <form action="/member/id_confirm" name="signup_form" method="post">
+                    <table class="signupForm_table">
+                        <tr>
+                            <td>아이디</td>
+                            <td><input type="text" class="id_confirm" id="m_id" name="m_id" placeholder="아이디를 입력하세요"></td>
+                        </tr>
+                        <tr>
+                            <td>비밀번호</td>
+                            <td><input type="password" id="m_pw" name="m_pw" placeholder="비밀번호를 입력하세요"></td>
+                        </tr>
+                        <tr>
+                            <td>비밀번호 확인</td>
+                            <td><input type="password" id="m_pw_again" name="m_pw_again" placeholder="비밀번호를 한번 더 입력하세요"></td>
+                        </tr>
+                        <tr>
+                            <td>이메일</td>
+                            <td><input type="text" id="m_mail" name="m_mail" placeholder="이메일을 입력하세요"></td>
+                        </tr>
+                        <tr>
+                            <td>휴대전화</td>
+                            <td><input type="text" id="m_phone" name="m_phone" placeholder="전화번호를 입력하세요"></td>
+                        </tr>
+                    </table>
+                    <input type="button" value="회원가입" onclick="signupForm();">
+                    <input type="reset" value="초기화">
+                    <!-- <input type="text" class="id_confirm" id="m_id" name="m_id" placeholder="아이디"><br>
+                    <div id="mIdDivResult"></div><br>
+                    <input type="password" id="m_pw" name="m_pw" placeholder="비밀번호"><br>
+                    <div id="mPwDivResult"></div><br>
+                    <input type="password" id="m_pw_again" name="m_pw_again" placeholder="비밀번호 한번 더 입력하세요"><br>
+                    <div id="mPwAgainDivResult"></div><br>
+                    <input type="text" id="m_mail" name="m_mail" placeholder="이메일"><br>
+                    <div id="mMailDivResult"></div><br>
+                    <input type="text" id="m_phone" name="m_phone" placeholder="휴대폰 번호"><br> 
+                    <div id="mPhoneDivResult"></div><br>
+                    <input type="file" id="m_profile_thum"><br> 
+                    <input type="button" value="회원가입" onclick="signupForm();">  
+                    <input type="reset" value="초기화"> -->
+                </form>
+            </div>
+        </div>
+    </article>
+
+    <%- include('../include/footer.ejs')%>
+    
+</body>
+</html>
