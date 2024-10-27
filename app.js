@@ -9,6 +9,7 @@ const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
 const {passportConfigure} = require('./config/passportConfigure');
+const axios = require('axios');
 
 // session
 const maxAge = 1000 * 60 * 30;
