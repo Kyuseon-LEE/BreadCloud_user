@@ -1,9 +1,3 @@
-// const router = require("express").Router();
-
-
-
-// module.exports = router;
-
 const router = require("express").Router();
 const express = require('express');
 const memberController = require('../lib/member/memberController');

@@ -15,7 +15,7 @@ function signupForm() {
         form.m_pw_again.focus();
 
     } else if (form.m_pw_again.value !== form.m_pw.value ) {
-        alert('비밀번호를 확인해주세요');
+        alert('비밀번호가 일치하지 않습니다 다시 확인해주세요');
         form.m_pw_again.focus();
 
     } else if (form.m_mail.value === '') {

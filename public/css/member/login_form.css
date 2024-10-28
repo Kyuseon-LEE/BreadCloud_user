@@ -140,11 +140,13 @@
 .sns_title h4 {
     font-size: 25px;
     font-weight: bolder;
+    margin-top: 25px;
 }
 
 .signup_title h3 {
     font-size: 20px;
     color: #8a8a8a;
+    margin-top: 35px;
     margin-bottom: 40px;
 }
 
@@ -163,6 +165,10 @@
     text-align: center;
     margin: 0 auto;
     padding-top: 10px;
+}
+
+.sns_title h4{
+    margin-bottom: 30px;
 }
 
 .sns_title a {
