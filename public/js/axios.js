@@ -30,6 +30,8 @@ function axios_bread_list(pageNum) {
                             <p class="name">${bread.B_NAME}</p>
                         </a>
                         <p class="price">${Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}</p>
+                        <p class="score">평점 ${bread.B_RANK}</p>
+                        <p class="score">리뷰 ${bread.review_count}</p>
                     </div>
                 `;
             });

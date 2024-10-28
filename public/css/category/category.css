@@ -22,7 +22,7 @@ h1{
     height:50px;
     background-color: rgba(1,1,1, 0.4);
     position: absolute;
-    bottom:86px;
+    bottom:120px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -79,6 +79,7 @@ h1{
     gap: 20px;
 }
 
+
 .best_bread_item_wrap.left-align-last-row {
     justify-content: flex-start;
 }
@@ -94,6 +95,15 @@ h1{
     width: 100%;
     height: auto;
     max-height: 330px;
+}
+.best_bread_item .score{
+    margin-top:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+    font-size:0.9em;
+    font-weight: 300;
+    float:left;
+    margin-right:15px;
 }
 .best_bread_item:nth-child(4n+1){
     margin-left:10px;

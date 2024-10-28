@@ -68,12 +68,21 @@ a:hover{
     font-size:1.2em;
     font-weight: 600;
 }
+.new_bread_item .score{
+    margin-top:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+    font-size:0.9em;
+    font-weight: 300;
+    float:left;
+    margin-right:15px;
+}
 .box{
     width:330px;
     height:50px;
     background-color: rgba(1,1,1, 0.4);
     position: absolute;
-    bottom:86px;
+    bottom:120px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -162,6 +171,15 @@ a:hover{
     color: #1a1a1a;
     font-size:1.2em;
     font-weight: 600;
+}
+.best_bread_item .score{
+    margin-top:10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    color: #1a1a1a;
+    font-size:0.9em;
+    font-weight: 300;
+    float:left;
+    margin-right:15px;
 }
 .article_wrap3 {
     height: 700px;

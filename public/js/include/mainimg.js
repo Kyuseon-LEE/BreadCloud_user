@@ -26,6 +26,14 @@ const resetAutoSlide = () => {
     startAutoSlide();
 };
 
+document.querySelectorAll('.slider li a').forEach(anchor => {
+    anchor.addEventListener('click', (event) => {
+        event.preventDefault(); 
+        const currentSlideLink = slides[currentIndex].querySelector('a').getAttribute('href');
+        window.location.href = currentSlideLink;
+    });
+});
+
 showSlide(currentIndex);
 startAutoSlide();
 
