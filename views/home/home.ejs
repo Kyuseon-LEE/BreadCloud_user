@@ -30,11 +30,14 @@
                         <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
                         <div class="box">
                             <p><a href="#none">WISH</a></p>
-                            <p><a href="none">ADD</a></p>
+                            <p><a href="#none">ADD</a></p>
                         </div>
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
                         <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                        <p class="score">평점 <%= bread.B_RANK %></p>
+                        <p class="score">리뷰 <%= bread.review_count %></p>
                     </div>
+                    
                 <% }); %>
             </div>         
         </div>
@@ -49,13 +52,15 @@
                 %>
                 <% rankedBreads.forEach(function(bread) { %>
                     <div class="best_bread_item">
-                        <a href="#none"><img src="<%= bread.B_IMG_NAME1 %>"></a>
+                        <a href="/product/?no=<%= bread.B_NO %>"><img src="<%= bread.B_IMG_NAME1 %>"></a>
                         <div class="box">
                             <p><a href="#none">WISH</a></p>
                             <p><a href="#none">ADD</a></p>
                         </div>
-                        <a href="#none"><p class="name"><%= bread.B_NAME %></p></a>
+                        <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
                         <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                        <p class="score">평점 <%= bread.B_RANK %> </p>
+                        <p class="score">리뷰 <%= bread.review_count %></p>
                     </div>
                 <% }); %>
             </div>                     

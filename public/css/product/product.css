@@ -15,8 +15,8 @@ a:hover{
 
 .product_container {
     display: flex;
-    gap: 20px; /* 이미지와 제품 정보를 구분하는 간격 */
-    align-items: flex-start; /* 요소를 상단에 맞춰 정렬 */
+    gap: 20px;
+    align-items: flex-start;
 }
 
 .img {
@@ -55,26 +55,127 @@ a:hover{
 .product_info h1{
     font-family: 'Jost', 'Noto Sans KR', sans-serif;
     font-weight: 300;
-    font-size:1.5em;
+    font-size:1.6em;
     margin-bottom:20px;
 }
-.product_info p{
+.product_info > p{
     font-family: 'Jost', 'Noto Sans KR', sans-serif;
     line-height: 40px;
+    font-size:0.9em;
 }
-.product_info p:nth-of-type(2){
+.product_info > p:nth-of-type(2){
     font-weight: bold;
 }
-.product_info p:last-child{
+.product_info > p:last-child{
     margin-top:30px;
 }
-.product_info p span{
+.product_info > p span{
     width:150px;
     display: inline-block;
+}
+.min{
+    margin-top:30px;
+    margin-bottom:30px;
+}
+
+.price_info{
+    width:540px;
+    height: 80px;
+    background-color: #f5f1ed;
+    padding:0 30px;
+}
+.price_info p{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-size:0.9em;
+    float:left;
+    line-height: 80px;
+}
+.price_info p:last-child{
+    float:right;
+}
+.quantity_control{
+    line-height: 80px;
+    margin-left:240px;
+}
+.quantity_control button{
+    width:30px;
+    height:30px;
+    border-radius: 0;
+    border:1px solid #ccc;
+    background-color: #fff;
+}
+.quantity_control input{
+    width: 45px;
+    height:28px;
+    line-height: 25px;
+    border-radius: 0;
+    border:1px solid #ccc;
+    background-color: #fff;
+    text-align: center;
+    padding-left:12px;
+    margin: 0px -7px;
 }
 
 .detail_img{
     width:1400px;
     margin: 0 auto;
+}
+.total_price{
+    margin-top:50px;
+}
+.total{
+    font-size:1.5em;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    display: block;
+    float:right;
+    margin-right:20px;
+}
+.price{
+    font-size:1.6em;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    font-weight: 600;
+    display: block;
+    float:right;
+    margin-right:-0px;
+}
+.buy{
+    float:left;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    margin-top:50px;
+    width:600px;
+}
+.buy p{
+    margin-right:10px;
+}
+
+.buy p:nth-child(3){
+    margin-right: 0px;
+    float:left;
+}
+.buy p:nth-child(1) a{
+    width:280px;
+    height:65px;
+    background-color: #D0AC88;
+    color: #fff;
+    display: block;
+    text-align: center;
+    line-height: 65px;
+    font-size:1.2em;
+    margin-left:-29px;
+}
+
+.buy p:nth-child(2) a,
+.buy p:nth-child(3) a{
+    width:150px;
+    height:65px;
+    background-color: #fff;
+    border: 1px solid #d0ac88;
+    display: block;
+    line-height: 65px;
+    font-size:1.2em;
+    text-align: center;
+    color: #d0ac88;
+    box-sizing: border-box;
 }
 
