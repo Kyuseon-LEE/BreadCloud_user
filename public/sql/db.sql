@@ -1,38 +1,6 @@
 CREATE DATABASE DB_BREAD_CLOUD;
 USE DB_BREAD_CLOUD;
 
-CREATE TABLE TBL_BREAD(
-	B_NO            		INT,
-	B_NAME            		VARCHAR(30)      	NOT NULL,
-    B_PRICE            		INT            		NOT NULL,
-    B_CATEGORY         		VARCHAR(30)      	NOT NULL,
-    B_RANK            		INT,            
-    B_REG_DATE         		TIMESTAMP      		DEFAULT NOW(),
-    B_MOD_DATE         		TIMESTAMP      		DEFAULT NOW(),
-    B_IMG_NAME1         	VARCHAR(100)   		NOT NULL,
-	B_IMG_NAME2         	VARCHAR(100)   		NOT NULL,
-	B_IMG_NAME3         	VARCHAR(100)   		NOT NULL,
-	B_IMG_NAME4         	VARCHAR(100),
-	B_IMG_NAME5         	VARCHAR(100),
-	B_IMG_NAME6         	VARCHAR(100),
-	B_IMG_NAME7         	VARCHAR(100),
-	B_IMG_NAME8         	VARCHAR(100),
-	B_DETAIL_IMG_NAME   	VARCHAR(100)   		NOT NULL,
-	AL_NO            		INT            		NOT NULL,
-	B_WEIGHT         		VARCHAR(10)      	NOT NULL,
-	B_IS_SOLD_OUT      		BOOLEAN         	DEFAULT 0,
-	B_USED_LIMIT      		TIMESTAMP      		NOT NULL,
-	B_MADE_DATE         	TIMESTAMP      		NOT NULL,
-	SM_NO            		INT            		NOT NULL,
-	B_ORIGIN         		VARCHAR(30)      	NOT NULL,
-	B_LIMIT_SALES_COUNT   	INT            		NOT NULL,
-	B_INVENTORY         	INT            		NOT NULL,   
-	PRIMARY KEY(B_NO)
-);
-SELECT * FROM TBL_BREAD;
-DELETE FROM TBL_MEMBER;
-DROP TABLE TBL_MEMBER;
-
 CREATE TABLE TBL_MEMBER(
 	M_NO         	INT					AUTO_INCREMENT,
     M_ID         	VARCHAR(20)      	NOT NULL,
