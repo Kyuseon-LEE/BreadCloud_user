@@ -7,13 +7,23 @@
     <div class="header_wrap">
         <ul class="menu">
 
-            <li><a href="/member/signup_form">회원가입</a></li>
-            <li><a href="/member/login">로그인</a></li>
-            <!-- <li><a href="#none">정보수정</a></li>
-            <li><a href="#none">로그아웃</a></li> -->
-            <li><a href="#none">주문조회</a></li>
-            <li><a href="#none">최근본상품</a></li>        
-            <li><a href="#none">고객센터 
+            <%
+                if (loginedMember === undefined) {
+            %>
+                <li><a href="/member/signup_form">회원가입</a></li>
+                <li><a href="/member/login">로그인</a></li>
+            <%
+                } else {
+            %>
+                <li><a href="#none">정보수정</a></li>
+                <li><a href="#none">로그아웃</a></li>
+                <li><a href="#none">주문조회</a></li>
+                <li><a href="#none">최근본상품</a></li>        
+            <%
+                }
+            %>
+
+            <li class="cus_service"><a href="#none">고객센터 
                 <span class="material-symbols-outlined">
                     keyboard_arrow_down
                 </span></i></a>

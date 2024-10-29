@@ -20,6 +20,7 @@ const sessionObj = {
   store: new Memorystore({checkPeriod: maxAge}),
   cookie: {
     maxAge: maxAge,
+    serure: false,
   }
 };
 
@@ -38,5 +39,4 @@ app.use('/', homeRouter);
 app.use('/category', listRouter)
 
 app.use('/member', memberRouter);
-
 app.listen(3000);

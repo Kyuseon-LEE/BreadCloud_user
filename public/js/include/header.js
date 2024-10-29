@@ -1,6 +1,6 @@
-document.querySelector('.menu li:nth-child(5) a').addEventListener('click', function() {
+document.querySelector('.menu .cus_service a').addEventListener('click', function() {
     const barMenu = document.querySelector('.bar');
-    const arrowIcon = document.querySelector('.menu li:nth-child(5) span');
+    const arrowIcon = document.querySelector('.menu .cus_service span');
 
     if (barMenu.style.display === 'none' || barMenu.style.display === '') {
         barMenu.style.display = 'block';
