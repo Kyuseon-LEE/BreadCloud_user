@@ -1,5 +1,5 @@
 document.querySelector('.menu li:nth-child(5) a').addEventListener('click', function() {
-    const barMenu = document.querySelector('.bar');
+    const barMenu = document.querySelector('.menu_bar');
     const arrowIcon = document.querySelector('.menu li:nth-child(5) span');
 
     if (barMenu.style.display === 'none' || barMenu.style.display === '') {

@@ -29,7 +29,7 @@ header {
     font-size: 0.9em;
 }
 
-.header_wrap .bar{
+.header_wrap .menu_bar{
     float:right;    
     background-color: white;
     padding:10px 30px;
@@ -41,14 +41,14 @@ header {
     z-index:9999;
 
 }
-.header_wrap .bar li{
+.header_wrap .menu_bar li{
     list-style: none;
     text-align: center;
     width:100px;
     height:30px;
-    line-height: 30px;  
+    line-height: 30px;
 }
-.header_wrap .bar li a:hover{
+.header_wrap .menu_bar li a:hover{
     color:#b69a9a
 }
 

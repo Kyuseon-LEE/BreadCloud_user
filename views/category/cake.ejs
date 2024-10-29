@@ -13,6 +13,8 @@
 
     <!-- axios js script! -->
     <script src="/js/axiosCake.js"></script>
+
+    <script src="/js/category/cake.js"></script>
 </head>
 <body>
     
@@ -25,6 +27,16 @@
             <p class="line"> </p>
             <h2>Cake</h2>
             <p class="word">우아한 디자인과 깊은 맛이 어우러진 특별한 케이크를 만나보세요.</p>
+            <div class="filter_wrap">
+                <label for="sortFilter">정렬 기준:</label>
+                <select id="sortFilter" onchange="applyFilter()">
+                    <option value="new">신상품순</option>
+                    <option value="name">상품명순</option>
+                    <option value="price">가격순</option>
+                    <option value="rank">평점순</option>
+                    <option value="review">리뷰순</option>
+                </select>
+            </div>
             <div class="best_bread_item_wrap">
             </div>
             <div id="pagination_wrap" class="pagination_wrap"></div>                       
@@ -35,16 +47,6 @@
 
     <%- include('../include/footer.ejs') %>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const itemWrap = document.querySelector(".best_bread_item_wrap");
-            const items = itemWrap.querySelectorAll(".best_bread_item");
-    
-            if (items.length % 4 !== 0) {
-                itemWrap.classList.add("left-align-last-row");
-            }
-        });
-    </script>
 
     
 </body>
