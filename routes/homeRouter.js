@@ -13,4 +13,8 @@ router.post("/product/review", (req, res) => {
    homeService.addReview(req, res);
 });
 
+router.get("/product/qna", (req, res) => {
+   homeService.getQnA(req, res);
+});
+
 module.exports = router;

@@ -132,6 +132,31 @@ BEGIN
 END //
 DELIMITER ;
 
+-- QNA
+CREATE TABLE TBL_QNA (
+    Q_NO INT AUTO_INCREMENT,            		   -- 질문 번호
+    Q_CONTENT VARCHAR(300) NOT NULL,               -- 질문 내용
+    M_NO INT,                             		   -- 작성자
+    B_NO INT NOT NULL,							   -- 제품 번호	
+    Q_DATE TIMESTAMP DEFAULT NOW(),    			   -- 작성일
+    Q_STATUS INT DEFAULT 0,                        -- 답변 상태 (0: 답변대기, 1: 답변완료)
+    Q_SECRET INT DEFAULT 0,                        -- 비밀글 여부 (0: 공개글, 1: 비밀글)
+    A_CONTENT VARCHAR(300),                        -- 답변 내용
+    A_DATE TIMESTAMP,                              -- 답변 작성일
+    PRIMARY KEY(Q_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)
+);
+
+SELECT * FROM TBL_QNA;
+DROP TABLE TBL_QNA;
+
+INSERT INTO TBL_QNA (Q_CONTENT, M_NO, B_NO, Q_DATE, Q_STATUS, Q_SECRET, A_CONTENT, A_DATE) VALUES
+('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 0, 0, '맛있니?', NOW()),
+('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 0, 0, NULL, NULL);
+
+
+
 
 
 

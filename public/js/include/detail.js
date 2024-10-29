@@ -27,3 +27,11 @@ function showSection(sectionId, liElement) {
 
     liElement.classList.add('active');
 }
+
+// QNA
+function toggleAnswer(index) {
+    const answerRow = document.getElementById(`answer-${index}`);
+    if (answerRow) {
+        answerRow.style.display = answerRow.style.display === "none" ? "table-row" : "none";
+    }
+}
