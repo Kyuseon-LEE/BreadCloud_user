@@ -5,11 +5,15 @@ const app = express();
 const homeRouter = require('./routes/homeRouter');
 const listRouter = require('./routes/listRouter');
 const memberRouter = require('./routes/memberRouter');
+const chatRouter = require('./routes/chatRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
 const {passportConfigure} = require('./config/passportConfigure');
 const axios = require('axios');
+
+const http = require('http'); 
+const socketIo = require('socket.io');
 
 // session
 const maxAge = 1000 * 60 * 30;
@@ -36,7 +40,27 @@ app.use(compression());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', homeRouter);
 app.use('/category', listRouter)
+app.use('/QnA', chatRouter)
 
 app.use('/member', memberRouter);
 
-app.listen(3000);
+
+//socket.IO connection
+const server = http.createServer(app);
+const io = socketIo(server); 
+
+
+io.on('connection', (socket) => {
+    console.log('새로운 사용자 접속');
+
+    socket.on('chat message', (msg) => {
+        io.emit('chat message', msg); 
+        console.log("[server]message", msg);
+    });
+
+    socket.on('disconnect', () => {
+        console.log('사용자가 접속 종료');
+    });
+});
+
+server.listen(3000);
