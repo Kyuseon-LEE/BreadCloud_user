@@ -8,6 +8,13 @@
     <link href="/css/category/category.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+    <!-- axios cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <!-- axios js script! -->
+    <script src="/js/axiosSandwich.js"></script>
+
+    <script src="/js/category/sandwich.js"></script>
 </head>
 <body>
     
@@ -20,41 +27,26 @@
             <p class="line"> </p>
             <h2>Sand wich</h2>
             <p class="word">신선한 재료로 만든 든든하고 맛있는 샌드위치를 즐겨보세요</p>
+            <div class="filter_wrap">
+                <label for="sortFilter">정렬 기준:</label>
+                <select id="sortFilter" onchange="applyFilter()">
+                    <option value="new">신상품순</option>
+                    <option value="name">상품명순</option>
+                    <option value="price">가격순</option>
+                    <option value="rank">평점순</option>
+                    <option value="review">리뷰순</option>
+                </select>
+            </div>
+            
             <div class="best_bread_item_wrap">
-                <%                     
-                    let Breads = breads.filter(bread => bread.B_CATEGORY === "3");
-                %>
-                <% Breads.forEach(function(bread) { %>
-                    <div class="best_bread_item">
-                        <a href="/product/?no=<%= bread.B_NO %>"><img src="<%= bread.B_IMG_NAME1 %>"></a>
-                        <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
-                        <div class="box">
-                            <p><a href="#none">WISH</a></p>
-                            <p><a href="#none">ADD</a></p>
-                        </div>
-                        <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
-                        <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
-                    </div>
-                <% }); %>
             </div>                     
-            <div id="pagination" class="pagination"></div>  
+            <div id="pagination_wrap" class="pagination_wrap"></div>  
         </div>
         
-    </article>  
-    
+    </article>      
 
     <%- include('../include/footer.ejs') %>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const itemWrap = document.querySelector(".best_bread_item_wrap");
-            const items = itemWrap.querySelectorAll(".best_bread_item");
-    
-            if (items.length % 4 !== 0) {
-                itemWrap.classList.add("left-align-last-row");
-            }
-        });
-    </script>
 
     
 </body>

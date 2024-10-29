@@ -6,7 +6,7 @@
             <ul class="bar">
                 <li onclick="showSection('detail', this)" class="active">Detail</li>
                 <li onclick="showSection('review', this)">Review (<%= reviewCount %>)</li>
-                <li onclick="showSection('qa', this)">Q&A</li>
+                <li onclick="showSection('qa', this)">Q&A (<%= qnaCount %>)</li>
                 <li onclick="showSection('info', this)">Info</li>
             </ul>
             
@@ -81,8 +81,50 @@
                 </div>
             </div>
             
-            <div id="qa" class="content-section">
-                <p>Q&A 내용이 표시됩니다.</p>
+            <div id="qa" class="content-section" data-bno="<%= selectedBread.B_NO %>">
+                <div class="review">
+                    <div class="qna_wrap">
+                        <h2>Q&A</h2>
+                        <% if (qnaList.length === 0) { %>
+                            <p class="no_reviews">게시물이 없습니다.</p>
+                        <% } else { %>
+                            <table>
+                                <tr>
+                                    <th>답변상태</th>
+                                    <th>제목</th>
+                                    <th>작성자</th>
+                                    <th>작성일</th>
+                                </tr>
+                                <% qnaList.forEach((qna, index) => { %>
+                                    <!-- 질문 -->
+                                    <tr>
+                                        <td><%= qna.Q_STATUS === 0 ? '답변대기' : '답변완료' %></td>
+                                        <td class="title" onclick="toggleAnswer('<%= index %>')" style="cursor: pointer; text-align: left;">
+                                            <%= qna.Q_SECRET === 1 ? '비밀글입니다.' : qna.Q_CONTENT %>
+                                        </td>
+                                        <td><%= qna.WRITER %></td>
+                                        <td><%= new Date(qna.Q_DATE).toLocaleDateString() %></td>
+                                    </tr>
+                
+                                    <!-- 답변 -->
+                                    <tr id="answer-<%= index %>" style="display: none;">
+                                        <td class="answer" colspan="2">
+                                            <p><%= qna.Q_SECRET === 1 ? '비밀글입니다.' : qna.Q_CONTENT %></p><br>
+                                            <p>└ <span>답변</span> <%= qna.A_CONTENT ? qna.A_CONTENT : '답변 대기 중' %></p>
+                                        </td>
+                                        <td class="seller">판매자</td>
+                                        <td class="date">
+                                            <p><%= qna.A_DATE ? new Date(qna.A_DATE).toLocaleDateString() : '-' %></p>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            </table>
+                            
+
+                        <% } %>
+                        <button type="button" onclick="openQnAPopup()">Q&A 작성</button>
+                    </div>
+                </div>
             </div>
             
             <div id="info" class="content-section">
@@ -92,6 +134,7 @@
                
         </div>
         <script src="/js/include/detail.js"></script>
+        
 </section>
     
 

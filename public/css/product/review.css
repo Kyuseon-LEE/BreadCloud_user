@@ -1,0 +1,109 @@
+article {
+    width:100%;
+    margin-top:205px;
+    margin-bottom:125px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+a:hover{
+    text-decoration: none;
+}
+.article_wrap{
+    width:1400px;
+    margin: 0 auto;
+    margin-bottom:150px;    
+}
+.article_wrap h2{
+    text-align: center;
+    margin-bottom:50px;
+}
+.article_wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+.article_wrap th, .article_wrap td {
+    padding: 12px;
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+    border-bottom: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+.article_wrap th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+    color: #333;
+}
+.article_wrap th:nth-child(1){
+    width:5%;
+}
+.article_wrap th:nth-child(2){
+    width:10%;
+}
+.article_wrap th:nth-child(3){
+    width:15%;
+}
+.article_wrap th:nth-child(4){
+    width:35%;
+}
+.review_rating {
+    color: #ffa500;
+    font-weight: bold;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+}
+
+.pagination a {
+    padding: 8px 16px;
+    margin: 0 4px;
+    text-decoration: none;
+    color: #333;
+}
+
+.pagination a.active {
+    font-weight: bold;
+    color: #000;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
+.search-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    margin-top:40px;
+    margin-bottom:20px;
+}
+.search-form select{
+    width: 80px;
+    text-align: center;
+    height:40px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    border: 1px solid #ccc;
+}
+.search-form input{
+    width:200px;
+    padding-left:10px;
+    box-sizing: border-box;
+    height:40px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    border: 1px solid #ccc;
+}
+.search-form button{
+    width: 80px;
+    text-align: center;
+    height:40px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    border: 1px solid #ccc;
+    background-color: #fff;
+}

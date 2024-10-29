@@ -12,8 +12,7 @@ router.get('/bread', (req, res) => {
 
 router.get('/bread_list', (req, res) => {
     console.log("Get bread List()");
-
-    // 요청에서 pageNum과 amount 값을 추출하여 기본값을 설정
+    
     const pageNum = parseInt(req.query.pageNum) || 1;
     const amount = parseInt(req.query.amount) || 4;
 
@@ -26,11 +25,29 @@ router.get('/cake', (req, res) => {
     listService.cake(req, res);
 });
 
+router.get('/cake_list', (req, res) => {
+    console.log("Get cake List()");
+
+    const pageNum = parseInt(req.query.pageNum) || 1;
+    const amount = parseInt(req.query.amount) || 4;
+
+    // listService로 pageNum과 amount를 전달하여 데이터 요청
+    listService.getCakeList(req, res, pageNum, amount);
+});
+
 router.get('/sandwich', (req, res) => {
     console.log('/sandwich')
     listService.sandwich(req, res);
 });
+router.get('/sandwich_list', (req, res) => {
+    console.log("Get sandwich List()");
 
+    const pageNum = parseInt(req.query.pageNum) || 1;
+    const amount = parseInt(req.query.amount) || 4;
+
+    // listService로 pageNum과 amount를 전달하여 데이터 요청
+    listService.getSandwichList(req, res, pageNum, amount);
+});
 
 
 module.exports = router;

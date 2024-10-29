@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href="/css/product/review.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="/js/product/review.js"></script>   
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        <div class="article_wrap">
+            <h2>상품 Q&A</h2>
+            
+            <!-- 검색 결과 테이블 -->
+            <% if (reviews.length > 0) { %>
+                <table>
+                    <tr>
+                        <th>번호</th> 
+                        <th>상품정보</th>
+                        <th>상품명</th>
+                        <th>내용</th>
+                        <th>작성자</th>
+                        <th>작성일</th>
+                    </tr>
+                    <% reviews.forEach((review) => { %>
+                    <tr>
+                        <td><%= review.Q_NO %></td>
+                        <td><img src="<%= review.B_IMG_NAME1 %>" alt="상품 이미지" width="75"></td>
+                        <td><%= review.B_NAME %></td>
+                        <td><%= review.Q_CONTENT %></td>
+                        <td><%= review.M_ID ? review.M_ID : "비회원" %></td>
+                        <td><%= review.Q_DATE.toISOString().split('T')[0] %></td>
+                    </tr>
+                    <% }); %>
+                </table>
+            <% } else { %>
+                <table>
+                    <tr>
+                        <th>번호</th>
+                        <th>상품정보</th>
+                        <th>상품명</th>
+                        <th>내용</th>
+                        <th>작성자</th>
+                        <th>작성일</th>
+                    </tr>
+                    <tr>
+                        <td colspan="6">검색 결과가 없습니다.</td>
+                    </tr>
+                </table>
+            <% } %>
+                
+            <!-- 검색 -->
+            <form action="/product/q&a" method="get" class="search-form" onsubmit="return validateSearch()">
+                <select name="searchType">
+                    <option value="name" <%= searchType === 'name' ? 'selected' : '' %>>상품명</option>
+                    <option value="id" <%= searchType === 'id' ? 'selected' : '' %>>작성자</option>
+                </select>
+                <input type="text" name="search" placeholder="검색어 입력" value="<%= searchQuery %>">
+                <button type="submit">검색</button>
+            </form>
+            
+            <!-- 페이지네이션 -->
+            <div class="pagination">
+                <% if (currentPage > 1) { %>
+                    <a href="?page=<%= currentPage - 1 %>&search=<%= searchQuery %>&searchType=<%= searchType %>">이전</a>
+                <% } %>
+                
+                <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a href="?page=<%= i %>&search=<%= searchQuery %>&searchType=<%= searchType %>" class="<%= currentPage === i ? 'active' : '' %>"><%= i %></a>
+                <% } %>
+    
+                <% if (currentPage < totalPages) { %>
+                    <a href="?page=<%= currentPage + 1 %>&search=<%= searchQuery %>&searchType=<%= searchType %>">다음</a>
+                <% } %>
+            </div>
+    
+            
+        </div>
+    </article>
+    
+    
+    
+<%- include('../include/footer.ejs') %>
+
+<script src="/js/product/review.js"></script>
+    
+</body>
+</html>

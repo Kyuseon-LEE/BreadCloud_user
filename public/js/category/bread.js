@@ -1,20 +1,28 @@
+// 페이지 로드 시 기본 데이터 불러오기
 $(document).ready(function() {
     const urlParams = new URLSearchParams(window.location.search);
-    const pageNum = urlParams.get('pageNum') || 1; // 기본값을 1로 설정
+    const pageNum = urlParams.get('pageNum') || 1;
+    const sortOption = $('#sortFilter').val(); // 기본 정렬 기준
 
-    axios_bread_list(pageNum); // 페이지 로드되기 전 데이터를 불러오기
+    axios_bread_list(pageNum, sortOption);
 });
 
-function axios_bread_list(pageNum) {
-    axios.get(`/category/bread_list?pageNum=${pageNum}`)
+// 필터가 변경될 때 호출되는 함수
+function applyFilter() {
+    const pageNum = 1; // 필터 변경 시 첫 페이지부터 시작
+    const sortOption = $('#sortFilter').val();
+    axios_bread_list(pageNum, sortOption);
+}
+
+// 빵 리스트 불러오기 함수
+function axios_bread_list(pageNum, sortOption) {
+    axios.get(`/category/bread_list?pageNum=${pageNum}&sort=${sortOption}`)
         .then(response => {
             console.log('통신성공!');
             const breadlist = response.data.list;
-            const pageMaker = response.data.pageMaker; // pageMaker 변수 추가
-            
-            let list = '';
+            const pageMaker = response.data.pageMaker;
 
-            // breadlist의 각 아이템을 렌더링
+            let list = '';
             breadlist.forEach(bread => {
                 list += `
                     <div class="best_bread_item">
@@ -37,32 +45,28 @@ function axios_bread_list(pageNum) {
             });
 
             $('.best_bread_item_wrap').html(list);
-
-            renderPaginationButtons(pageMaker); // pageMaker 전달
+            renderPaginationButtons(pageMaker);
         })
         .catch(error => {
-            console.log("[axios_list] 통신에러!", error);
+            console.log("[axios_bread_list] 통신에러!", error);
         });
 }
 
+// 페이지네이션 버튼 렌더링 함수
 function renderPaginationButtons(pageMaker) {
-    console.log("renderPaginationButtons()");
     let pagination = '';
 
-    // 이전 페이지 버튼
     if (pageMaker.prev) {
-        pagination += `<button onclick="axios_bread_list(${pageMaker.startPage - 1})">이전</button>`;
+        pagination += `<button onclick="axios_bread_list(${pageMaker.startPage - 1}, $('#sortFilter').val())">이전</button>`;
     }
 
-    // 페이지 번호 버튼
     for (let i = pageMaker.startPage; i <= pageMaker.totalPage; i++) {
-        pagination += `<button onclick="axios_bread_list(${i})" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
+        pagination += `<button onclick="axios_bread_list(${i}, $('#sortFilter').val())" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
     }
 
-    // 다음 페이지 버튼
     if (pageMaker.next) {
-        pagination += `<button onclick="axios_bread_list(${pageMaker.endPage + 1})">다음</button>`;
+        pagination += `<button onclick="axios_bread_list(${pageMaker.endPage + 1}, $('#sortFilter').val())">다음</button>`;
     }
 
-    $('#pagination_wrap').html(pagination); // 버튼을 페이지네이션 컨테이너에 추가
+    $('#pagination_wrap').html(pagination);
 }
