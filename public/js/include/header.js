@@ -1,6 +1,7 @@
-document.querySelector('.menu .cus_service a').addEventListener('click', function() {
-    const barMenu = document.querySelector('.bar');
-    const arrowIcon = document.querySelector('.menu .cus_service span');
+document.querySelector('.menu li:nth-child(7) a').addEventListener('click', function() {
+    const barMenu = document.querySelector('.menu_bar');
+    const arrowIcon = document.querySelector('.menu li:nth-child(7) span');
+
 
     if (barMenu.style.display === 'none' || barMenu.style.display === '') {
         barMenu.style.display = 'block';
@@ -9,4 +10,5 @@ document.querySelector('.menu .cus_service a').addEventListener('click', functio
         barMenu.style.display = 'none';
         arrowIcon.textContent = 'keyboard_arrow_down'; // 아이콘을 아래쪽 화살표로 되돌림
     }
+    
 });

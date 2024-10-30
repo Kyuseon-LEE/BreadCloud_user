@@ -16,7 +16,8 @@
      <script src="/js/QnA/chatting.js"></script>
     <!-- jQuery CDN -->
      <script src="https://code.jquery.com/jquery-3.7.1.slim.js" integrity="sha256-UgvvN8vBkgO0luPSUl2s8TIlOSYRoGFAX4jlCIm9Adc=" crossorigin="anonymous"></script>
-
+    <!-- axios cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 
 </head>
 <body>
@@ -24,21 +25,26 @@
     <%- include('../include/header.ejs') %>
     <%- include('../include/nav.ejs') %>
 
-
     <article>
         <div class="article_wrap">
             <div class="chat_container">
                 <div id="messages"></div>
-                <div class="message_wrap">
-                    <input type="text" class="message" placeholder="안녕하세요! 메세지를 입력하세요." />
+                <div id="preview_container" style="display: none;">
+                    <img id="preview" src="" alt="미리보기">
+                </div>
+                <div class="message_wrap">    
+                    <input type="text" name="message" placeholder="안녕하세요! 메세지를 입력하세요." />
                     <input type="button" class="send_btn" value="보내기">
+                </div>
+                <div class="side_wrap">
+                    <label for="imageInput" style="cursor: pointer;">
+                        <img src="/img/imageIcon.png" alt="파일첨부" style="width: 30px;">
+                    </label>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
                 </div>
             </div>
         </div>
     </article>
-
-    
-    
 
     <%- include('../include/footer.ejs') %>
 

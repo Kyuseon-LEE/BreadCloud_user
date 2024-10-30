@@ -13,6 +13,7 @@ const compression = require('compression');
 const {passportConfigure} = require('./config/passportConfigure');
 const axios = require('axios');
 
+const cors = require('cors');
 const http = require('http'); 
 const socketIo = require('socket.io');
 const passportLocalLogin = require('./middlewares/passportLocalLogin');
@@ -34,6 +35,13 @@ const sessionObj = {
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
+// cors 설정 추가
+app.use(cors({
+  origin: 'http://localhost:3000', // 허용할 클라이언트의 도메인
+  methods: ['GET', 'POST'],
+  credentials: true // 쿠키를 포함한 요청을 허용하려면 true로 설정
+}));
+
 app.use(session(sessionObj));
 
 passportConfigure(app);
@@ -50,22 +58,23 @@ app.use('/', homeRouter);
 app.use('/category', listRouter)
 app.use('/QnA', chatRouter)
 
+
 app.use('/member', memberRouter);
-
-
-
-
 
 //socket.IO connection
 const server = http.createServer(app);
-const io = socketIo(server); 
-
+const io = socketIo(server, {
+  cors : {
+    origin: "http://localhost:3000",
+    method: ['GET', 'POST'],
+  }
+}); 
 
 io.on('connection', (socket) => {
     console.log('새로운 사용자 접속');
 
     socket.on('chat message', (msg) => {
-        io.emit('chat message', msg); 
+        io.emit('chat message', msg);
         console.log("[server]message", msg);
     });
 
