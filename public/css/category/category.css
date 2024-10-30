@@ -164,10 +164,6 @@ h1{
     font-family: 'Jost', 'Noto Sans KR', sans-serif;
 }
 
-.filter_wrap label{
-    margin-right:5px;
-    font-size: 0.9em;
-}
 .filter_wrap select{
     font-family: 'Jost', 'Noto Sans KR', sans-serif;
     border: 1px solid #ccc;
