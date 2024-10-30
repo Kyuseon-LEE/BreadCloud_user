@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
+const bodyParser = require('body-parser');
 const app = express();
 const homeRouter = require('./routes/homeRouter');
 const listRouter = require('./routes/listRouter');
@@ -14,6 +15,7 @@ const axios = require('axios');
 
 const http = require('http'); 
 const socketIo = require('socket.io');
+const passportLocalLogin = require('./middlewares/passportLocalLogin');
 
 // session
 const maxAge = 1000 * 60 * 30;
@@ -33,10 +35,15 @@ app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
 app.use(session(sessionObj));
+
 passportConfigure(app);
+
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended: true}));
 app.use(compression());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', homeRouter);
@@ -44,9 +51,9 @@ app.use('/category', listRouter)
 app.use('/QnA', chatRouter)
 
 app.use('/member', memberRouter);
-<<<<<<< HEAD
-app.listen(3000);
-=======
+
+
+
 
 
 //socket.IO connection
@@ -68,4 +75,3 @@ io.on('connection', (socket) => {
 });
 
 server.listen(3000);
->>>>>>> 4c4a5d7fd30c915a60b41fd072c59b586a3528b5

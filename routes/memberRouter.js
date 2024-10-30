@@ -1,12 +1,13 @@
-const router = require("express").Router();
 const express = require('express');
 const memberController = require('../lib/member/memberController');
 const passportLocalLogin = require('../middlewares/passportLocalLogin');
 const passport = require("passport");
+const router = require("express").Router();
 
 router.get('/signup_form', memberController.signupForm);
 router.post('/id_confirm', memberController.idConfirm);
 router.get('/login', memberController.login);
 router.post('/login_confirm', passportLocalLogin);
+router.get('/signout_confirm', memberController.signoutConfirm);
 
 module.exports = router;
