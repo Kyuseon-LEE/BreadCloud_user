@@ -179,4 +179,18 @@
     font-size: 20px;
     padding: 20px 50px;
     border-radius: 3px;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+}
+
+.google_logo, 
+.kakao_logo {
+    margin-right: 8px;
+}
+
+.sns_title a img {
+    max-width: 25px;
+    min-width: 25px;
+    padding-right: 10px;
 }
