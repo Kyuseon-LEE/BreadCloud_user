@@ -45,12 +45,21 @@ function axios_cake_list(pageNum, sortOption) {
             });
 
             $('.best_bread_item_wrap').html(list); // 케이크 목록 출력
+
+            // 케이크 수에 따라 클래스 추가
+            if (cakelist.length < 4) {
+                $('.best_bread_item_wrap').addClass('left-align'); // 왼쪽 정렬 클래스 추가
+            } else {
+                $('.best_bread_item_wrap').removeClass('left-align'); // 기본 정렬로 복구
+            }
+
             renderCakePaginationButtons(pageMaker);
         })
         .catch(error => {
             console.log("[axios_cake_list] 통신에러!", error);
         });
 }
+
 
 // 페이지네이션 버튼 렌더링 함수
 function renderCakePaginationButtons(pageMaker) {

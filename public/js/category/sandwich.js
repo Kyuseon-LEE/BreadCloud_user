@@ -7,7 +7,7 @@ $(document).ready(function() {
 });
 
 function applyFilter() {
-    const pageNum = 1;
+    const pageNum = 1; // 필터 변경 시 첫 페이지부터 시작
     const sortOption = $('#sortFilter').val();
     axios_sandwich_list(pageNum, sortOption);
 }
@@ -39,7 +39,15 @@ function axios_sandwich_list(pageNum, sortOption) {
                 `;
             });
 
-            $('.best_bread_item_wrap').html(list);
+            $('.best_bread_item_wrap').html(list); // 샌드위치 목록 출력
+
+            // 샌드위치 수에 따라 클래스 추가
+            if (sandwichList.length < 4) {
+                $('.best_bread_item_wrap').addClass('left-align'); // 왼쪽 정렬 클래스 추가
+            } else {
+                $('.best_bread_item_wrap').removeClass('left-align'); // 기본 정렬로 복구
+            }
+
             renderSandwichPaginationButtons(pageMaker);
         })
         .catch(error => console.error("[axios_sandwich_list] Error:", error));

@@ -14,7 +14,6 @@ function applyFilter() {
     axios_bread_list(pageNum, sortOption);
 }
 
-// 빵 리스트 불러오기 함수
 function axios_bread_list(pageNum, sortOption) {
     axios.get(`/category/bread_list?pageNum=${pageNum}&sort=${sortOption}`)
         .then(response => {
@@ -45,28 +44,17 @@ function axios_bread_list(pageNum, sortOption) {
             });
 
             $('.best_bread_item_wrap').html(list);
+
+            // 제품 수에 따라 클래스 추가
+            if (breadlist.length < 4) {
+                $('.best_bread_item_wrap').addClass('left-align'); // 왼쪽 정렬
+            } else {
+                $('.best_bread_item_wrap').removeClass('left-align'); // 기본 정렬 복구
+            }
+
             renderPaginationButtons(pageMaker);
         })
         .catch(error => {
             console.log("[axios_bread_list] 통신에러!", error);
         });
-}
-
-// 페이지네이션 버튼 렌더링 함수
-function renderPaginationButtons(pageMaker) {
-    let pagination = '';
-
-    if (pageMaker.prev) {
-        pagination += `<button onclick="axios_bread_list(${pageMaker.startPage - 1}, $('#sortFilter').val())">이전</button>`;
-    }
-
-    for (let i = pageMaker.startPage; i <= pageMaker.totalPage; i++) {
-        pagination += `<button onclick="axios_bread_list(${i}, $('#sortFilter').val())" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
-    }
-
-    if (pageMaker.next) {
-        pagination += `<button onclick="axios_bread_list(${pageMaker.endPage + 1}, $('#sortFilter').val())">다음</button>`;
-    }
-
-    $('#pagination_wrap').html(pagination);
 }

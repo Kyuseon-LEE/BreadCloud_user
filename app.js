@@ -31,6 +31,11 @@ const sessionObj = {
   }
 };
 
+app.use((req, res, next) => {
+  res.locals.loginedMember = req.user;
+  next();
+});
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');

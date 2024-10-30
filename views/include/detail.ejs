@@ -37,7 +37,7 @@
                                                 <% } %>
                                             </div>
                                             
-                                            <% if (review.M_NO) { %>
+                                            <% if (review.M_ID) { %>
                                                 <span class="review_author">작성자: <%= review.M_ID %></span>
                                             <% } else { %>
                                                 <span class="review_author">작성자: 비회원</span>
@@ -51,35 +51,36 @@
                                         </div>
                                     </li>
                                 <% }) %>
+                                
                             <% } %>
-                        </ul>                
+                        </ul>
+                                    
                     </div>
-                
-                    <div class="write_wrap">
-                        <form action="/product/review?b_no=<%= selectedBread.B_NO %>" name="write_form" method="POST">
-                            <div class="star-rating">
-                                <input type="radio" id="star5" name="rating" value="5" required />
-                                <label for="star5" title="5 stars">★</label>
-                            
-                                <input type="radio" id="star4" name="rating" value="4" />
-                                <label for="star4" title="4 stars">★</label>
-                            
-                                <input type="radio" id="star3" name="rating" value="3" />
-                                <label for="star3" title="3 stars">★</label>
-                            
-                                <input type="radio" id="star2" name="rating" value="2" />
-                                <label for="star2" title="2 stars">★</label>
-                            
-                                <input type="radio" id="star1" name="rating" value="1" />
-                                <label for="star1" title="1 star">★</label>
-                            </div>
-                            <p class="choice">별점을 선택해주세요.</p>
-                            <input type="text" id="comment" name="comment" required placeholder="리뷰를 작성해주세요." maxlength="500">
-                            <button type="button" onclick="writeForm()">리뷰 작성</button>
-                        </form>
-                    </div>
+            
+                    <% if (loginedMember) { %>
+                        <div class="write_wrap">
+                            <form action="/product/review?b_no=<%= selectedBread.B_NO %>" name="write_form" method="POST">
+                                <div class="star-rating">
+                                    <input type="radio" id="star5" name="rating" value="5" required />
+                                    <label for="star5" title="5 stars">★</label>
+                                    <input type="radio" id="star4" name="rating" value="4" />
+                                    <label for="star4" title="4 stars">★</label>
+                                    <input type="radio" id="star3" name="rating" value="3" />
+                                    <label for="star3" title="3 stars">★</label>
+                                    <input type="radio" id="star2" name="rating" value="2" />
+                                    <label for="star2" title="2 stars">★</label>
+                                    <input type="radio" id="star1" name="rating" value="1" />
+                                    <label for="star1" title="1 star">★</label>
+                                </div>
+                                <p class="choice">별점을 선택해주세요.</p>
+                                <input type="text" id="comment" name="comment" required placeholder="리뷰를 작성해주세요." maxlength="500">
+                                <button type="button" onclick="writeForm()">리뷰 작성</button>
+                            </form>
+                        </div>
+                    <% } %>
                 </div>
             </div>
+            
             
             <div id="qa" class="content-section" data-bno="<%= selectedBread.B_NO %>">
                 <div class="review">
@@ -105,7 +106,7 @@
                                         <td><%= qna.WRITER %></td>
                                         <td><%= new Date(qna.Q_DATE).toLocaleDateString() %></td>
                                     </tr>
-                
+                            
                                     <!-- 답변 -->
                                     <tr id="answer-<%= index %>" style="display: none;">
                                         <td class="answer" colspan="2">
@@ -119,13 +120,16 @@
                                     </tr>
                                 <% }); %>
                             </table>
-                            
-
                         <% } %>
-                        <button type="button" onclick="openQnAPopup()">Q&A 작성</button>
+                        
+                        <!-- 로그인한 사용자만 Q&A 작성 버튼 표시 -->
+                        <% if (loginedMember) { %>
+                            <button type="button" onclick="openQnAPopup()">Q&A 작성</button>
+                        <% } %>
                     </div>
                 </div>
             </div>
+            
             
             <div id="info" class="content-section">
                 <p>제품 정보가 표시됩니다.</p>

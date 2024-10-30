@@ -52,6 +52,7 @@ h1{
     width:1400px;
     margin: 0 auto;
     margin-bottom:150px;
+    
 }
 .article_wrap2 .line{
     width:40px;
@@ -149,4 +150,28 @@ h1{
 
 #pagination_wrap button:hover {
     cursor: pointer;
+}
+
+.left-align {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+.filter_wrap {
+    display: flex;
+    justify-content: flex-end; 
+    margin: 20px 0;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+
+.filter_wrap label{
+    margin-right:5px;
+    font-size: 0.9em;
+}
+.filter_wrap select{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    border: 1px solid #ccc;
+    width:150px;
+    height:30px;
+    padding-left:5px;
 }

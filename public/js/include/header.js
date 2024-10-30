@@ -1,4 +1,4 @@
-document.querySelector('.menu li:nth-child(7) a').addEventListener('click', function() {
+document.querySelector('.cus_service a').addEventListener('click', function() {
     const barMenu = document.querySelector('.menu_bar');
     const arrowIcon = document.querySelector('.menu li:nth-child(7) span');
 

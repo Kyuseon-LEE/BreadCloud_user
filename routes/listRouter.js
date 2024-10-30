@@ -7,7 +7,7 @@ const router = express.Router();
 
 router.get('/bread', (req, res) => {
     console.log('/bread');
-    listService.bread(req, res);
+    listService.bread(req, res, req.user); // req.user를 통해 로그인한 사용자 정보 전달
 });
 
 router.get('/bread_list', (req, res) => {
