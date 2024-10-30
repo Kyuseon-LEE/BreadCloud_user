@@ -25,7 +25,6 @@
     <%- include('../include/header.ejs') %>
     <%- include('../include/nav.ejs') %>
 
-
     <article>
         <div class="article_wrap">
             <div class="chat_container">
@@ -34,7 +33,7 @@
                     <img id="preview" src="" alt="미리보기">
                 </div>
                 <div class="message_wrap">    
-                    <input type="text" class="message" placeholder="안녕하세요! 메세지를 입력하세요." />
+                    <input type="text" name="message" placeholder="안녕하세요! 메세지를 입력하세요." />
                     <input type="button" class="send_btn" value="보내기">
                 </div>
                 <div class="side_wrap">
@@ -46,12 +45,6 @@
             </div>
         </div>
     </article>
-    
-    
-    
-
-    
-    
 
     <%- include('../include/footer.ejs') %>
 

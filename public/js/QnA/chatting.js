@@ -8,7 +8,7 @@ $(document).ready(function() {
 const socket = io();
 
 $(document).on('click', '.send_btn', async () => {
-    const message = $('.message').val();
+    const message = $('input[name="message"]').val();
     const fileInput = $('#imageInput')[0];
     const formData = new FormData();
 
@@ -27,12 +27,12 @@ $(document).on('click', '.send_btn', async () => {
                 }
             });
 
-            $('.message').val('');
+            $('input[name="message"]').val('');
             fileInput.value = '';
             $('#preview_container').css('display', 'none'); 
 
             console.log('서버 응답:', response.data);
-            const msg = response.data.message; 
+            const msg = response.data.message;
             const imgName = response.data.imgName;
 
             // 서버에서 보낸 메시지 수신

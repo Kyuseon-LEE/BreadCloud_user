@@ -52,13 +52,6 @@ app.use('/', homeRouter);
 app.use('/category', listRouter)
 app.use('/QnA', chatRouter)
 
-<<<<<<< HEAD
-=======
-app.use('/member', memberRouter);
-<<<<<<< HEAD
-app.listen(3000);
-=======
->>>>>>> 0c19c8639ad8b5a217b1381cbd19068db561d5cc
 
 app.use('/member', memberRouter);
 
@@ -85,4 +78,4 @@ io.on('connection', (socket) => {
 });
 
 server.listen(3000);
->>>>>>> 4c4a5d7fd30c915a60b41fd072c59b586a3528b5
+
