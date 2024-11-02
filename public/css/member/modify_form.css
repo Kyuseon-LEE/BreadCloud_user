@@ -1,4 +1,86 @@
 .article_wrap {
+    width: 850px;
+    margin: 200px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.article_wrap .title {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* .article_wrap .content {
+    width: 800px;
+    margin: 20px auto;
+
+} */
+
+.content form {
+    text-align: center; /* 텍스트 및 버튼을 가운데 정렬 */
+    margin-top: 20px; /* 위쪽 여백 */
+}
+
+.signupForm_table {
+    margin: 0 auto;
+    text-align: left;
+    margin-bottom: 50px;
+    border-top: 2px solid #1a1a1a;
+    width: 100%; /* 또는 width: 800px; */
+    border-collapse: collapse; /* 테이블의 경계가 겹치는 것을 방지 */
+}
+
+.signupForm_table tr {
+    border-bottom: solid 1px #ddd;
+}
+
+.signupForm_table tr td:first-child {
+    background-color: #f6f6f6;
+    padding: 20px 30px 20px 15px;
+}
+
+.signupForm_table tr td input {
+    width: 500px;
+    height: 30px;
+    margin: 10px 0 20px 15px;
+    padding: 10px;
+}
+
+.content input[type="button"], 
+.content input[type="reset"], 
+.content .deleteBtn {
+    font-size: 16px;
+    font-weight: bold;
+    height: 56px;
+    padding: 0 15px;
+    width: 30%;
+    cursor: pointer;
+}
+
+.content input[type="button"], 
+.content .deleteBtn {
+    background: #d0ac88;
+    color: #fff;
+    border: none;
+    margin-right: 15px;
+}
+
+.content input[type="reset"] {
+    background-color: white;
+    color: #d0ac88;
+    border: 1px solid #d0ac88;
+    margin-right: 15px;
+}
+
+.content .deleteBtn {
+    text-decoration-line: none;
+    padding: 18px 93px;
+}
+
+
+/* .article_wrap {
     width: 1000px;
     margin: 50px auto;
 }
@@ -116,4 +198,4 @@ article .title {
 .thum img{
     max-width:900px;
     height:500px;
-}
+} */

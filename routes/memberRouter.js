@@ -9,5 +9,8 @@ router.post('/id_confirm', memberController.idConfirm);
 router.get('/login', memberController.login);
 router.post('/login_confirm', passportLocalLogin);
 router.get('/signout_confirm', memberController.signoutConfirm);
+router.get('/modify_form', memberController.modifyForm);
+router.post('/modify_confirm', memberController.modifyConfirm);
+router.get('/delete_confirm', memberController.deleteConfirm);
 
 module.exports = router;
