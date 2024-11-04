@@ -30,7 +30,7 @@
                         <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
                         <div class="box">
                             <p><a href="#none">WISH</a></p>
-                            <p><a href="#none">ADD</a></p>
+                            <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
                         </div>
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
                         <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
@@ -55,7 +55,7 @@
                         <a href="/product/?no=<%= bread.B_NO %>"><img src="<%= bread.B_IMG_NAME1 %>"></a>
                         <div class="box">
                             <p><a href="#none">WISH</a></p>
-                            <p><a href="#none">ADD</a></p>
+                            <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
                         </div>
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
                         <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
@@ -84,6 +84,32 @@
 
     <%- include('../include/footer.ejs') %>
 
+    <script>
+        function addToWishlist(breadId) {
+            fetch('/info/add-to-wishlist', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ breadId: breadId })
+            })
+            .then(response => {
+                if (response.status === 401) {
+                    alert("로그인이 필요합니다.");
+                    window.location.href = '/member/login';
+                } else {
+                    return response.json();
+                }
+            })
+            .then(data => {
+                if (data && data.success) {
+                    alert("장바구니에 제품이 등록되었습니다.");
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+        
     
 </body>
 </html>

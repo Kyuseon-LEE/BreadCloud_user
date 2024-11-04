@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link href="/css/info/shopping.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="/js/product/review.js"></script>   
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        <div class="article_wrap">
+            <h2>장바구니</h2>
+            <h4>장바구니 상품</h4>
+            
+            <div class="cart_container">
+                <div class="cart_wrap">
+                    <% if (wishlist.length > 0) { %>
+                        <p class="product">상품</p>
+                        <% wishlist.forEach((item, index) => { %>                              
+                            <div class="info_wrap" data-index="<%= index %>">
+                                
+                                <div class="cart_item" data-index="<%= index %>">
+                                    <button class="remove_item" onclick="removeItem('<%= item.B_NO %>', '<%= index %>')">X</button>
+                                    <img src="<%= item.B_IMG_NAME1 %>" width="120">
+                                    <div class="item_details">
+                                        <p class="item_name"><%= item.B_NAME %></p>
+                                        <p class="item_price" data-price="<%= item.B_PRICE %>"><%= item.B_PRICE.toLocaleString('ko-KR') %>원</p>
+                                    </div>            
+                                    <input type="hidden" class="base_price" data-index="<%= item.B_NO %>" value="<%= item.B_PRICE %>">
+                                    <input type="hidden" class="max_quantity" data-index="<%= item.B_NO %>" value="<%= item.B_LIMIT_SALES_COUNT %>">
+
+                                </div>
+            
+                                <div class="quantity_control">
+                                    <p class="quantity_label">수량</p>
+                                    <div class="control_buttons">
+                                        <button onclick="changeQuantity(-1, '<%= item.B_NO %>')">-</button>
+                                        <input type="number" id="quantity_<%= item.B_NO %>" class="quantity" data-index="<%= item.B_NO %>" value="<%= item.WL_QUANTITY %>" min="1" readonly />
+                                        <button onclick="changeQuantity(1, '<%= item.B_NO %>')">+</button>
+                                    </div>
+                                </div>
+                                <div class="order_price_container">
+                                    <p class="label">주문금액</p>
+                                    <p class="total_price" id="total_price_<%= item.B_NO %>" data-index="<%= item.B_NO %>">
+                                        <%= (item.B_PRICE * item.WL_QUANTITY).toLocaleString('ko-KR') %>원
+                                    </p>
+                                </div>
+                                
+                                <div class="button_container">
+                                    <a href="#none" class="button1">관심상품</a>
+                                    <a href="#none" class="button2">주문하기</a>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <div class="none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="65" height="64" fill="none" viewBox="0 0 65 64" class="icon" role="img">
+                                <path d="M63.3 32C63.3 49.0104 49.5104 62.8 32.5 62.8C15.4896 62.8 1.7 49.0104 1.7 32C1.7 14.9896 15.4896 1.2 32.5 1.2C49.5104 1.2 63.3 14.9896 63.3 32Z" stroke="#D9D9D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M32.5 18.6665V34.6665" stroke="#D9D9D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                                <path d="M32.5 40V44" stroke="#D9D9D9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                            <p>장바구니에 담긴 상품이 없습니다.</p>
+                        </div>
+                        
+                    <% } %>
+                </div>
+            
+                <% if (wishlist.length > 0) { %>
+                    <div class="price_wrap">
+                        <div class="price_info">
+                            <h4 class="total_amount">
+                                총 상품금액 
+                                <span id="total_amount"></span>
+                            </h4>
+                            <h4 class="total_amount">
+                                배송비
+                                <span id="delivery_amount"></span>
+                            </h4>
+                            <h4 class="total_amount">
+                                결제예정금액
+                                <span id="final_amount">0원</span>
+                            </h4>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+            <h3>이용안내</h3>
+            <div class="inner">
+                <h4>장바구니 이용안내</h4>
+                <ul>
+                    <li>선택하신 상품의 수량을 변경하시려면 수량변경 후 [변경] 버튼을 누르시면 됩니다.</li>
+                    <li>[관심상품] 버튼을 누르시면 내 정보에 입력됩니다.</li>
+                    <li>장바구니와 관심상품을 이용하여 원하시는 상품만 주문하거나 관심상품으로 등록하실 수 있습니다.</li>
+                </ul>
+                
+                <h4>무이자할부 이용안내</h4>
+                <ul>
+                    <li>상품별 무이자할부 혜택을 받으시려면 무이자할부 상품만 선택하여 [주문하기] 버튼을 눌러 주문/결제 하시면 됩니다.</li>
+                    <li>[전체 상품 주문] 버튼을 누르시면 장바구니의 구분없이 선택된 모든 상품에 대한 주문/결제가 이루어집니다.</li>
+                    <li>단, 전체 상품을 주문/결제하실 경우, 상품별 무이자할부 혜택을 받으실 수 없습니다.</li>
+                    <li class=" ">무이자할부 상품은 장바구니에서 별도 무이자할부 상품 영역에 표시되어, 무이자할부 상품 기준으로 배송비가 표시됩니다.<br>실제 배송비는 함께 주문하는 상품에 따라 적용되오니 주문서 하단의 배송비 정보를 참고해주시기 바랍니다.</li>
+                    <li class="displaynone">무이자할부 상품은 장바구니에서 별도 무이자할부 상품 영역에 표시됩니다.</li>
+                </ul>
+            </div>
+            
+        </div>
+    </article>
+    
+<%- include('../include/footer.ejs') %>
+
+<script src="/js/info/shopping.js"></script>  
+</body>
+</html>
