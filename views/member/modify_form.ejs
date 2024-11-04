@@ -20,21 +20,27 @@
             </div>
             <div class="content">
                 <!-- <form action="/member/id_confirm" name="signup_form" method="post" enctype="multipart/form-data"> -->
-                <form action="/member/modify_confirm" name="modify_form" method="post">
+                <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post">
                     <table class="signupForm_table">
-                        <tr>
-                            <td>아이디</td>
-                            <input type="hidden" name="m_no" value="<%= loginedMember.M_NO %>">
-                            <td><input type="text" class="id_confirm" id="m_id" name="m_id" value="<%= loginedMember.M_ID %>" readonly></td>
-                        </tr>
-                        <tr>
-                            <td>비밀번호</td>
-                            <td><input type="password" id="m_pw" name="m_pw" value=""></td>
-                        </tr>
-                        <tr>
-                            <td>비밀번호 확인</td>
-                            <td><input type="password" id="m_pw_again" name="m_pw_again" value=""></td>
-                        </tr>
+                        <%
+                            if (loginedMember.M_ID !== null) {
+                        %>
+                                <tr>
+                                    <td>아이디</td>
+                                    <input type="hidden" name="m_no" value="<%= loginedMember.M_NO %>">
+                                    <td><input type="text" class="id_confirm" id="m_id" name="m_id" value="<%= loginedMember.M_ID %>" readonly></td>
+                                </tr>
+                                <tr>
+                                    <td>비밀번호</td>
+                                    <td><input type="password" id="m_pw" name="m_pw" value=""></td>
+                                </tr>
+                                <tr>
+                                    <td>비밀번호 확인</td>
+                                    <td><input type="password" id="m_pw_again" name="m_pw_again" value=""></td>
+                                </tr>    
+                        <%
+                        }
+                        %>
                         <tr>
                             <td>이메일</td>
                             <td><input type="text" id="m_mail" name="m_mail" value="<%= loginedMember.M_MAIL %>"></td>
@@ -46,7 +52,10 @@
                     </table>
                     <input type="button" value="정보수정" onclick="modifyForm();">
                     <input type="reset" value="초기화">
-                    <a href="/member/delete_confirm" class="deleteBtn">회원 탈퇴</a>
+                    <input type="button" value="회원탈퇴" onclick="confirmDelete();">
+
+                    <!-- <button type="button" onclick="confirmDelete">회원탈퇴</button> -->
+                    <!-- <a href="/member/delete_confirm" class="deleteBtn">회원 탈퇴</a> -->
                     <!-- <input type="text" class="id_confirm" id="m_id" name="m_id" placeholder="아이디"><br>
                     <div id="mIdDivResult"></div><br>
                     <input type="password" id="m_pw" name="m_pw" placeholder="비밀번호"><br>
@@ -61,6 +70,32 @@
                     <input type="button" value="회원가입" onclick="signupForm();">  
                     <input type="reset" value="초기화"> -->
                 </form>
+                <form action="/auth/kakao/unlink" id="kakaoDelete" method="post">
+                    <button type="submit">카카오 탈퇴</button>
+                </form>
+
+
+                <script>
+                    function confirmDelete() {
+                        if (confirm('정말로 회원탈퇴 하시겠습니까?')) {
+                            // 사용자가 확인하면, 탈퇴 요청을 위한 폼을 제출합니다.
+                            // 예를 들어, '/member/delete_confirm' 경로로 보내는 hidden input 추가
+                            const deleteForm = document.createElement('form');
+                            deleteForm.method = 'post';
+                            deleteForm.action = '/member/delete_confirm'; // 회원탈퇴 요청 경로
+                    
+                            // 필요한 데이터를 hidden input으로 추가
+                            const mNoInput = document.createElement('input');
+                            mNoInput.type = 'hidden';
+                            mNoInput.name = 'm_no';
+                            mNoInput.value = document.querySelector('input[name="m_no"]').value; // 기존 m_no 값 가져오기
+                            deleteForm.appendChild(mNoInput);
+                    
+                            document.body.appendChild(deleteForm);
+                            deleteForm.submit(); // 폼 제출
+                        }
+                    }
+                    </script>
             </div>
         </div>
     </article>
