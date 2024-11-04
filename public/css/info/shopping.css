@@ -1,0 +1,252 @@
+article {
+    width:100%;
+    margin-top:205px;
+    margin-bottom:125px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+a:hover{
+    text-decoration: none;
+}
+.article_wrap{
+    width:1300px;
+    margin: 0 auto;
+    margin-bottom:150px;    
+}
+.article_wrap h2{
+    text-align: center;
+    margin-bottom:50px;
+}
+.article_wrap > h4{
+    margin-bottom: 30px;
+}
+.product{
+    padding:20px 15px;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+    margin-bottom:30px;
+}
+
+.cart_container {
+    display: flex;
+    gap: 20px; 
+}
+
+.cart_wrap {
+    flex: 5;
+}
+
+.price_wrap {
+    width:360px;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+.price_info{
+    width:360px;
+    height:230px;
+    border:1px solid #000;
+    padding:30px 24px;
+    box-sizing: border-box;
+}
+
+.total_amount {
+    display: flex;
+    align-items: center;
+    margin-bottom:20px;
+}
+.total_amount:nth-child(1),
+.total_amount:nth-child(2){
+    font-weight: 300;
+}
+
+.total_amount:nth-child(2){
+    margin-bottom:30px;
+    padding-bottom: 30px;
+    border-bottom:1px solid #ccc;
+}
+
+.total_amount span {
+    margin-left: auto;
+    text-align: right;
+}
+
+.cart_item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+}
+.remove_item {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.cart_item img {
+    margin-right: 20px;
+}
+
+.item_details {
+    margin-top:20px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+}
+
+.item_name {
+    font-weight: bold;
+}
+
+.item_price {
+    color: #777;
+    margin-top: 5px;
+}
+
+.quantity_control {
+    display: flex;
+    align-items: center;
+    height:80px;
+    border-bottom: 1px solid #ccc;
+}
+
+.quantity_label {
+    flex: 7;
+    margin: 0;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+
+.control_buttons {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    justify-content: flex-end;
+}
+
+.control_buttons button {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+}
+
+.control_buttons input {
+    width: 50px;
+    text-align: center;
+}
+
+.quantity_control button{
+    width:30px;
+    height:30px;
+    border-radius: 0;
+    border:1px solid #ccc;
+    background-color: #fff;
+}
+.quantity_control input{
+    width: 45px;
+    height:28px;
+    line-height: 25px;
+    border-radius: 0;
+    border:1px solid #ccc;
+    background-color: #fff;
+    text-align: center;
+    padding-left:12px;
+    margin: 0px -7px;
+}
+.order_price_container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0 10px 0;
+}
+
+.label {
+    flex: 8;
+    margin: 0;
+}
+
+.total_price {
+    flex: 2;
+    text-align: right;
+    margin: 0;
+    font-weight: bold;
+    font-size:1.1em;
+}
+
+.button_container {
+    display: flex;
+    gap: 10px;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+}
+.button1,
+.button2 {
+    flex: 1;
+    text-align: center; 
+    padding: 10px 0;
+    text-decoration: none; 
+    border: 1px solid #d0ac88; 
+    background-color: #fff;
+    color: #d0ac88;
+}
+.button2{
+    background-color: #d0ac88;
+    color:#fff;
+}
+.none{
+    margin : 0 auto;
+    height:300px;
+    border-bottom: 1px solid #ccc;
+}
+svg{
+    text-align: center;
+    margin:0 auto;
+}
+
+.none {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center; 
+    height: 400px;
+}
+
+.none svg {
+    margin-bottom: 10px;
+}
+
+.none p{
+    text-align: center;
+    color: #ccc;
+}
+h3{
+    margin: 40px 0 20px 0;
+}
+.inner{
+    width:1300px;
+    padding: 20px;
+    border:1px solid #ccc;
+    border-top:2px solid #000;
+    box-sizing: border-box;
+    font-size:0.9em
+}
+.inner h4{
+    margin-bottom: 15px;
+}
+.inner ul {
+    margin-bottom:10px;
+    color:#6d6d6d;
+    font-size: 0.8em;
+    line-height: 20px;
+}
+.inner ul li{
+    list-style: none;
+}
+
+

@@ -152,8 +152,24 @@ SELECT * FROM TBL_QNA;
 DROP TABLE TBL_QNA;
 
 INSERT INTO TBL_QNA (Q_CONTENT, M_NO, B_NO, Q_DATE, Q_STATUS, Q_SECRET, A_CONTENT, A_DATE) VALUES
-('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 0, 0, '맛있니?', NOW()),
-('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 0, 0, NULL, NULL);
+('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 1, 0, '맛있니?', NOW()),
+('맛있나요?.', 1, 1, NOW(), 0, 0, NULL, NULL);
+
+
+-- 장바구니 테이블 
+CREATE TABLE TBL_WISHLIST (
+    WL_NO INT AUTO_INCREMENT,              
+    M_NO INT,                              
+    B_NO INT NOT NULL,
+    WL_QUANTITY INT DEFAULT 1,
+    WL_DATE TIMESTAMP DEFAULT NOW(),        
+    PRIMARY KEY (WL_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)
+);
+
+SELECT * FROM TBL_WISHLIST;
+DROP TABLE TBL_WISHLIST;
 
 
 

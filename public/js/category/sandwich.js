@@ -27,7 +27,7 @@ function axios_sandwich_list(pageNum, sortOption) {
                         </a>
                         <div class="box">
                             <p><a href="#none">WISH</a></p>
-                            <p><a href="#none">ADD</a></p>
+                            <p><a href="#none" onclick="addToCart(${sandwich.B_NO})">ADD</a></p> 
                         </div>
                         <a href="/product/?no=${sandwich.B_NO}">
                             <p class="name">${sandwich.B_NAME}</p>
@@ -69,4 +69,28 @@ function renderSandwichPaginationButtons(pageMaker) {
     }
 
     $('#pagination_wrap').html(pagination);
+}
+
+function addToCart(breadId) {
+    fetch('/info/add-to-cart', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ breadId: breadId })
+    })
+    .then(response => {
+        if (response.status === 401) {
+            alert("로그인이 필요합니다.");
+            window.location.href = '/member/login';
+        } else {
+            return response.json();
+        }
+    })
+    .then(data => {
+        if (data && data.success) {
+            alert("장바구니에 제품이 등록되었습니다.");
+        }
+    })
+    .catch(error => console.error('Error:', error));
 }

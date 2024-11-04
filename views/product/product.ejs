@@ -36,18 +36,6 @@
                         <% if (selectedBread.B_IMG_NAME4) { %>
                             <img class="thum" src="<%= selectedBread.B_IMG_NAME4 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">
                         <% } %>
-                        <% if (selectedBread.B_IMG_NAME5) { %>
-                            <img class="thum" src="<%= selectedBread.B_IMG_NAME5 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">
-                        <% } %>
-                        <% if (selectedBread.B_IMG_NAME6) { %>
-                            <img class="thum" src="<%= selectedBread.B_IMG_NAME6 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">
-                        <% } %>
-                        <% if (selectedBread.B_IMG_NAME7) { %>
-                            <img class="thum" src="<%= selectedBread.B_IMG_NAME7 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">
-                        <% } %>
-                        <% if (selectedBread.B_IMG_NAME8) { %>
-                            <img class="thum" src="<%= selectedBread.B_IMG_NAME8 %>" alt="<%= selectedBread.B_NAME %>" onclick="changeMainImage(this)">
-                        <% } %>
                     </div>
                 </div>
                 <div class="product_info">
@@ -67,19 +55,18 @@
                         <input type="hidden" id="max_quantity" value="<%= selectedBread.B_LIMIT_SALES_COUNT %>">
                     
                         <div class="quantity_control">
-                            <button onclick="changeQuantity(-1)">-</button>
-                            <input type="number" id="quantity" value="1" min="1" readonly />
-                            <button onclick="changeQuantity(1)">+</button>
-                            <p id="total_price"><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                            <button onclick="changeQuantity(-1, '<%= selectedBread.B_NO %>')">-</button>
+                            <input type="number" id="quantity_<%= selectedBread.B_NO %>" class="quantity" value="1" min="1" readonly />
+                            <button onclick="changeQuantity(1, '<%= selectedBread.B_NO %>')">+</button>
                         </div>
                         
                         <div class="total_price">
-                            <h3 class="price" id="total_price"><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></h3>
+                            <h3 class="price" id="total_price"><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원</h3>
                             <h2 class="total">TOTAL</h2>
                         </div>
                         <div class="buy">
                             <p><a href="#none">BUY IT NOW</a></p>
-                            <p><a href="#none">CART</a></p>
+                            <p><a href="#none" onclick="addToWishlist('<%= selectedBread.B_NO %>')">CART</a></p>
                             <p><a href="#none">WISH LIST</a></p>                        
                         </div>
                     
@@ -98,6 +85,54 @@
 <%- include('../include/footer.ejs') %>
 
 <script src="/js/product/product.js"></script>
+
+<script>
+    function changeQuantity(amount, breadId) {
+        const quantityInput = document.getElementById(`quantity_${breadId}`);
+        const basePrice = parseInt(document.getElementById("base_price").textContent);
+        const totalPriceElement = document.getElementById("total_price");
+
+        let quantity = parseInt(quantityInput.value) + amount;
+        quantity = quantity < 1 ? 1 : quantity; // 최소 수량 1로 제한
+        quantityInput.value = quantity;
+
+        // 총 가격 업데이트
+        const totalPrice = basePrice * quantity;
+        totalPriceElement.textContent = totalPrice.toLocaleString('ko-KR') + "원";
+    }
+
+    function addToWishlist(breadId) {
+        const quantityInput = document.getElementById(`quantity_${breadId}`);
+        if (!quantityInput) {
+            console.error(`수량 입력 필드를 찾을 수 없습니다. breadId: ${breadId}`);
+            return;
+        }
+        const quantity = quantityInput.value;
+
+        fetch('/info/add-to-wishlist', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ breadId: breadId, quantity: quantity })
+        })
+        .then(response => {
+            if (response.status === 401) {
+                alert("로그인이 필요합니다.");
+                window.location.href = '/member/login';
+            } else {
+                return response.json();
+            }
+        })
+        .then(data => {
+            if (data && data.success) {
+                alert("장바구니에 제품이 등록되었습니다.");
+                window.location.href = '/info/shopping';
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
     
 </body>
 </html>

@@ -22,7 +22,7 @@ router.get('/bread_list', (req, res) => {
 
 router.get('/cake', (req, res) => {
     console.log('/cake')
-    listService.cake(req, res);
+    listService.cake(req, res, req.user);
 });
 
 router.get('/cake_list', (req, res) => {
@@ -37,7 +37,7 @@ router.get('/cake_list', (req, res) => {
 
 router.get('/sandwich', (req, res) => {
     console.log('/sandwich')
-    listService.sandwich(req, res);
+    listService.sandwich(req, res, req.user);
 });
 router.get('/sandwich_list', (req, res) => {
     console.log("Get sandwich List()");
