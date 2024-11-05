@@ -28,6 +28,7 @@ a:hover{
 
 .cart_container {
     display: flex;
+    justify-content: space-between;
     gap: 20px; 
 }
 
@@ -36,18 +37,32 @@ a:hover{
 }
 
 .price_wrap {
-    width:360px;
-    display: flex;
-    justify-content: center;
+    width: 360px;
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
     padding: 10px;
+    z-index: 10;
 }
+
 .price_info{
     width:360px;
     height:230px;
     border:1px solid #000;
     padding:30px 24px;
     box-sizing: border-box;
+    background-color: #fff;
 }
+
+.order_container {
+    display: flex;
+    flex-direction: column; 
+    gap: 10px;
+    width: 360px;
+    margin-top:20px;
+    height:50px;
+}
+
 
 .total_amount {
     display: flex;
@@ -180,9 +195,7 @@ a:hover{
 .button_container {
     display: flex;
     gap: 10px;
-    border-bottom: 1px solid #ccc;
     margin-bottom: 30px;
-    padding-bottom: 30px;
 }
 .button1,
 .button2 {
@@ -249,4 +262,24 @@ h3{
     list-style: none;
 }
 
+
+.item_selection {
+    flex-shrink: 0; /* 크기가 줄어들지 않도록 고정 */
+    padding-top: 5px; /* 체크박스 위치 조정 */
+}
+
+.select_item {
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    left:0px;
+    top:15px;
+}
+.info_wrap{
+    padding-left:45px;
+    position: relative;
+    box-sizing: border-box;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+}
 
