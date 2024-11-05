@@ -8,6 +8,6 @@ router.post("/add-to-cart", infoController.addToCart);
 router.delete("/remove_wishrist/:breadId", infoController.removeWishlist)
 router.get("/order", infoController.orderPage);
 router.post("/update-quantity", infoController.updateQuantity);
-router.post("/order-selected", infoController.orderSelectedPage);
+router.get("/order-selected", infoController.orderSelectedPage);
 
 module.exports = router;

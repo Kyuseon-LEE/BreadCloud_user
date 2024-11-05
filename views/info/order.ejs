@@ -79,26 +79,28 @@
             </form>
             
             <!-- 주문 상품 리스트 -->
-            <div class="product_list">
-                <h2>주문상품</h2>
-                <% if (wishlist && wishlist.length > 0) { %>
-                    <% wishlist.forEach((product, index) => { %>
-                        <div class="product-item" data-index="<%= index %>">                            
-                            <img src="<%= product.B_IMG_NAME1 %>" alt="<%= product.B_NAME %>" width="100">
-                            <div class="item_details">
-                                <p class="item_name"><%= product.B_NAME %></p>
-                                <p>수량: <%= product.WL_QUANTITY %></p>
-                                <p class="total_price" id="total_price_<%= product.B_NO %>" data-index="<%= product.B_NO %>">
-                                    <%= (product.B_PRICE * product.WL_QUANTITY).toLocaleString('ko-KR') %>
-                                </p>
-                            </div>
-                        </div>
-                    <% }); %>
-                <% } else { %>
-                    <p>장바구니에 담긴 상품이 없습니다.</p>
-                <% } %>
+            <% console.log("EJS wishlist:", wishlist); %> <!-- EJS 템플릿에서 바로 로그 -->
+<div class="product_list">
+    <h2>주문상품</h2>
+    <% if (wishlist && wishlist.length > 0) { %>
+        <% wishlist.forEach((product, index) => { %>
+            <div class="product-item" data-index="<%= index %>">                            
+                <img src="<%= product.B_IMG_NAME1 %>" alt="<%= product.B_NAME %>" width="100">
+                <div class="item_details">
+                    <p class="item_name"><%= product.B_NAME %></p>
+                    <p>수량: <%= product.WL_QUANTITY %></p>
+                    <p class="total_price" id="total_price_<%= product.B_NO %>" data-index="<%= product.B_NO %>">
+                        <%= (product.B_PRICE * product.WL_QUANTITY).toLocaleString('ko-KR') %>
+                    </p>
+                </div>
             </div>
+        <% }); %>
+    <% } else { %>
+        <p>장바구니에 담긴 상품이 없습니다.</p>
+    <% } %>
+</div>
 
+            
             <!-- 결제 정보 -->
             <div class="pay_info">
                 <h2>결제정보</h2>
