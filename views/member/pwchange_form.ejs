@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="/css/member/signup_form.css" rel="stylesheet" type="text/css">
+    <script src="/js/member/pwchange_form.js"></script>
+</head>
+<body>
+    
+    <%- include('../include/header.ejs')%>
+    <%- include('../include/nav.ejs')%>
+
+    <article>
+        <div class="article_wrap">
+            <div class="title">
+                <h4>비밀번호 변경</h4>
+            </div>
+            <div class="content">
+                <form action="/member/pwchange_confirm" name="pwchange_form" method="post">
+                    <table class="signupForm_table">
+                        <tr>
+                            <td>현재 비밀번호</td>
+                            <td><input type="password" name="m_pw"></td>
+                        </tr>
+                        <tr>
+                            <td>새로운 비밀번호</td>
+                            <td><input type="password" name="m_new_pw"></td>
+                        </tr>
+                        <tr>
+                            <td>새로운 비밀번호 확인</td>
+                            <td><input type="password" name="m_new_pw_again"></td>
+                        </tr>
+                    </table>
+                    <input type="button" value="변경" onclick="pwChangeForm();">
+                    <input type="reset" value="초기화">
+                </form>
+            </div>
+        </div>
+    </article>
+
+    <%- include('../include/footer.ejs')%>
+    
+</body>
+</html>

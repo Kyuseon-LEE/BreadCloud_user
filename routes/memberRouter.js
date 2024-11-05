@@ -13,5 +13,7 @@ router.get('/modify_form', memberController.modifyForm);
 router.post('/modify_confirm', memberController.modifyConfirm);
 router.post('/delete_confirm', memberController.deleteConfirm);
 router.post('/auth/kakao/unlink', memberController.kakaoDelete);
+router.get('/password_check', memberController.passwordCheck);
+router.post('/pwcheck_confirm', memberController.pwcheckConfirm);
 
 module.exports = router;
