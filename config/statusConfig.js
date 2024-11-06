@@ -16,6 +16,13 @@ const statusConfig = {
     CHECKED_TOKEN: 13,
     WRITE_SUCCESS: 14,
     WRITE_FAIL: 15,
+    KAKAO_DELETE_SUCCESS: 16, 
+    KAKAO_DELETE_FAIL: 17,
+    EXIST_PW: 18, 
+    PASSWORD_CHECK_SUCCESS: 19, 
+    PASSWORD_CHECK_FAIL: 20, 
+    PASSWORD_CHANGE_SUCCESS: 21, 
+    PASSWORD_CHANGE_FAIL: 22
 }
 
 module.exports = statusConfig;
