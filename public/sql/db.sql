@@ -63,8 +63,8 @@ CREATE TABLE TBL_BREAD_CATEGORY(
     BC_MOD_DATE DATETIME DEFAULT NOW(),
     PRIMARY KEY(BC_NO)
 );
-SELECT * FROM TBL_BREAD_CATEGORY;
 
+SELECT * FROM TBL_BREAD_CATEGORY;
 
 INSERT INTO TBL_BREAD_CATEGORY (BC_NAME) VALUES ('빵');
 INSERT INTO TBL_BREAD_CATEGORY (BC_NAME) VALUES ('케이크');
@@ -99,7 +99,7 @@ WHERE B.AL_NO = 2;
 CREATE TABLE TBL_REVIEW (
     R_NO INT AUTO_INCREMENT, 
     B_NO INT, 
-    M_NO INT,                                    
+    M_NO INT NOT NULL,                                    
     R_COMMENT VARCHAR(500) NOT NULL,
     R_RATING TINYINT CHECK (R_RATING BETWEEN 1 AND 5),  
     R_REG_DATE DATETIME DEFAULT NOW(),
@@ -109,7 +109,7 @@ CREATE TABLE TBL_REVIEW (
     FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
 );
 SELECT * FROM TBL_REVIEW;
-
+DROP TABLE TBL_REVIEW;
 
 -- 별점 계산
 SELECT B_NO, AVG(R_RATING) AS average_rating
@@ -152,9 +152,8 @@ SELECT * FROM TBL_QNA;
 DROP TABLE TBL_QNA;
 
 INSERT INTO TBL_QNA (Q_CONTENT, M_NO, B_NO, Q_DATE, Q_STATUS, Q_SECRET, A_CONTENT, A_DATE) VALUES
-('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 1, 0, '맛있니?', NOW()),
-('맛있나요?.', 1, 1, NOW(), 0, 0, NULL, NULL);
-
+('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 0, 0, '맛있니?', NOW()),
+('이 빵은 구매 후 얼마나 오래 보관할 수 있는지 궁금합니다.', 1, 1, NOW(), 0, 0, NULL, NULL);
 
 -- 장바구니 테이블 
 CREATE TABLE TBL_WISHLIST (
@@ -171,10 +170,30 @@ CREATE TABLE TBL_WISHLIST (
 ALTER TABLE TBL_WISHLIST ADD UNIQUE KEY unique_member_bread (M_NO, B_NO);
 
 SELECT * FROM TBL_WISHLIST;
+DROP TABLE TBL_WISHLIST;
 
 
+CREATE TABLE TBL_ORDER (
+    ORDER_NO INT AUTO_INCREMENT,           -- 주문 번호
+    M_NO INT NOT NULL,                     -- 회원 번호
+    ORDER_ID VARCHAR(50) NOT NULL,         -- 주문 ID (Toss 결제와 연동되는 고유 ID)
+    ORDER_NAME VARCHAR(100) NOT NULL,      -- 주문 상품 이름
+    ORDER_AMOUNT INT NOT NULL,             -- 결제 금액
+    ORDER_DATE TIMESTAMP DEFAULT NOW(),    -- 주문 날짜
+    RECIPIENT VARCHAR(50),                 -- 받는 사람 이름
+    PHONE VARCHAR(20),                     -- 연락처
+    ZIPCODE VARCHAR(10),                   -- 우편번호
+    ADDRESS VARCHAR(255),                  -- 주소
+    PRIMARY KEY (ORDER_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
+);
 
 
+ALTER TABLE TBL_ORDER 
+ADD COLUMN QUANTITY INT NOT NULL DEFAULT 1;  -- 상품 수량을 추가, 기본값은 1
+
+SELECT * FROM TBL_ORDER;
+DROP TABLE TBL_ORDER;
 
 
 

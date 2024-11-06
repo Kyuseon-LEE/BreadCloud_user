@@ -1,17 +1,11 @@
+// routes/tossRoutes.js
 const express = require('express');
 const tossController = require('../lib/toss/tossController');
 const router = express.Router();
 
-router.post('/toss-pay', (req, res, next) => {
-    next();
-}, tossController.initiatePayment);
-
-
-router.get('/success', (req, res) => {
-    const orderId = req.query.orderId;
-    const amount = req.query.amount;
-
-    res.render('info/success', { orderId, amount });
-});
+router.post('/toss-pay', tossController.initiatePayment);
+router.get('/toss/success', tossController.successPayment);
+router.get('/toss/fail', tossController.failPayment);
+router.post('/toss/confirm-payment', tossController.confirmPayment);
 
 module.exports = router;
