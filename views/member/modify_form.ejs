@@ -41,11 +41,28 @@
                         <%
                         }
                         %>
-                        <tr>
-                            <td>이메일</td>
-                            <input type="hidden" name="m_no" value="<%= loginedMember.M_NO %>">
-                            <td><input type="text" id="m_mail" name="m_mail" value="<%= loginedMember.M_MAIL %>"></td>
-                        </tr>
+
+                        <%
+                            if (loginedMember.M_GOOGLE_ID) {
+                        %>
+                                <tr>
+                                    <td>이메일</td>
+                                    <input type="hidden" name="m_no" value="<%= loginedMember.M_NO %>">
+                                    <td><input type="text" id="m_mail" name="m_mail" value="<%= loginedMember.M_MAIL %>" readonly disabled></td>
+                                </tr>
+
+                        <%
+                            } else {
+                        %>
+                                <tr>
+                                    <td>이메일</td>
+                                    <input type="hidden" name="m_no" value="<%= loginedMember.M_NO %>">
+                                    <td><input type="text" id="m_mail" name="m_mail" value="<%= loginedMember.M_MAIL %>"></td>
+                                </tr>
+
+                        <%
+                            }
+                        %>
                         <tr>
                             <td>휴대전화</td>
                             <td><input type="text" id="m_phone" name="m_phone" value="<%= loginedMember.M_PHONE %>"></td>
@@ -73,6 +90,9 @@
                 </form>
                 <form action="/member/auth/kakao/unlink" id="kakaoDelete" method="post">
                     <button type="submit">카카오 탈퇴</button>
+                </form>
+                <form action="/member/auth/google/unlink" id="googleDelete" method="post">
+                    <button type="submit">구글 탈퇴</button>
                 </form>
 
 
