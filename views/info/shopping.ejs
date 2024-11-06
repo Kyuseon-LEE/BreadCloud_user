@@ -20,20 +20,21 @@
             <div class="cart_container">
                 <div class="cart_wrap">
                     <% if (wishlist.length > 0) { %>
-                        <p class="product">상품</p>
+                        <p class="product">상품(<%= wishlist.length %>)</p>
                         <% wishlist.forEach((item, index) => { %>                              
                             <div class="info_wrap" data-index="<%= index %>">
-                                
+                                <div class="item_selection">
+                                    <input type="checkbox" class="select_item" data-index="<%= item.B_NO %>">
+                                </div>                                
                                 <div class="cart_item" data-index="<%= index %>">
                                     <button class="remove_item" onclick="removeItem('<%= item.B_NO %>', '<%= index %>')">X</button>
                                     <img src="<%= item.B_IMG_NAME1 %>" width="120">
                                     <div class="item_details">
                                         <p class="item_name"><%= item.B_NAME %></p>
-                                        <p class="item_price" data-price="<%= item.B_PRICE %>"><%= item.B_PRICE.toLocaleString('ko-KR') %>원</p>
+                                        <p class="item_price" data-price="<%= item.B_PRICE %>"><%= item.B_PRICE.toLocaleString('ko-KR') %></p>
                                     </div>            
                                     <input type="hidden" class="base_price" data-index="<%= item.B_NO %>" value="<%= item.B_PRICE %>">
                                     <input type="hidden" class="max_quantity" data-index="<%= item.B_NO %>" value="<%= item.B_LIMIT_SALES_COUNT %>">
-
                                 </div>
             
                                 <div class="quantity_control">
@@ -47,13 +48,13 @@
                                 <div class="order_price_container">
                                     <p class="label">주문금액</p>
                                     <p class="total_price" id="total_price_<%= item.B_NO %>" data-index="<%= item.B_NO %>">
-                                        <%= (item.B_PRICE * item.WL_QUANTITY).toLocaleString('ko-KR') %>원
+                                        <%= (item.B_PRICE * item.WL_QUANTITY).toLocaleString('ko-KR') %>
                                     </p>
                                 </div>
                                 
                                 <div class="button_container">
                                     <a href="#none" class="button1">관심상품</a>
-                                    <a href="#none" class="button2">주문하기</a>
+                                    <a href="/info/order-selected?selectedItems=<%= item.B_NO %>" class="button2">주문하기</a>
                                 </div>
                             </div>
                         <% }); %>
@@ -86,6 +87,11 @@
                                 <span id="final_amount">0원</span>
                             </h4>
                         </div>
+                        <div class="order_container">
+                            <a href="/info/order" class="button2" id="orderAllButton">전체상품주문</a>
+                            <button class="button1" id="orderSelectedButton">선택상품주문</button>
+                        </div>
+                        
                     </div>
                 <% } %>
             </div>
@@ -114,5 +120,6 @@
 <%- include('../include/footer.ejs') %>
 
 <script src="/js/info/shopping.js"></script>  
+
 </body>
 </html>

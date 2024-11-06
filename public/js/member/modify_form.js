@@ -3,11 +3,7 @@ function modifyForm() {
 
     let form = document.modify_form;
 
-    if (form.m_pw.value !== m_pw_again.value) {
-        alert('비밀번호가 일치하지 않습니다');
-        form.m_pw.focus();
-        
-    } else if (form.m_mail.value === '') {
+    if (form.m_mail.value === '') {
         alert('메일주소를 입력하세요');
         form.m_mail.focus();
 

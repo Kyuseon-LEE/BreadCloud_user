@@ -1,0 +1,231 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+}
+article{
+    margin: 0 auto;
+    width:800px;
+    margin-bottom:100px;
+}
+.title{
+    background-color: #000;
+    color:#fff;
+    margin-top:200px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    text-align: center;
+    height:70px;
+    line-height: 70px;
+    font-weight: 500;
+
+}
+.delivery-container {
+    width:800px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    width: 120px;
+    margin-right: 10px;
+    font-weight: 300;
+    display: inline-block;
+}
+.form-group:first-child input{
+    width:80%;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.zipcode{
+    width:60%;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+    border-right:none;
+
+}
+.address-search{
+    width:80px;
+    height:40px;
+    background-color: #fff;
+    border:1px solid #5e5e5e;
+    color: #000;
+    padding-bottom: 1.5px;
+    margin-left:-5px;
+}
+.address-group{
+    display: inline-block;
+    margin-bottom:10px;
+    
+}
+.address-input{
+    width:606px;
+    height:40px;
+    border:1px solid #ccc;
+    box-sizing: border-box;
+    display: block;
+    margin-left:134.5px;
+    margin-bottom:10px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.required {
+    color: red;
+}
+
+.phone-group{
+    display: inline-block;
+    margin-bottom:10px;    
+}
+.phone-group select{
+    width:196px;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.phone-group input{
+    width:200px;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.email-group{
+    display: inline-block;
+    margin-bottom:10px;    
+}
+.email-group select{
+    width:291px;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.email-group input{
+    width:292px;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+#message-select{
+    width:80%;
+    height:40px;
+    border:1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+}
+.product_list{
+    margin-bottom:50px;
+}
+.product-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    border-bottom : 1px dotted #ccc;
+}
+.product-item:last-child {
+    border-bottom : none;
+}
+.product-item img{
+    margin-right:20px;
+}
+.item_details {
+    margin-top:20px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+}
+.remove_item {
+    position: absolute;
+    top: 20px;
+    right: 5px;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.item_details p{
+    font-weight: 400;
+    font-size:0.8em;
+    line-height: 35px;
+}
+
+.item_price {
+    color: #777;
+    margin-top: 5px;
+}
+.pay_info table{
+    border: none;
+}
+
+.pay_info table {
+    border: none;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    width:100%;
+}
+
+.pay_info table th,
+.pay_info table td {
+    border: none;
+}
+.pay_info table th{
+    text-align: left;
+    font-weight: 400;
+    height:30px;
+    line-height: 30px;
+    font-size:0.9em;
+    width:20%;
+}
+.pay_info table td{
+    text-align: right;
+    font-weight: 400;
+    height:30px;
+    line-height: 30px;
+    font-size:0.9em;
+    width:80%;
+}
+.pay_info table tr:last-child{
+    text-align: left;
+    font-weight: 400;
+    height:80px;
+    line-height: 80px;
+    font-size:0.9em;
+    width:20%;
+}
+.pay_info table tr:last-child th{
+    font-size:1.3em;
+    font-weight: bold;
+}
+.pay_info table tr:last-child td{
+    font-size:1.3em;
+    font-weight: bold;
+}

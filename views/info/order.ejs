@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link href="/css/info/order.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!--카카오 api-->
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>  
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        <h1 class="title">주문/결제</h1>
+        <div class="delivery-container">
+            
+            <h2>배송지</h2>
+            
+            <form class="delivery-form">
+                <!-- 받는사람 -->
+                <div class="form-group">
+                    <label for="recipient">받는사람 <span class="required">*</span></label>
+                    <input type="text" id="recipient" name="recipient" required>
+                </div>
+        
+                <!-- 주소 -->
+                <div class="form-group">
+                    <label>주소 <span class="required">*</span></label>
+                    <div class="address-group">
+                        <input type="text" id="zipcode" placeholder="우편번호" class="zipcode" readonly>
+                        <button type="button" class="address-search" onclick="execDaumPostcode()">주소검색</button>
+                    </div>
+                    <input type="text" id="address" placeholder="기본주소" class="address-input" readonly>
+                    <input type="text" id="addressDetail" placeholder="나머지 주소(선택 입력 가능)" class="address-input">
+                </div>
+                
+                <!-- 휴대전화 -->
+                <div class="form-group">
+                    <label>휴대전화 <span class="required">*</span></label>
+                    <div class="phone-group">
+                        <select>
+                            <option value="010">010</option>
+                            <option value="011">011</option>
+                            <option value="016">016</option>
+                        </select>
+                        <input type="text" maxlength="4" class="phone-input">
+                        <input type="text" maxlength="4" class="phone-input">
+                    </div>
+                </div>
+        
+                <!-- 이메일 -->
+                <div class="form-group">
+                    <label for="email">이메일 <span class="required">*</span></label>
+                    <div class="email-group">
+                        <input type="text" id="email" placeholder="이메일 입력" required>
+                        <span>@</span>
+                        <select>
+                            <option value="">직접입력</option>
+                            <option value="gmail.com">gmail.com</option>
+                            <option value="naver.com">naver.com</option>
+                            <option value="daum.net">daum.net</option>
+                        </select>
+                    </div>
+                </div>
+        
+                <!-- 메시지 선택 -->
+                <div class="form-group">
+                    <label for="message-select">메시지 선택</label>
+                    <select id="message-select">
+                        <option value="">-- 메시지 선택 (선택사항) --</option>
+                        <option value="1">부재 시 문 앞에 놓아주세요</option>
+                        <option value="2">경비실에 맡겨주세요</option>
+                        <option value="3">직접 받겠습니다</option>
+                    </select>
+                </div>
+            </form>
+            
+            <!-- 주문 상품 리스트 -->
+            <% console.log("EJS wishlist:", wishlist); %> <!-- EJS 템플릿에서 바로 로그 -->
+<div class="product_list">
+    <h2>주문상품</h2>
+    <% if (wishlist && wishlist.length > 0) { %>
+        <% wishlist.forEach((product, index) => { %>
+            <div class="product-item" data-index="<%= index %>">                            
+                <img src="<%= product.B_IMG_NAME1 %>" alt="<%= product.B_NAME %>" width="100">
+                <div class="item_details">
+                    <p class="item_name"><%= product.B_NAME %></p>
+                    <p>수량: <%= product.WL_QUANTITY %></p>
+                    <p class="total_price" id="total_price_<%= product.B_NO %>" data-index="<%= product.B_NO %>">
+                        <%= (product.B_PRICE * product.WL_QUANTITY).toLocaleString('ko-KR') %>
+                    </p>
+                </div>
+            </div>
+        <% }); %>
+    <% } else { %>
+        <p>장바구니에 담긴 상품이 없습니다.</p>
+    <% } %>
+</div>
+
+            
+            <!-- 결제 정보 -->
+            <div class="pay_info">
+                <h2>결제정보</h2>
+                <table>
+                    <tr>                    
+                        <th>주문상품</th>
+                        <td id="total_price">0</td>
+                    </tr>
+                    <tr>                    
+                        <th>배송비</th>
+                        <td id="delivery_fee">0</td>
+                    </tr>
+                    <tr>                    
+                        <th>할인</th>
+                        <td>0</td>
+                    </tr>
+                    <tr>                    
+                        <th>최종결제금액</th>
+                        <td id="final_price">0</td>
+                    </tr>                      
+                </table>
+            </div>
+        </div>
+    </article>
+    
+    <%- include('../include/footer.ejs') %>
+
+    <script>
+        function execDaumPostcode() {
+            new daum.Postcode({
+                oncomplete: function(data) {
+                    document.getElementById('zipcode').value = data.zonecode; // 우편번호
+                    document.getElementById('address').value = data.address; // 기본주소
+                    document.getElementById('addressDetail').focus();
+                }
+            }).open();
+        }
+
+        const wishlistData = JSON.parse('<%- JSON.stringify(wishlist || []) %>');
+
+function calculateTotalPrice() {
+    if (!Array.isArray(wishlistData)) {
+        console.error("wishlist가 배열이 아닙니다.");
+        return;
+    }
+
+    let totalPrice = 0;
+    wishlistData.forEach(item => {
+        totalPrice += item.B_PRICE * item.WL_QUANTITY;
+    });
+    document.getElementById('total_price').textContent = totalPrice.toLocaleString('ko-KR');
+
+    // 배송비 계산
+    const deliveryFee = totalPrice < 20000 ? 2500 : 0;
+    document.getElementById('delivery_fee').textContent = deliveryFee.toLocaleString('ko-KR');
+
+    // 최종 결제 금액 계산 (주문 상품 금액 + 배송비)
+    const finalPrice = totalPrice + deliveryFee;
+    document.getElementById('final_price').textContent = finalPrice.toLocaleString('ko-KR');
+}
+
+window.onload = calculateTotalPrice;
+    </script>
+
+</body>
+</html>
