@@ -8,6 +8,7 @@ const listRouter = require('./routes/listRouter');
 const memberRouter = require('./routes/memberRouter');
 const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
+const tossRouter = require('./routes/tossRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -64,6 +65,7 @@ app.use('/', homeRouter);
 app.use('/category', listRouter)
 app.use('/info', infoRouter)
 app.use('/QnA', chatRouter)
+app.use('/api', tossRouter);
 
 
 app.use('/member', memberRouter);

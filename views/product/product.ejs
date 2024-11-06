@@ -65,7 +65,7 @@
                             <h2 class="total">TOTAL</h2>
                         </div>
                         <div class="buy">
-                            <p><a href="#none">BUY IT NOW</a></p>
+                            <p><a href="#none" onclick="addToOrder('<%= selectedBread.B_NO %>')">BUY IT NOW</a></p>
                             <p><a href="#none" onclick="addToWishlist('<%= selectedBread.B_NO %>')">CART</a></p>
                             <p><a href="#none">WISH LIST</a></p>                        
                         </div>
@@ -132,6 +132,20 @@
         })
         .catch(error => console.error('Error:', error));
     }
+
+    function addToOrder(breadId) {
+    const quantityInput = document.getElementById(`quantity_${breadId}`);
+    if (!quantityInput) {
+        console.error(`수량 입력 필드를 찾을 수 없습니다. breadId: ${breadId}`);
+        return;
+    }
+    const quantity = quantityInput.value;
+
+    // 선택한 상품과 수량을 쿼리 파라미터로 추가하여 바로 이동
+    window.location.href = `/info/order-now?breadId=${breadId}&quantity=${quantity}`;
+}
+
+
 </script>
     
 </body>

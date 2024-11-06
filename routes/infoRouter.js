@@ -9,5 +9,7 @@ router.delete("/remove_wishrist/:breadId", infoController.removeWishlist)
 router.get("/order", infoController.orderPage);
 router.post("/update-quantity", infoController.updateQuantity);
 router.get("/order-selected", infoController.orderSelectedPage);
+router.get("/order-now", infoController.orderNow);
+
 
 module.exports = router;

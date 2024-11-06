@@ -197,6 +197,9 @@ a:hover{
     gap: 10px;
     margin-bottom: 30px;
 }
+.button1{
+    cursor: pointer;
+}
 .button1,
 .button2 {
     flex: 1;
@@ -206,6 +209,7 @@ a:hover{
     border: 1px solid #d0ac88; 
     background-color: #fff;
     color: #d0ac88;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
 }
 .button2{
     background-color: #d0ac88;

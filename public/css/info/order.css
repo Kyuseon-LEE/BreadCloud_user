@@ -21,7 +21,6 @@ article{
     height:70px;
     line-height: 70px;
     font-weight: 500;
-
 }
 .delivery-container {
     width:800px;
@@ -72,8 +71,9 @@ h2 {
     background-color: #fff;
     border:1px solid #5e5e5e;
     color: #000;
-    padding-bottom: 1.5px;
+    padding-bottom: 3px;
     margin-left:-5px;
+    cursor: pointer;
 }
 .address-group{
     display: inline-block;
@@ -228,4 +228,20 @@ h2 {
 .pay_info table tr:last-child td{
     font-size:1.3em;
     font-weight: bold;
+}
+
+.pay_method{
+    margin-top:50px;
+}
+
+.pay{
+    background-color: #000;
+    color:#fff;
+    margin-top:50px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    text-align: center;
+    height:70px;
+    line-height: 70px;
+    font-weight: 500;
+    cursor: pointer;
 }
