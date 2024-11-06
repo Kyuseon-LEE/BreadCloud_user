@@ -22,7 +22,9 @@ const statusConfig = {
     PASSWORD_CHECK_SUCCESS: 19, 
     PASSWORD_CHECK_FAIL: 20, 
     PASSWORD_CHANGE_SUCCESS: 21, 
-    PASSWORD_CHANGE_FAIL: 22
+    PASSWORD_CHANGE_FAIL: 22, 
+    KAKAO_LOGIN_SUCCESS: 23, 
+    KAKAO_LOGIN_FAIL: 24
 }
 
 module.exports = statusConfig;

@@ -11,12 +11,3 @@ function pwCheckForm() {
     document.forms["pwcheck_form"].submit();
 
 }
-
-    // let form = document.pwcheck_form;
-    // if (form.m_pw.value === '') {
-    //     alert('비밀번호를 입력하세요');
-    //     form.m_pw.focus();
-
-    // } else {
-    //     form.submit();
-    // }

@@ -16,5 +16,6 @@ router.post('/auth/kakao/unlink', memberController.kakaoDelete);
 router.get('/password_check', memberController.passwordCheck);
 router.post('/pwcheck_confirm', memberController.pwcheckConfirm);
 router.post('/pwchange_confirm', memberController.pwchangeConfirm);
+router.post('/kakao_signup_confirm', memberController.kakaoSignupConfirm);
 
 module.exports = router;
