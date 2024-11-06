@@ -55,28 +55,27 @@ document.addEventListener('DOMContentLoaded', function() {
         checkbox.addEventListener('change', updateTotalAmount);
     });
 
-    // 선택 상품 주문 버튼 클릭 이벤트
+    // 선택 상품 주문 버튼 클릭 이벤트 추가
     document.getElementById('orderSelectedButton').addEventListener('click', function() {
+        // 선택된 상품의 'data-index' 값을 수집하여 배열로 생성
         const selectedItems = Array.from(document.querySelectorAll('.select_item:checked'))
             .map(checkbox => checkbox.getAttribute('data-index'));
-
+    
+        console.log("Selected items:", selectedItems); // 선택된 항목을 확인하기 위한 로그
+    
         if (selectedItems.length === 0) {
             alert("선택된 상품이 없습니다.");
             return;
         }
-
-        fetch('/info/order-selected', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items: selectedItems })
-        }).then(response => {
-            if (response.ok) {
-                window.location.href = '/info/order';
-            } else {
-                alert("오류가 발생했습니다.");
-            }
-        });
+    
+        // 선택된 상품을 GET 요청으로 서버에 전송할 수 있도록 쿼리 문자열로 변환
+        const queryString = selectedItems.map(item => `selectedItems=${item}`).join('&');
+        window.location.href = `/info/order-selected?${queryString}`;
     });
+    
+    
+    
+    
 });
 
 

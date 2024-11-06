@@ -54,7 +54,7 @@
                                 
                                 <div class="button_container">
                                     <a href="#none" class="button1">관심상품</a>
-                                    <a href="#none" class="button2">주문하기</a>
+                                    <a href="/info/order-selected?selectedItems=<%= item.B_NO %>" class="button2">주문하기</a>
                                 </div>
                             </div>
                         <% }); %>
@@ -120,5 +120,6 @@
 <%- include('../include/footer.ejs') %>
 
 <script src="/js/info/shopping.js"></script>  
+
 </body>
 </html>
