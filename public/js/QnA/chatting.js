@@ -1,62 +1,13 @@
 $(document).ready(function() {
     console.log("Complete to read into document");
-    previewImg();
-});
+    const socket = io('http://localhost:4000');
 
-// Socket.IO 연결
-const socket = io('http://localhost:3001');
-
-// 유저가 메시지 보내기
-$(document).on('click', '.sendBtn', async () => {
-    const message = $('input[name="message"]').val();
-    const fileInput = $('#imageInput')[0];
-    const formData = new FormData();
-
-    if (message.trim()) {
-        formData.append('message', message);
-
-        // 파일이 선택된 경우 FormData에 추가
-        if (fileInput.files.length > 0) {
-            formData.append('file', fileInput.files[0]);
-        }
-
-        // 현재 시간을 HH:mm 형식으로 얻기
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        const period = hours >= 12 ? '오후' : '오전';
-        const formattedHours = String(hours % 12 || 12).padStart(2, '0'); // 12시간제로 변환
-        const time = `${period} ${formattedHours}:${minutes}`;
-        
-        try {
-            const response = await axios.post('/QnA/saveChatting', formData, {
-                headers: {
-                    'Content-Type': 'multipart/form-data'
-                }
-            });
-
-            // 입력창 초기화
-            $('input[name="message"]').val('');
-            fileInput.value = '';
-            $('#preview_container').css('display', 'none'); 
-
-            const msg = response.data.message;
-            const imgName = response.data.imgName;
-
-            // 서버에 메시지와 시간을 함께 보냄
-            socket.emit('chat message', { msg, imgName, isUserMessage: true, time });
-
-        } catch (error) {
-            console.error('서버 요청 실패:', error);
-        }
-    }
-});
-
-// 서버로부터 수신한 메시지 표시
-socket.on('chat message', (data) => {
-    const messageDiv = $('#chat');
-    const messageWrapper = $('<div></div>').addClass('message-wrapper');
-    const newMessage = $('<div></div>').addClass('message').text(data.msg);
+    // 서버로부터 수신한 메시지 표시
+    socket.on('chat message', (data) => {
+        const messageDiv = $('#chat');
+        console.log("data --->", data)
+        const messageWrapper = $('<div></div>').addClass('message-wrapper');
+        const newMessage = $('<div></div>').addClass('message').text(data);
 
     // 이미지가 있는 경우 이미지 태그 추가
     if (data.imgName) {
@@ -100,6 +51,57 @@ socket.on('chat message', (data) => {
     messageDiv.append(messageWrapper);
     messageDiv.scrollTop(messageDiv[0].scrollHeight);
 });
+
+// 유저가 메시지 보내기
+$(document).on('click', '.sendBtn', async () => {
+    const message = $('input[name="message"]').val();
+    const fileInput = $('#imageInput')[0];
+    const formData = new FormData();
+
+    if (message.trim()) {
+        formData.append('message', message);
+
+        // 파일이 선택된 경우 FormData에 추가
+        if (fileInput.files.length > 0) {
+            formData.append('file', fileInput.files[0]);
+        }
+
+        // 현재 시간을 HH:mm 형식으로 얻기
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const period = hours >= 12 ? '오후' : '오전';
+        const formattedHours = String(hours % 12 || 12).padStart(2, '0'); // 12시간제로 변환
+        const time = `${period} ${formattedHours}:${minutes}`;
+        
+        try {
+            const response = await axios.post('/QnA/saveChatting', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data'
+                }
+            });
+
+            // 입력창 초기화
+            $('input[name="message"]').val('');
+            fileInput.value = '';
+            $('#preview_container').css('display', 'none'); 
+
+            const msg = response.data.message;
+            const imgName = response.data.imgName;
+
+            // 여기서부터 수정
+            socket.emit('chat message',  msg);
+            socket.emit('chat message',  imgName);
+
+        } catch (error) {
+            console.error('서버 요청 실패:', error);
+        }
+    }
+});
+
+    previewImg();
+});
+
 
 // 파일 첨부 이미지 미리보기
 function previewImg() {

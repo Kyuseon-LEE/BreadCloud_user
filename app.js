@@ -12,24 +12,24 @@ const tossRouter = require('./routes/tossRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
-const {passportConfigure} = require('./config/passportConfigure');
+const { passportConfigure } = require('./config/passportConfigure');
 const axios = require('axios');
 
 const cors = require('cors');
 const http = require('http'); 
-const socketIo = require('socket.io');
+const { Server } = require('socket.io');
 const passportLocalLogin = require('./middlewares/passportLocalLogin');
 
-// session
+// session 설정
 const maxAge = 1000 * 60 * 30;
 const sessionObj = {
   secret: 'green!@#$%^',
   resave: false,
   saveUninitialized: true,
-  store: new Memorystore({checkPeriod: maxAge}),
+  store: new Memorystore({ checkPeriod: maxAge }),
   cookie: {
     maxAge: maxAge,
-    serure: false,
+    secure: false,
   }
 };
 
@@ -38,27 +38,25 @@ app.use((req, res, next) => {
   next();
 });
 
-// view engine setup
+// view engine 설정
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
-// cors 설정 추가
+// CORS 설정 수정
 app.use(cors({
-  origin: 'http://localhost:3000', // 허용할 클라이언트의 도메인
+  origin: 'http://localhost:3000', // 클라이언트 포트
   methods: ['GET', 'POST'],
-  credentials: true // 쿠키를 포함한 요청을 허용하려면 true로 설정
+  credentials: true, // 쿠키와 인증 정보를 포함한 요청을 허용하려면 true로 설정
 }));
 
 app.use(session(sessionObj));
-
 passportConfigure(app);
-
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({extended: true}));
+app.use(bodyParser.urlencoded({ extended: true }));
 app.use(compression());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', homeRouter);
@@ -66,30 +64,36 @@ app.use('/category', listRouter)
 app.use('/info', infoRouter)
 app.use('/QnA', chatRouter)
 app.use('/api', tossRouter);
-
-
 app.use('/member', memberRouter);
 
-//socket.IO connection
 const server = http.createServer(app);
-const io = socketIo(server, {
-  cors : {
-    origin: "http://localhost:3000",
-    method: ['GET', 'POST'],
+const io = new Server(server, {
+  cors: {
+    origin: ['http://localhost:3000', 'http://localhost:3001'], // 클라이언트 포트
+    methods: ['GET', 'POST'],
+    credentials: true,
   }
-}); 
-
-io.on('connection', (socket) => {
-    console.log('새로운 사용자 접속');
-
-    socket.on('chat message', (msg) => {
-        io.emit('chat message', msg);
-        console.log("[server]message", msg);
-    });
-
-    socket.on('disconnect', () => {
-        console.log('사용자가 접속 종료');
-    });
 });
 
-server.listen(3000);
+io.on('connection', (socket) => {
+  console.log('클라이언트가 소켓 서버에 연결되었습니다!');
+
+  // 'chat message' 이벤트 수신
+  socket.on('chat message', (msg) => {
+    console.log('받은 메시지:', msg);
+
+    io.emit('chat message', msg);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('사용자가 연결을 끊었습니다.');
+  });
+});
+
+app.listen(3000);
+
+// 4000번 포트에서 소켓 서버 실행
+server.listen(4000, () => {
+  console.log('##### 소켓 서버 실행 #####');
+});
+
