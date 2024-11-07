@@ -16,12 +16,20 @@
     <article>
         <div class="article_wrap">
             <div class="title">
-                <h4>회원가입(추가 정보 입력)</h4>
+                <h4>회원가입(카카오 추가 정보 입력)</h4>
             </div>
             <div class="content">
                 <!-- <form action="/member/id_confirm" name="signup_form" method="post" enctype="multipart/form-data"> -->
                 <form action="/member/kakao_signup_confirm" name="kakao_signup_form" method="post">
                     <table class="signupForm_table">
+                        <tr>
+                            <td>닉네임</td>
+                            <td>
+                                <input type="text" id="m_nickname" name="m_nickname" placeholder="닉네임을 입력하세요">
+                                <button type="button" id="nicknameCheckBtn">중복확인</button><br>
+                                <span id="nicknameStatus"></span>
+                            </td>
+                        </tr>
                         <tr>
                             <td>이메일</td>
                             <td><input type="text" id="m_mail" name="m_mail" placeholder="이메일을 입력하세요"></td>
@@ -34,6 +42,37 @@
                     <input type="button" value="회원가입" onclick="kakaoSignupForm();">
                     <input type="reset" value="초기화">
                 </form>
+                <script>
+                    $(document).ready(function() {
+                        $('#nicknameCheckBtn').click(function() {
+                            let nickname = $('#m_nickname').val();
+                            
+                            // 닉네임이 비어있는지 확인
+                            if (nickname === "") {
+                                alert("닉네임을 입력해주세요.");
+                                return;
+                            }
+                    
+                            // AJAX 요청을 보내 닉네임 중복 체크
+                            $.ajax({
+                                url: '/member/check_nickname',  // 중복확인 라우터
+                                type: 'POST',
+                                data: { nickname: nickname }, // 서버로 닉네임 전송
+                                success: function(response) {
+                                    console.log('서버 응답: ', response);
+                                    if (response.isAvailable === false) {
+                                        $('#nicknameStatus').text("사용 가능한 닉네임입니다.").css('color', 'green');
+                                    } else if (response.isAvailable === true) {
+                                        $('#nicknameStatus').text("이미 사용 중인 닉네임입니다.").css('color', 'red');
+                                    }
+                                },
+                                error: function(error) {
+                                    console.error("닉네임 중복 확인 오류", error);
+                                }
+                            });
+                        });
+                    });
+                </script>
             </div>
         </div>
     </article>

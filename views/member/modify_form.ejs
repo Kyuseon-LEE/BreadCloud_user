@@ -31,24 +31,22 @@
                                 </tr>
                                 <tr>
                                     <td>비밀번호</td>
-                                    <td><a href="/member/password_check">비밀번호 변경</a></td>  <!-- 이동할 때 현재 비밀번호 한번 더 입력할 수 있게 -->
-                                    <!-- <td><input type="password" id="m_pw" name="m_pw" value=""></td> -->
+                                    <td><a href="/member/password_check">비밀번호 변경</a></td>
                                 </tr>
-                                <!-- <tr>
-                                    <td>비밀번호 확인</td>
-                                    <td><input type="password" id="m_pw_again" name="m_pw_again" value=""></td>
-                                </tr>     -->
                         <%
-                        }
+                            }
                         %>
-
+                                <tr>
+                                    <td>닉네임</td>
+                                    <td><input type="text" id="m_nickname" name="m_nickname" value="<%= loginedMember.M_NICKNAME %>"></td>
+                                </tr>
                         <%
                             if (loginedMember.M_GOOGLE_ID) {
                         %>
                                 <tr>
                                     <td>이메일</td>
                                     <input type="hidden" name="m_no" value="<%= loginedMember.M_NO %>">
-                                    <td><input type="text" id="m_mail" name="m_mail" value="<%= loginedMember.M_MAIL %>" readonly disabled></td>
+                                    <td><input type="text" id="m_mail" name="m_mail" value="<%= loginedMember.M_MAIL %>" readonly></td>
                                 </tr>
 
                         <%
@@ -63,38 +61,23 @@
                         <%
                             }
                         %>
-                        <tr>
-                            <td>휴대전화</td>
-                            <td><input type="text" id="m_phone" name="m_phone" value="<%= loginedMember.M_PHONE %>"></td>
-                        </tr>
+                            <tr>
+                                <td>휴대전화</td>
+                                <td><input type="text" id="m_phone" name="m_phone" value="<%= loginedMember.M_PHONE %>"></td>
+                            </tr>
                     </table>
                     <input type="button" value="정보수정" onclick="modifyForm();">
                     <input type="reset" value="초기화">
                     <input type="button" value="회원탈퇴" onclick="confirmDelete();">
-
-                    <!-- <button type="button" onclick="confirmDelete">회원탈퇴</button> -->
-                    <!-- <a href="/member/delete_confirm" class="deleteBtn">회원 탈퇴</a> -->
-                    <!-- <input type="text" class="id_confirm" id="m_id" name="m_id" placeholder="아이디"><br>
-                    <div id="mIdDivResult"></div><br>
-                    <input type="password" id="m_pw" name="m_pw" placeholder="비밀번호"><br>
-                    <div id="mPwDivResult"></div><br>
-                    <input type="password" id="m_pw_again" name="m_pw_again" placeholder="비밀번호 한번 더 입력하세요"><br>
-                    <div id="mPwAgainDivResult"></div><br>
-                    <input type="text" id="m_mail" name="m_mail" placeholder="이메일"><br>
-                    <div id="mMailDivResult"></div><br>
-                    <input type="text" id="m_phone" name="m_phone" placeholder="휴대폰 번호"><br> 
-                    <div id="mPhoneDivResult"></div><br>
-                    <input type="file" id="m_profile_thum"><br> 
-                    <input type="button" value="회원가입" onclick="signupForm();">  
-                    <input type="reset" value="초기화"> -->
                 </form>
+
                 <form action="/member/auth/kakao/unlink" id="kakaoDelete" method="post">
                     <button type="submit">카카오 탈퇴</button>
                 </form>
+
                 <form action="/member/auth/google/unlink" id="googleDelete" method="post">
                     <button type="submit">구글 탈퇴</button>
                 </form>
-
 
                 <script>
                     function confirmDelete() {
@@ -116,7 +99,7 @@
                             deleteForm.submit(); // 폼 제출
                         }
                     }
-                    </script>
+                </script>
             </div>
         </div>
     </article>

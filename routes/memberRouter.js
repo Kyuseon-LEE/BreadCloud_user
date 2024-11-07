@@ -19,5 +19,6 @@ router.post('/pwchange_confirm', memberController.pwchangeConfirm);
 router.post('/kakao_signup_confirm', memberController.kakaoSignupConfirm);
 router.post('/google_signup_confirm', memberController.googleSignupConfirm);
 router.post('/auth/google/unlink', memberController.googleDelete);
+router.post('/check_nickname', memberController.checkNickname);
 
 module.exports = router;
