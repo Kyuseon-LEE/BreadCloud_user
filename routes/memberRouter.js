@@ -20,5 +20,7 @@ router.post('/kakao_signup_confirm', memberController.kakaoSignupConfirm);
 router.post('/google_signup_confirm', memberController.googleSignupConfirm);
 router.post('/auth/google/unlink', memberController.googleDelete);
 router.post('/check_nickname', memberController.checkNickname);
+router.get('/id_find_form', memberController.idFindForm);
+router.post('/id_find_confirm', memberController.idFindConfirm);
 
 module.exports = router;
