@@ -186,8 +186,7 @@ CREATE TABLE TBL_ORDER (
     PHONE VARCHAR(20),                     -- 연락처
     ZIPCODE VARCHAR(10),                   -- 우편번호
     ADDRESS VARCHAR(255),                  -- 주소
-    DELIVERY_MESSAGE VARCHAR(100),         -- 배송 메시지
-	ORDER_STATUS INT DEFAULT 1,            -- 진행 상태 (1: 결제 완료, 2: 배송 완료)
+    DELIVERY_MESSAGE VARCHAR(100),         -- 배송 메시지	
     PRIMARY KEY (ORDER_NO),
     FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
 );
@@ -202,6 +201,7 @@ CREATE TABLE TBL_ORDER_ITEMS (
     B_NO INT NOT NULL,                     -- 제품 번호
     QUANTITY INT NOT NULL,                 -- 수량
     PRICE INT NOT NULL,                    -- 가격
+    ORDER_STATUS INT DEFAULT 1,            -- 진행 상태 (0: 주문 취소 1: 결제 완료, 2: 배송 완료)
     PRIMARY KEY (ORDER_ITEM_NO),
     FOREIGN KEY (ORDER_NO) REFERENCES TBL_ORDER(ORDER_NO),
     FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)
