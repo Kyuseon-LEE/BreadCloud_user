@@ -21,7 +21,6 @@ article{
     height:70px;
     line-height: 70px;
     font-weight: 500;
-
 }
 .delivery-container {
     width:800px;
@@ -72,8 +71,9 @@ h2 {
     background-color: #fff;
     border:1px solid #5e5e5e;
     color: #000;
-    padding-bottom: 1.5px;
+    padding-bottom: 3px;
     margin-left:-5px;
+    cursor: pointer;
 }
 .address-group{
     display: inline-block;
@@ -176,6 +176,28 @@ h2 {
     font-size:0.8em;
     line-height: 35px;
 }
+.item_details label{
+    font-weight: 400;
+    font-size:0.8em;
+}
+.quantity{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    width:40px;
+    margin-right:5px;
+    text-align: center;
+    border : 1px solid #ccc;
+    padding-left:10px;  
+}
+.item_details {
+    display: flex;
+    gap: 10px; /* 각 요소 사이의 간격 조정 */
+}
+
+.quantity-wrapper {
+    display: flex;
+    gap: 5px; /* 라벨과 입력 필드 사이의 간격 */
+}
+
 
 .item_price {
     color: #777;
@@ -228,4 +250,20 @@ h2 {
 .pay_info table tr:last-child td{
     font-size:1.3em;
     font-weight: bold;
+}
+
+.pay_method{
+    margin-top:50px;
+}
+
+.pay{
+    background-color: #000;
+    color:#fff;
+    margin-top:50px;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    text-align: center;
+    height:70px;
+    line-height: 70px;
+    font-weight: 500;
+    cursor: pointer;
 }

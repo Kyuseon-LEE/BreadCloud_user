@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>결제 성공</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="success-container">
+        <h1>결제가 성공적으로 완료되었습니다!</h1>
+        <p>주문해주셔서 감사합니다.</p>
+        <p>결제 완료 후 주문 처리 상태는 주문조회에서 확인 가능합니다.</p>
+        
+        <div class="order-details">
+            <h2>주문 상세 정보</h2>
+            <table>
+                <tr>
+                    <th>주문번호</th>
+                    <td id="orderId">주문 번호를 불러오는 중...</td>
+                </tr>
+                <tr>
+                    <th>결제 금액</th>
+                    <td id="amount">결제 금액을 불러오는 중...</td>
+                </tr>
+                <tr>
+                    <th>결제 방법</th>
+                    <td>카드</td> <!-- 여기서 다른 결제 수단이 있다면 추가 가능 -->
+                </tr>
+            </table>
+        </div>
+        
+        <button onclick="goToHome()" class="btn-home">홈으로 돌아가기</button>
+    </div>
+
+    <script>
+        // 결제 성공 정보를 URL의 쿼리 파라미터로부터 가져와서 표시
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        const amount = urlParams.get('amount');
+        const paymentKey = urlParams.get('paymentKey');
+    
+        // 주문 정보 표시
+        document.getElementById("orderId").textContent = orderId || "정보 없음";
+        document.getElementById("amount").textContent = amount ? `${parseInt(amount).toLocaleString('ko-KR')} 원` : "정보 없음";
+    
+        // 로컬 스토리지에서 데이터를 가져오기
+        const quantities = JSON.parse(localStorage.getItem('quantities') || '[]');
+        const productIds = JSON.parse(localStorage.getItem('productIds') || '[]');
+        const productPrices = JSON.parse(localStorage.getItem('productPrices') || '[]');
+        const recipient = localStorage.getItem('recipient') || '';
+        const phoneNumber = localStorage.getItem('phoneNumber') || '';
+        const zipcode = localStorage.getItem('zipcode') || '';
+        const address = localStorage.getItem('address') || '';
+        const deliveryMessage = localStorage.getItem('deliveryMessage') || '';
+    
+        // 데이터가 제대로 로드되었는지 확인
+        console.log("quantities:", quantities);
+        console.log("productIds:", productIds);
+        console.log("productPrices:", productPrices);
+        console.log("recipient:", recipient);
+        console.log("phoneNumber:", phoneNumber);
+        console.log("zipcode:", zipcode);
+        console.log("address:", address);
+        console.log("deliveryMessage:", deliveryMessage);
+    
+        // 홈으로 이동하는 함수
+        function goToHome() {
+            window.location.href = '/';
+        }
+    
+        // 결제 확인을 위해 Toss 결제 확인 API 호출
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                const response = await fetch('/api/toss/confirm-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        paymentKey,
+                        orderId,
+                        amount,
+                        quantities,
+                        productIds,
+                        productPrices,
+                        recipient,
+                        phoneNumber,
+                        zipcode,
+                        address,
+                        deliveryMessage
+                    })
+                });
+    
+                const data = await response.json();
+                if (data.success) {
+                    console.log('결제 확인 성공');
+                    // 결제 성공 후 로컬 스토리지에서 데이터 삭제
+                    localStorage.removeItem('quantities');
+                    localStorage.removeItem('productIds');
+                    localStorage.removeItem('productPrices');
+                    localStorage.removeItem('recipient');
+                    localStorage.removeItem('phoneNumber');
+                    localStorage.removeItem('zipcode');
+                    localStorage.removeItem('address');
+                    localStorage.removeItem('deliveryMessage');
+                } else {
+                    alert('결제 확인에 실패했습니다.');
+                }
+            } catch (err) {
+                console.error('결제 확인 중 오류 발생:', err);
+            }
+        });
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Jost', 'Noto Sans KR', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f9f9f9;
+        }
+        .success-container {
+            text-align: center;
+            padding: 70px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+            max-width: 550px;
+            width: 100%;
+            font-family: 'Jost', 'Noto Sans KR', sans-serif;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        .order-details {
+            margin-top: 50px;
+            text-align: left;
+        }
+        table {
+            width: 100%;
+            margin-top: 30px;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            text-align: left;
+            font-weight: normal;
+            color: #555;
+        }
+        td {
+            text-align: right;
+            color: #333;
+        }
+        .btn-home {
+            margin-top: 50px;
+            padding: 10px 20px;
+            background-color: #d0ac88;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Jost', 'Noto Sans KR', sans-serif;
+        }
+    </style>
+</body>
+</html>

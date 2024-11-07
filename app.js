@@ -8,7 +8,11 @@ const listRouter = require('./routes/listRouter');
 const memberRouter = require('./routes/memberRouter');
 const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
+<<<<<<< HEAD
 const notionRouter = require('./routes/notionRouter');
+=======
+const tossRouter = require('./routes/tossRouter');
+>>>>>>> 3b5b48a1ba8ec3daee6e071f6ac0fee9392a4b8c
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -60,9 +64,10 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(compression());
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', homeRouter);
-app.use('/category', listRouter);
-app.use('/info', infoRouter);
-app.use('/QnA', chatRouter);
+app.use('/category', listRouter)
+app.use('/info', infoRouter)
+app.use('/QnA', chatRouter)
+app.use('/api', tossRouter);
 app.use('/member', memberRouter);
 app.use('/notion', notionRouter);
 
@@ -90,9 +95,15 @@ io.on('connection', (socket) => {
   });
 });
 
+
 app.listen(3000);
 
+<<<<<<< HEAD
 server.listen(4000, () => {
   console.log('##### 소켓 서버 실행 #####');
 });
+=======
+
+
+>>>>>>> 3b5b48a1ba8ec3daee6e071f6ac0fee9392a4b8c
 

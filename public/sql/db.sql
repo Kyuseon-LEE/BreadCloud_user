@@ -63,8 +63,9 @@ CREATE TABLE TBL_BREAD_CATEGORY(
     BC_MOD_DATE DATETIME DEFAULT NOW(),
     PRIMARY KEY(BC_NO)
 );
-
 SELECT * FROM TBL_BREAD_CATEGORY;
+
+
 
 INSERT INTO TBL_BREAD_CATEGORY (BC_NAME) VALUES ('빵');
 INSERT INTO TBL_BREAD_CATEGORY (BC_NAME) VALUES ('케이크');
@@ -85,6 +86,7 @@ CREATE TABLE TBL_ALLERGY(
 );
 
 SELECT * FROM TBL_ALLERGY;
+
 
 INSERT INTO TBL_ALLERGY (AL_NAME) VALUES ('밀');
 INSERT INTO TBL_ALLERGY (AL_NAME) VALUES ('밀, 우유, 대두');
@@ -109,7 +111,7 @@ CREATE TABLE TBL_REVIEW (
     FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
 );
 SELECT * FROM TBL_REVIEW;
-DROP TABLE TBL_REVIEW;
+
 
 -- 별점 계산
 SELECT B_NO, AVG(R_RATING) AS average_rating
@@ -171,9 +173,41 @@ CREATE TABLE TBL_WISHLIST (
 ALTER TABLE TBL_WISHLIST ADD UNIQUE KEY unique_member_bread (M_NO, B_NO);
 
 SELECT * FROM TBL_WISHLIST;
-DROP TABLE TBL_WISHLIST;
+
+-- 주문 테이블
+CREATE TABLE TBL_ORDER (
+    ORDER_NO INT AUTO_INCREMENT,           -- 주문 번호
+    M_NO INT NOT NULL,                     -- 회원 번호
+    ORDER_ID VARCHAR(50) NOT NULL,         -- 주문 ID (Toss 결제와 연동되는 고유 ID)
+    ORDER_NAME VARCHAR(100) NOT NULL,      -- 주문 상품 이름
+    ORDER_AMOUNT INT NOT NULL,             -- 결제 금액
+    ORDER_DATE TIMESTAMP DEFAULT NOW(),    -- 주문 날짜
+    RECIPIENT VARCHAR(50),                 -- 받는 사람 이름
+    PHONE VARCHAR(20),                     -- 연락처
+    ZIPCODE VARCHAR(10),                   -- 우편번호
+    ADDRESS VARCHAR(255),                  -- 주소
+    DELIVERY_MESSAGE VARCHAR(100),         -- 배송 메시지
+	ORDER_STATUS INT DEFAULT 1,            -- 진행 상태 (1: 결제 완료, 2: 배송 완료)
+    PRIMARY KEY (ORDER_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO)
+);
+SELECT * FROM TBL_ORDER;
 
 
+
+-- 주문 아이템 테이블 (각 상품별 주문 정보 저장)
+CREATE TABLE TBL_ORDER_ITEMS (
+    ORDER_ITEM_NO INT AUTO_INCREMENT,      -- 주문 아이템 번호
+    ORDER_NO INT NOT NULL,                 -- 주문 번호
+    B_NO INT NOT NULL,                     -- 제품 번호
+    QUANTITY INT NOT NULL,                 -- 수량
+    PRICE INT NOT NULL,                    -- 가격
+    PRIMARY KEY (ORDER_ITEM_NO),
+    FOREIGN KEY (ORDER_NO) REFERENCES TBL_ORDER(ORDER_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)
+);
+
+SELECT * FROM TBL_ORDER_ITEMS;
 
 
 
