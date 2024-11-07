@@ -68,11 +68,14 @@
                 <h2>주문상품</h2>
                 <% if (wishlist && wishlist.length > 0) { %>
                     <% wishlist.forEach((product, index) => { %>
-                        <div class="product-item" data-index="<%= index %>">                            
+                        <div class="product-item" data-index="<%= index %>" data-product-id="<%= product.B_NO %>" data-product-price="<%= product.B_PRICE %>">
                             <img src="<%= product.B_IMG_NAME1 %>" alt="<%= product.B_NAME %>" width="100">
                             <div class="item_details">
                                 <p class="item_name"><%= product.B_NAME %></p>
-                                <p>수량: <%= product.WL_QUANTITY || 1 %></p> <!-- 기본값 1 설정 -->
+                                <div class="quantity-wrapper">
+                                    <label for="quantity_<%= index %>">수량:</label>
+                                    <input type="number" id="quantity_<%= index %>" class="quantity" value="<%= product.WL_QUANTITY || 1 %>" min="1">
+                                </div>
                                 <p class="total_price" id="total_price_<%= product.B_NO %>" data-index="<%= product.B_NO %>">
                                     <%= (Number(product.B_PRICE || 0) * Number(product.WL_QUANTITY || 1)).toLocaleString('ko-KR') %> 원
                                 </p>
@@ -82,7 +85,8 @@
                 <% } else { %>
                     <p>장바구니에 담긴 상품이 없습니다.</p>
                 <% } %>
-            </div>   
+            </div>
+
             
             <!-- 결제 정보 -->
             <div class="pay_info">
@@ -106,7 +110,8 @@
                     </tr>                      
                 </table>
             </div>
-            <h1 class="pay" onclick="initiateTossPay()">결제하기</h1>
+            <h1 class="pay" onclick="onOrderButtonClick()">결제하기</h1>
+
         </div>
     </article>
     
@@ -126,71 +131,162 @@
     
         const wishlistData = JSON.parse('<%- JSON.stringify(wishlist || []) %>');
     
+        // 총 가격 계산 함수
         function calculateTotalPrice() {
             let totalPrice = 0;
-            wishlistData.forEach(item => {
-                const price = Number(item.B_PRICE || 0);
-                const quantity = Number(item.WL_QUANTITY || 1);
-                totalPrice += price * quantity;
+            const quantities = Array.from(document.querySelectorAll('.product-item')).map(item => {
+                const quantityInput = item.querySelector('.quantity');
+                return Number(quantityInput.value) || 1;
             });
+    
+            wishlistData.forEach((item, index) => {
+                const price = Number(item.B_PRICE || 0);
+                const quantity = quantities[index];
+                const totalItemPrice = price * quantity;
+    
+                totalPrice += totalItemPrice;
+    
+                // 개별 상품 가격 업데이트
+                const totalPriceElement = document.getElementById(`total_price_${item.B_NO}`);
+                if (totalPriceElement) {
+                    totalPriceElement.textContent = `${totalItemPrice.toLocaleString('ko-KR')} 원`;
+                }
+            });
+    
             document.getElementById('total_price').textContent = totalPrice.toLocaleString('ko-KR');
             const deliveryFee = totalPrice < 20000 ? 2500 : 0;
             document.getElementById('delivery_fee').textContent = deliveryFee.toLocaleString('ko-KR');
             const finalPrice = totalPrice + deliveryFee;
             document.getElementById('final_price').textContent = finalPrice.toLocaleString('ko-KR');
+    
             return finalPrice;  // 최종 결제 금액 반환
         }
-    
-        window.onload = calculateTotalPrice;
+        
+        function validateDeliveryForm() {
+            const recipient = document.getElementById("recipient").value.trim();
+            const zipcode = document.getElementById("zipcode").value.trim();
+            const address = document.getElementById("address").value.trim();
+            const phoneInputs = document.querySelectorAll(".phone-input");
+            const phoneValid = Array.from(phoneInputs).every(input => input.value.trim() !== "");
+
+            if (!recipient) {
+                alert("받는사람을 입력해주세요.");
+                return false;
+            }
+            if (!zipcode || !address) {
+                alert("주소를 입력해주세요.");
+                return false;
+            }
+            if (!phoneValid) {
+                alert("휴대전화 번호를 모두 입력해주세요.");
+                return false;
+            }
+            return true;
+        }
+
+        // 결제 버튼 클릭 시 유효성 검사 및 결제 함수 호출
+        function onOrderButtonClick() {
+            if (validateDeliveryForm()) {
+                saveOrderData();
+                initiateTossPay();
+            }
+        }
     
         async function initiateTossPay() {
-    const recipient = document.getElementById("recipient").value.trim();
-    const zipcode = document.getElementById("zipcode").value.trim();
-    const address = document.getElementById("address").value.trim() + ' ' + document.getElementById("addressDetail").value.trim();
-    const phone1 = document.querySelector(".phone-group select").value;
-    const phone2 = document.querySelector(".phone-group input:nth-child(2)").value.trim();
-    const phone3 = document.querySelector(".phone-group input:nth-child(3)").value.trim();
-    const phoneNumber = `${phone1}-${phone2}-${phone3}`;
-
-    const amount = calculateTotalPrice();
-    const orderName = wishlistData.map(item => item.B_NAME).join(", ");
-    const orderId = `order_${new Date().getTime()}`;
-
-    try {
-        const response = await fetch('/api/toss-pay', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                orderId,
-                amount,
-                orderName,
-                customerName: recipient,
-                address,
-                phoneNumber,
-                zipcode,
-                recipient,
-                wishlist: wishlistData 
-            })
-        });
-
-        const data = await response.json();
-        console.log('서버 응답 데이터:', data);
-
-        if (data.paymentUrl) {
-            window.location.href = data.paymentUrl;
-        } else {
-            alert('결제 준비에 실패했습니다.');
-        }
-    } catch (error) {
-        console.error('토스 결제 준비 중 오류 발생:', error);
-    }
-}
-
-
-
-
-    </script>
+            const recipient = document.getElementById("recipient").value.trim();
+            const zipcode = document.getElementById("zipcode").value.trim();
+            const address = document.getElementById("address").value.trim() + ' ' + document.getElementById("addressDetail").value.trim();
+            const phone1 = document.querySelector(".phone-group select").value;
+            const phone2 = document.querySelector(".phone-group input:nth-child(2)").value.trim();
+            const phone3 = document.querySelector(".phone-group input:nth-child(3)").value.trim();
+            const phoneNumber = `${phone1}-${phone2}-${phone3}`;
     
-
+            const amount = calculateTotalPrice();
+            const orderName = wishlistData.map(item => item.B_NAME).join(", ");
+            const orderId = `order_${new Date().getTime()}`;
+    
+            saveOrderData();
+    
+            try {
+                const response = await fetch('/api/toss-pay', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        orderId,
+                        amount,
+                        orderName,
+                        customerName: recipient,
+                        address,
+                        phoneNumber,
+                        zipcode,
+                        recipient,
+                        wishlist: wishlistData
+                    })
+                });
+    
+                const data = await response.json();
+                console.log('서버 응답 데이터:', data);
+    
+                if (data.paymentUrl) {
+                    window.location.href = data.paymentUrl;
+                } else {
+                    alert('결제 준비에 실패했습니다.');
+                }
+            } catch (error) {
+                console.error('토스 결제 준비 중 오류 발생:', error);
+            }
+        }
+    
+        function saveOrderData() {
+            const quantities = Array.from(document.querySelectorAll('.product-item')).map(item => {
+                return Number(item.querySelector('.quantity').value) || 1;
+            });
+    
+            const productIds = Array.from(document.querySelectorAll('.product-item')).map(item => {
+                return item.dataset.productId || null;
+            });
+    
+            const productPrices = Array.from(document.querySelectorAll('.product-item')).map(item => {
+                return Number(item.dataset.productPrice) || 0;
+            });
+    
+            const recipient = document.getElementById('recipient')?.value || "";
+            const phoneSelect = document.querySelector('.phone-group select');
+            const phoneInput2 = document.querySelector('.phone-group input:nth-child(2)');
+            const phoneInput3 = document.querySelector('.phone-group input:nth-child(3)');
+            const phoneNumber = phoneSelect && phoneInput2 && phoneInput3 
+                ? `${phoneSelect.value}-${phoneInput2.value}-${phoneInput3.value}`
+                : "";
+    
+            const zipcode = document.getElementById('zipcode')?.value || "";
+            const address = `${document.getElementById('address')?.value || ""} ${document.getElementById('addressDetail')?.value || ""}`;
+            const deliveryMessage = document.getElementById('message-select')?.value || "";
+    
+            localStorage.setItem('quantities', JSON.stringify(quantities));
+            localStorage.setItem('productIds', JSON.stringify(productIds));
+            localStorage.setItem('productPrices', JSON.stringify(productPrices));
+            localStorage.setItem('recipient', recipient);
+            localStorage.setItem('phoneNumber', phoneNumber);
+            localStorage.setItem('zipcode', zipcode);
+            localStorage.setItem('address', address);
+            localStorage.setItem('deliveryMessage', deliveryMessage);
+        }
+    
+        // 모든 수량 입력 필드에 이벤트 리스너 추가
+        function addQuantityChangeListeners() {
+            const quantityInputs = document.querySelectorAll('.quantity');
+            quantityInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    calculateTotalPrice();
+                });
+            });
+        }
+    
+        window.onload = () => {
+            calculateTotalPrice();
+            addQuantityChangeListeners();
+        };
+        
+    </script>
 </body>
 </html>

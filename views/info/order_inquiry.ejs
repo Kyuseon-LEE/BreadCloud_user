@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link href="/css/info/order_inquiry.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+
+    <article>
+        <div class="article_wrap">
+            <h2>주문조회</h2>
+            <h4>내 주문내역</h4>
+
+            <div class="order_container">
+                <% if (Object.keys(orders).length > 0) { %>
+                    <% 
+                        // 페이지네이션을 위해 시작과 끝 인덱스를 설정합니다.
+                        const startIndex = (currentPage - 1) * itemsPerPage;
+                        const endIndex = startIndex + itemsPerPage;
+
+                        // orders를 ORDER_NO 기준 내림차순으로 정렬하고, 페이징에 맞는 부분을 추출
+                        const paginatedOrders = Object.values(orders)
+                            .sort((a, b) => b.ORDER_NO - a.ORDER_NO)
+                            .slice(startIndex, endIndex);
+                    %>
+
+                    <% paginatedOrders.forEach(orderGroup => { %>
+                        <table class="order_table">
+                            <thead>
+                                <tr>
+                                    <th>주문일자(주문번호)</th>
+                                    <th>상품정보</th>
+                                    <th>수량</th>
+                                    <th>상품금액</th>
+                                    <th>진행상태</th>
+                                    <th>수령인 정보</th>
+                                    <th>총 주문금액</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% orderGroup.items.forEach((item, index) => { %>
+                                    <tr>
+                                        <% if (index === 0) { %>
+                                            <td rowspan="<%= orderGroup.items.length %>">
+                                                <%= new Date(orderGroup.ORDER_DATE).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) %> <br>
+                                                (<%= orderGroup.ORDER_ID %>)
+                                            </td>                                            
+                                        <% } %>
+                                        
+                                        <!-- 상품 정보 -->
+                                        <td class="product-info">
+                                            <div class="product-content">
+                                                <img src="<%= item.B_IMG_NAME1 %>" alt="<%= item.B_NAME %>" width="60">
+                                                <p class="b_name"><%= item.B_NAME %></p>
+                                            </div>
+                                        </td>
+                                        <td><%= item.QUANTITY %></td>
+                                        <td><%= item.PRICE.toLocaleString('ko-KR') %></td>
+                                        <td>
+                                            <% if (orderGroup.ORDER_STATUS == 1) { %>
+                                                결제완료
+                                            <% } else if (orderGroup.ORDER_STATUS == 2) { %>
+                                                배송완료
+                                            <% } else { %>
+                                                진행중
+                                            <% } %>
+                                        </td>
+
+                                        <!-- 수령인 정보와 총 주문 금액 -->
+                                        <% if (index === 0) { %>
+                                            <td class="text-left" rowspan="<%= orderGroup.items.length %>">
+                                                <p class="recipient"><%= orderGroup.RECIPIENT %></p> / <%= orderGroup.PHONE %><br>
+                                                <p class="address"><%= orderGroup.ADDRESS %><br> <%= orderGroup.ZIPCODE %><br></p>
+                                                <p class="message"> 
+                                                    <% if (orderGroup.DELIVERY_MESSAGE == "1") { %>
+                                                        부재 시 문 앞에 놓아주세요
+                                                    <% } else if (orderGroup.DELIVERY_MESSAGE == "2") { %>
+                                                        경비실에 맡겨주세요
+                                                    <% } else if (orderGroup.DELIVERY_MESSAGE == "3") { %>
+                                                        직접 받겠습니다
+                                                    <% } else { %>
+                                                        배송 메시지가 없습니다
+                                                    <% } %>
+                                                </p>
+                                                
+                                            </td>
+                                            <td rowspan="<%= orderGroup.items.length %>">
+                                                <%= orderGroup.ORDER_AMOUNT.toLocaleString('ko-KR') %><br>
+                                                <% if (orderGroup.ORDER_AMOUNT < 20000) { %>
+                                                    <span>(배송비 2,500원)</span>
+                                                <% } %>
+                                            </td>
+                                        <% } %>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    <% }); %>
+                <% } else { %>
+                    <p>주문 내역이 없습니다.</p>
+                <% } %>
+            </div>
+
+            <div class="pagination">
+                <% if (currentPage > 1) { %>
+                    <a href="?page=<%= currentPage - 1 %>">이전</a>
+                <% } %>
+            
+                <% for (let i = 1; i <= totalPages; i++) { %>
+                    <a href="?page=<%= i %>" class="<%= currentPage === i ? 'active' : '' %>"><%= i %></a>
+                <% } %>
+            
+                <% if (currentPage < totalPages) { %>
+                    <a href="?page=<%= currentPage + 1 %>">다음</a>
+                <% } %>
+            </div>
+        </div>
+    </article>
+    
+<%- include('../include/footer.ejs') %>
+</body>
+</html>

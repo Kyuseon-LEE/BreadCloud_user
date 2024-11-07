@@ -176,6 +176,28 @@ h2 {
     font-size:0.8em;
     line-height: 35px;
 }
+.item_details label{
+    font-weight: 400;
+    font-size:0.8em;
+}
+.quantity{
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    width:40px;
+    margin-right:5px;
+    text-align: center;
+    border : 1px solid #ccc;
+    padding-left:10px;  
+}
+.item_details {
+    display: flex;
+    gap: 10px; /* 각 요소 사이의 간격 조정 */
+}
+
+.quantity-wrapper {
+    display: flex;
+    gap: 5px; /* 라벨과 입력 필드 사이의 간격 */
+}
+
 
 .item_price {
     color: #777;

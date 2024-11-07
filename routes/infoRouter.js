@@ -10,6 +10,7 @@ router.get("/order", infoController.orderPage);
 router.post("/update-quantity", infoController.updateQuantity);
 router.get("/order-selected", infoController.orderSelectedPage);
 router.get("/order-now", infoController.orderNow);
+router.get("/order-inquiry", infoController.orderInquiry)
 
 
 module.exports = router;
