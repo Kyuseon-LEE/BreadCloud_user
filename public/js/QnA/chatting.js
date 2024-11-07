@@ -90,7 +90,7 @@ $(document).on('click', '.sendBtn', async () => {
             const imgName = response.data.imgName;
 
             // 여기서부터 수정
-            socket.emit('chat message',  msg);
+            socket.emit('chat message',  {msg, imgName});
             socket.emit('chat message',  imgName);
 
         } catch (error) {

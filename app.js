@@ -8,6 +8,7 @@ const listRouter = require('./routes/listRouter');
 const memberRouter = require('./routes/memberRouter');
 const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
+const notionRouter = require('./routes/notionRouter');
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -63,11 +64,12 @@ app.use('/category', listRouter);
 app.use('/info', infoRouter);
 app.use('/QnA', chatRouter);
 app.use('/member', memberRouter);
+app.use('/notion', notionRouter);
 
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: ['http://localhost:3000', 'http://localhost:3001'], // 클라이언트 포트
+    origin: ['http://localhost:3000', 'http://localhost:3001'],
     methods: ['GET', 'POST'],
     credentials: true,
   }
@@ -90,7 +92,6 @@ io.on('connection', (socket) => {
 
 app.listen(3000);
 
-// 4000번 포트에서 소켓 서버 실행
 server.listen(4000, () => {
   console.log('##### 소켓 서버 실행 #####');
 });
