@@ -8,7 +8,6 @@ const listRouter = require('./routes/listRouter');
 const memberRouter = require('./routes/memberRouter');
 const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
-
 const notionRouter = require('./routes/notionRouter');
 const tossRouter = require('./routes/tossRouter');
 const session = require("express-session");
@@ -95,9 +94,10 @@ io.on('connection', (socket) => {
 
 
 app.listen(3000);
-
-
 server.listen(4000, () => {
   console.log('##### 소켓 서버 실행 #####');
 });
 
+// server.listen(4000, () => {
+//   console.log('##### 소켓 서버 실행 #####');
+// });

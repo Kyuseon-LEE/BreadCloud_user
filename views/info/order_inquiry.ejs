@@ -6,6 +6,7 @@
     <%- include('../include/title.ejs') %>
     <link href="/css/info/order_inquiry.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="/js/info/order_inquiry.js"></script> 
 </head>
 <body>
     <%- include('../include/header.ejs') %>
@@ -19,18 +20,16 @@
             <div class="order_container">
                 <% if (Object.keys(orders).length > 0) { %>
                     <% 
-                        // 페이지네이션을 위해 시작과 끝 인덱스를 설정합니다.
                         const startIndex = (currentPage - 1) * itemsPerPage;
                         const endIndex = startIndex + itemsPerPage;
-
-                        // orders를 ORDER_NO 기준 내림차순으로 정렬하고, 페이징에 맞는 부분을 추출
                         const paginatedOrders = Object.values(orders)
                             .sort((a, b) => b.ORDER_NO - a.ORDER_NO)
                             .slice(startIndex, endIndex);
                     %>
-
+            
                     <% paginatedOrders.forEach(orderGroup => { %>
-                        <table class="order_table">
+                        <!-- data-order-no 추가 -->
+                        <table class="order_table" data-order-no="<%= orderGroup.ORDER_NO %>">
                             <thead>
                                 <tr>
                                     <th>주문일자(주문번호)</th>
@@ -44,33 +43,56 @@
                             </thead>
                             <tbody>
                                 <% orderGroup.items.forEach((item, index) => { %>
-                                    <tr>
+                                    <!-- data-item-no 추가 -->
+                                    <tr class="product-item" data-item-no="<%= item.ORDER_ITEM_NO %>" data-product-price="<%= item.B_PRICE %>" >
                                         <% if (index === 0) { %>
                                             <td rowspan="<%= orderGroup.items.length %>">
-                                                <%= new Date(orderGroup.ORDER_DATE).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) %> <br>
-                                                (<%= orderGroup.ORDER_ID %>)
-                                            </td>                                            
+                                                <% const allItemsCancelled = orderGroup.items.every(item => item.ORDER_STATUS === 0); %>
+                                                
+                                                <% if (allItemsCancelled) { %>
+                                                    <s><%= new Date(orderGroup.ORDER_DATE).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) %></s> <br>
+                                                    <s>(<%= orderGroup.ORDER_ID %>)</s>
+                                                <% } else { %>
+                                                    <%= new Date(orderGroup.ORDER_DATE).toLocaleString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }) %> <br>
+                                                    (<%= orderGroup.ORDER_ID %>)
+                                                <% } %>
+                                            </td>
+                                                                                     
                                         <% } %>
-                                        
+            
                                         <!-- 상품 정보 -->
-                                        <td class="product-info">
+                                        <td class="product-info <%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>">
                                             <div class="product-content">
                                                 <img src="<%= item.B_IMG_NAME1 %>" alt="<%= item.B_NAME %>" width="60">
                                                 <p class="b_name"><%= item.B_NAME %></p>
                                             </div>
                                         </td>
-                                        <td><%= item.QUANTITY %></td>
-                                        <td><%= item.PRICE.toLocaleString('ko-KR') %></td>
-                                        <td>
-                                            <% if (orderGroup.ORDER_STATUS == 1) { %>
-                                                결제완료
-                                            <% } else if (orderGroup.ORDER_STATUS == 2) { %>
-                                                배송완료
-                                            <% } else { %>
-                                                진행중
+                                         <!-- 수량 -->
+                                         <td class="quantity <%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>">
+                                            <span class="quantity-display <%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>"><%= item.QUANTITY %></span><br>
+                                            
+                                            <% if (item.ORDER_STATUS !== 0) { %>
+                                                <input type="number" class="quantity-input" value="<%= item.QUANTITY %>" style="display: none;" min="1">
+                                                <button class="quantity_save" onclick="saveQuantity(this)" style="display: none;">저장</button>
+                                                <button class="quantity_modify" onclick="toggleQuantityInput(this)">변경</button>
                                             <% } %>
                                         </td>
-
+                                        
+                                        <td class="<%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>">
+                                            <%= item.PRICE.toLocaleString('ko-KR') %>
+                                        </td>
+                                        <td>
+                                            <% if (item.ORDER_STATUS == 1) { %>
+                                                결제완료
+                                                <button class="order_cancle">주문취소</button>
+                                            <% } else if (item.ORDER_STATUS == 2) { %>
+                                                배송완료
+                                            <% } else if (item.ORDER_STATUS == 0) { %>
+                                                주문취소
+                                            <% } %>
+                                        </td>
+                                        
+            
                                         <!-- 수령인 정보와 총 주문 금액 -->
                                         <% if (index === 0) { %>
                                             <td class="text-left" rowspan="<%= orderGroup.items.length %>">
@@ -87,14 +109,27 @@
                                                         배송 메시지가 없습니다
                                                     <% } %>
                                                 </p>
-                                                
                                             </td>
                                             <td rowspan="<%= orderGroup.items.length %>">
-                                                <%= orderGroup.ORDER_AMOUNT.toLocaleString('ko-KR') %><br>
-                                                <% if (orderGroup.ORDER_AMOUNT < 20000) { %>
-                                                    <span>(배송비 2,500원)</span>
+                                                <% 
+                                                    // order_status가 1인 항목만 합산
+                                                    const activeItems = orderGroup.items.filter(item => item.ORDER_STATUS === 1);
+                                                    const totalPrice = activeItems.reduce((sum, item) => sum + item.PRICE, 0); 
+                                                    const finalAmount = totalPrice < 20000 && totalPrice > 0 ? totalPrice + 2500 : totalPrice;
+                                                    const allItemsCancelled = activeItems.length === 0;
+                                                %>
+                                            
+                                                <% if (allItemsCancelled) { %>
+                                                    0
+                                                <% } else { %>
+                                                    <%= finalAmount.toLocaleString('ko-KR') %>
+                                                    <% if (totalPrice < 20000 && totalPrice > 0) { %>
+                                                        <span>(배송비 2,500원)</span>
+                                                    <% } %>
                                                 <% } %>
                                             </td>
+                                            
+                                            
                                         <% } %>
                                     </tr>
                                 <% }) %>
@@ -105,6 +140,7 @@
                     <p>주문 내역이 없습니다.</p>
                 <% } %>
             </div>
+            
 
             <div class="pagination">
                 <% if (currentPage > 1) { %>

@@ -30,7 +30,9 @@ const statusConfig = {
     GOOGLE_DELETE_SUCCESS: 27, 
     GOOGLE_DELETE_FAIL: 28, 
     EXIST_NICKNAME: 29, 
-    NICKNAME_POSSIBILITY: 30
+    NICKNAME_POSSIBILITY: 30, 
+    ID_FIND_SUCCESS: 31, 
+    ID_FIND_FAIL: 32
 }
 
 module.exports = statusConfig;
