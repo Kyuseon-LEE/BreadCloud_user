@@ -2,8 +2,9 @@
 $(document).ready(function() {
     const urlParams = new URLSearchParams(window.location.search);
     const pageNum = urlParams.get('pageNum') || 1;
-    const sortOption = $('#sortFilter').val(); // 기본 정렬 기준
+    const sortOption = urlParams.get('sort') || $('#sortFilter').val(); // 기본 정렬 기준
 
+    $('#sortFilter').val(sortOption); // 기존 필터 유지
     axios_bread_list(pageNum, sortOption);
 });
 
@@ -25,7 +26,7 @@ function axios_bread_list(pageNum, sortOption) {
             breadlist.forEach(bread => {
                 list += `
                     <div class="best_bread_item">
-                        <a href="/product/?no=${bread.B_NO}">
+                        <a href="/product/?no=${bread.B_NO}" onclick="saveToRecentlyViewed(${bread.B_NO}, '${bread.B_NAME}', '${bread.B_IMG_NAME1}', ${bread.B_PRICE})">
                             <img src="${bread.B_IMG_NAME1}">
                         </a>
                         <input type="hidden" name="b_no" value="${bread.B_NO}">
@@ -52,12 +53,35 @@ function axios_bread_list(pageNum, sortOption) {
                 $('.best_bread_item_wrap').removeClass('left-align'); // 기본 정렬 복구
             }
 
-            renderPaginationButtons(pageMaker);
+            renderPaginationButtons(pageMaker, sortOption); // 필터 옵션을 함께 전달
         })
         .catch(error => {
             console.log("[axios_bread_list] 통신에러!", error);
         });
 }
+function renderPaginationButtons(pageMaker, sortOption) {
+    console.log("renderPaginationButtons()");
+    let pagination = '';
+
+    // 이전 페이지 버튼
+    if (pageMaker.prev) {
+        pagination += `<button onclick="axios_bread_list(${pageMaker.startPage - 1}, '${sortOption}')">이전</button>`;
+    }
+
+    // 페이지 번호 버튼
+    for (let i = pageMaker.startPage; i <= pageMaker.totalPage; i++) {
+        pagination += `<button onclick="axios_bread_list(${i}, '${sortOption}')" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
+    }
+
+    // 다음 페이지 버튼
+    if (pageMaker.next) {
+        pagination += `<button onclick="axios_bread_list(${pageMaker.endPage + 1}, '${sortOption}')">다음</button>`;
+    }
+
+    $('#pagination_wrap').html(pagination); // 버튼을 페이지네이션 컨테이너에 추가
+}
+
+
 function addToCart(breadId) {
     fetch('/info/add-to-cart', {
         method: 'POST',

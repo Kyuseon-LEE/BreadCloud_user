@@ -7,13 +7,6 @@ $(document).ready(function() {
     axios_cake_list(pageNum, sortOption);
 });
 
-// 필터가 변경될 때 호출되는 함수
-function applyFilter() {
-    const pageNum = 1; // 필터 변경 시 첫 페이지부터 시작
-    const sortOption = $('#sortFilter').val();
-    axios_cake_list(pageNum, sortOption);
-}
-
 // 케이크 리스트 불러오기 함수
 function axios_cake_list(pageNum, sortOption) {
     axios.get(`/category/cake_list?pageNum=${pageNum}&sort=${sortOption}`)
@@ -26,7 +19,7 @@ function axios_cake_list(pageNum, sortOption) {
             cakelist.forEach(cake => {
                 list += `
                     <div class="best_bread_item">
-                        <a href="/product/?no=${cake.B_NO}">
+                        <a href="/product/?no=${cake.B_NO}" onclick="saveToRecentlyViewed(${cake.B_NO}, '${cake.B_NAME}', '${cake.B_IMG_NAME1}', ${cake.B_PRICE})">
                             <img src="${cake.B_IMG_NAME1}">
                         </a>
                         <input type="hidden" name="b_no" value="${cake.B_NO}">
@@ -53,7 +46,7 @@ function axios_cake_list(pageNum, sortOption) {
                 $('.best_bread_item_wrap').removeClass('left-align'); // 기본 정렬로 복구
             }
 
-            renderCakePaginationButtons(pageMaker);
+            renderCakePaginationButtons(pageMaker, sortOption); // 필터 옵션을 함께 전달
         })
         .catch(error => {
             console.log("[axios_cake_list] 통신에러!", error);
@@ -61,24 +54,36 @@ function axios_cake_list(pageNum, sortOption) {
 }
 
 
+
 // 페이지네이션 버튼 렌더링 함수
-function renderCakePaginationButtons(pageMaker) {
+function renderCakePaginationButtons(pageMaker, sortOption) {
     let pagination = '';
 
+    // 이전 페이지 버튼
     if (pageMaker.prev) {
-        pagination += `<button onclick="axios_cake_list(${pageMaker.startPage - 1}, $('#sortFilter').val())">이전</button>`;
+        pagination += `<button onclick="axios_cake_list(${pageMaker.startPage - 1}, '${sortOption}')">이전</button>`;
     }
 
+    // 페이지 번호 버튼
     for (let i = pageMaker.startPage; i <= pageMaker.totalPage; i++) {
-        pagination += `<button onclick="axios_cake_list(${i}, $('#sortFilter').val())" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
+        pagination += `<button onclick="axios_cake_list(${i}, '${sortOption}')" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
     }
 
+    // 다음 페이지 버튼
     if (pageMaker.next) {
-        pagination += `<button onclick="axios_cake_list(${pageMaker.endPage + 1}, $('#sortFilter').val())">다음</button>`;
+        pagination += `<button onclick="axios_cake_list(${pageMaker.endPage + 1}, '${sortOption}')">다음</button>`;
     }
 
     $('#pagination_wrap').html(pagination);
 }
+
+// 필터가 변경될 때 호출되는 함수
+function applyFilter() {
+    const pageNum = 1; // 필터 변경 시 첫 페이지부터 시작
+    const sortOption = $('#sortFilter').val();
+    axios_cake_list(pageNum, sortOption); // 필터 적용
+}
+
 
 function addToCart(breadId) {
     fetch('/info/add-to-cart', {

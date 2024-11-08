@@ -1,3 +1,4 @@
+// 페이지 로드 시 기본 데이터 불러오기
 $(document).ready(function() {
     const urlParams = new URLSearchParams(window.location.search);
     const pageNum = urlParams.get('pageNum') || 1;
@@ -6,12 +7,14 @@ $(document).ready(function() {
     axios_sandwich_list(pageNum, sortOption);
 });
 
+// 필터가 변경될 때 호출되는 함수
 function applyFilter() {
     const pageNum = 1; // 필터 변경 시 첫 페이지부터 시작
     const sortOption = $('#sortFilter').val();
     axios_sandwich_list(pageNum, sortOption);
 }
 
+// 샌드위치 리스트 불러오기 함수
 function axios_sandwich_list(pageNum, sortOption) {
     axios.get(`/category/sandwich_list?pageNum=${pageNum}&sort=${sortOption}`)
         .then(response => {
@@ -22,7 +25,7 @@ function axios_sandwich_list(pageNum, sortOption) {
             sandwichList.forEach(sandwich => {
                 list += `
                     <div class="best_bread_item">
-                        <a href="/product/?no=${sandwich.B_NO}">
+                        <a href="/product/?no=${sandwich.B_NO}" onclick="saveToRecentlyViewed(${sandwich.B_NO}, '${sandwich.B_NAME}', '${sandwich.B_IMG_NAME1}', ${sandwich.B_PRICE})">
                             <img src="${sandwich.B_IMG_NAME1}">
                         </a>
                         <div class="box">
@@ -48,29 +51,31 @@ function axios_sandwich_list(pageNum, sortOption) {
                 $('.best_bread_item_wrap').removeClass('left-align'); // 기본 정렬로 복구
             }
 
-            renderSandwichPaginationButtons(pageMaker);
+            renderSandwichPaginationButtons(pageMaker, sortOption);
         })
         .catch(error => console.error("[axios_sandwich_list] Error:", error));
 }
 
-function renderSandwichPaginationButtons(pageMaker) {
+// 페이지네이션 버튼 렌더링 함수
+function renderSandwichPaginationButtons(pageMaker, sortOption) {
     let pagination = '';
 
     if (pageMaker.prev) {
-        pagination += `<button onclick="axios_sandwich_list(${pageMaker.startPage - 1}, $('#sortFilter').val())">이전</button>`;
+        pagination += `<button onclick="axios_sandwich_list(${pageMaker.startPage - 1}, '${sortOption}')">이전</button>`;
     }
 
     for (let i = pageMaker.startPage; i <= pageMaker.totalPage; i++) {
-        pagination += `<button onclick="axios_sandwich_list(${i}, $('#sortFilter').val())" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
+        pagination += `<button onclick="axios_sandwich_list(${i}, '${sortOption}')" class="${i === pageMaker.pageNum ? 'active' : ''}">${i}</button>`;
     }
 
     if (pageMaker.next) {
-        pagination += `<button onclick="axios_sandwich_list(${pageMaker.endPage + 1}, $('#sortFilter').val())">다음</button>`;
+        pagination += `<button onclick="axios_sandwich_list(${pageMaker.endPage + 1}, '${sortOption}')">다음</button>`;
     }
 
     $('#pagination_wrap').html(pagination);
 }
 
+// 장바구니에 추가하는 함수
 function addToCart(breadId) {
     fetch('/info/add-to-cart', {
         method: 'POST',
