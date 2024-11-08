@@ -22,5 +22,7 @@ router.post('/auth/google/unlink', memberController.googleDelete);
 router.post('/check_nickname', memberController.checkNickname);
 router.get('/id_find_form', memberController.idFindForm);
 router.post('/id_find_confirm', memberController.idFindConfirm);
+router.get('/pw_find_form', memberController.pwFindForm);
+router.post('/pw_find_confirm', memberController.pwFindConfirm);
 
 module.exports = router;
