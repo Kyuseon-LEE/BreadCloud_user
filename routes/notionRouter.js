@@ -6,4 +6,7 @@ router.get("/faq", notionController.showNotionPage);
 
 router.post('/getlist', notionController.getList);
 
+
+
+
 module.exports = router;

@@ -1,125 +1,96 @@
 $(document).ready(function() {
-    console.log("Complete to read into document");
-    const socket = io('http://localhost:4000');
+    const socket = io("http://localhost:3000");
 
-    // 서버로부터 수신한 메시지 표시
-    socket.on('chat message', (data) => {
-        const messageDiv = $('#chat');
-        console.log("data --->", data)
-        const messageWrapper = $('<div></div>').addClass('message-wrapper');
-        const newMessage = $('<div></div>').addClass('message').text(data);
+    function chatRoom() {
+        console.log("[클라이언트]chatRoom()");
 
-    // 이미지가 있는 경우 이미지 태그 추가
-    if (data.imgName) {
-        const img = $('<img>')
-            .attr('src', `/messageImg/${data.imgName}`)
-            .css({ width: '100px', height: '100px', cursor: 'pointer' });
+        axios.post('/QnA/joinChatRoom')
+            .then(response => {
+                console.log("[채팅룸]axios 통신이 성공적으로 완료되었습니다.");
+                const chatRoomId = response.data.chatRoomId;
 
-        newMessage.append(img);
+                sendMessage(chatRoomId);
+                socket.emit('setUserId', chatRoomId); //chatRoomdID = userId
+            })
+            .catch(error => {
+                console.log("[채팅룸]axios 통신에 실패했습니다.", error);
+            });
+    }
 
-        // 이미지 클릭 시 모달 표시
-        img.on('click', function() {
-            $('#modalImage').attr('src', $(this).attr('src'));
-            $('#imageModal').css('display', 'flex');
-        });
+    chatRoom();
 
-        // 모달 닫기
-        $('#closeModal').on('click', function() {
-            $('#imageModal').css('display', 'none');
-        });
+    function sendMessage(chatRoomId) {
+        // 채팅 메시지 DB에 입력
+        $('#sendBtn').on('click', (e) => {
+            e.preventDefault();
 
-        // 모달 외부 클릭 시 닫기
-        $(window).on('click', function(event) {
-            if (event.target.id === 'imageModal') {
-                $('#imageModal').css('display', 'none');
+            const message = $('#message').val();
+            const imageFile = $('#imageInput')[0];
+
+            const formData = new FormData();
+            formData.append('message', message);
+            formData.append('chatRoomId', chatRoomId);
+
+            // 이미지 파일이 선택된 경우에만 추가
+            if (imageFile && imageFile.files.length > 0) {
+                formData.append('imageFile', imageFile.files[0]);
             }
-        });
-    }
 
-    // 시간 표시를 위한 span 추가
-    const timeSpan = $('<span></span>').addClass('message-time').text(data.time);
-    newMessage.append(timeSpan);
-
-    // 메시지가 유저 또는 관리자에 따라 다른 클래스 적용
-    if (data.isUserMessage) {
-        messageWrapper.addClass('user-message');
-    } else {
-        messageWrapper.addClass('admin-message'); // 관리자의 메시지에 대한 스타일 클래스
-    }
-
-    messageWrapper.append(newMessage);
-    messageDiv.append(messageWrapper);
-    messageDiv.scrollTop(messageDiv[0].scrollHeight);
-});
-
-// 유저가 메시지 보내기
-$(document).on('click', '.sendBtn', async () => {
-    const message = $('input[name="message"]').val();
-    const fileInput = $('#imageInput')[0];
-    const formData = new FormData();
-
-    if (message.trim()) {
-        formData.append('message', message);
-
-        // 파일이 선택된 경우 FormData에 추가
-        if (fileInput.files.length > 0) {
-            formData.append('file', fileInput.files[0]);
-        }
-
-        // 현재 시간을 HH:mm 형식으로 얻기
-        const now = new Date();
-        const hours = now.getHours();
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        const period = hours >= 12 ? '오후' : '오전';
-        const formattedHours = String(hours % 12 || 12).padStart(2, '0'); // 12시간제로 변환
-        const time = `${period} ${formattedHours}:${minutes}`;
-        
-        try {
-            const response = await axios.post('/QnA/saveChatting', formData, {
+            axios.post('/QnA/saveMessage', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data'
                 }
+            })
+            .then(response => {
+                console.log("[메시지 인서트]axios 통신이 성공적으로 이루어졌습니다.");
+
+                $('#message').val('');
+                $('#imageInput').val('');
+
+                socket.emit('sendMessage', {
+                    chatRoomId,
+                    message,
+                    imageFile: imageFile.files.length > 0 ? imageFile.files[0].name : null}
+                    );
+
+            })
+            .catch(error => {
+                console.log("[메시지 인서트]axios 통신에 실패하였습니다.", error);
             });
-
-            // 입력창 초기화
-            $('input[name="message"]').val('');
-            fileInput.value = '';
-            $('#preview_container').css('display', 'none'); 
-
-            const msg = response.data.message;
-            const imgName = response.data.imgName;
-
-            // 여기서부터 수정
-            socket.emit('chat message',  {msg, imgName});
-            socket.emit('chat message',  imgName);
-
-        } catch (error) {
-            console.error('서버 요청 실패:', error);
-        }
+        });
     }
+
+    function selectMessage () {        
+        axios.post('/QnA/selectMessage')
+        .then(response => {
+            console.log("[메시지 불러오기] axios 통신에 성공하였습니다.");
+
+            let messages = response.data;
+            console.log("message", messages);
+
+            renderMessage(messages);
+
+        })
+        .catch(error => {
+            console.log("[메시지 불러오기] axios 통신에 실패하였습니다.", error)
+        });
+    }
+
+    selectMessage();
+
+    function renderMessage (messages) {
+        const chatContainer = $('#chat');
+
+        chatContainer.empty();
+
+        messages.forEach(msg => {
+            const messageWrapper = $('<div>').addClass('message-wrapper');
+
+            const isUserMessage = msg.userId === '현재 로그인된 사용자 ID';
+
+            const messageDiv = $('<div>').addClass(isUserMessage ? 'user-message' : 'ohter-message');
+        })
+
+    }
+
 });
-
-    previewImg();
-});
-
-
-// 파일 첨부 이미지 미리보기
-function previewImg() {
-    $('#imageInput').on('change', (event) => {
-        const file = event.target.files[0];
-        const previewContainer = $('#preview_container');
-        const preview = $('#preview');
-        
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                preview.attr('src', e.target.result);
-                previewContainer.css('display', 'flex');
-            };
-            reader.readAsDataURL(file);
-        } else {
-            preview.attr('src', '');
-            previewContainer.css('display', 'none');
-        }
-    });
-}
