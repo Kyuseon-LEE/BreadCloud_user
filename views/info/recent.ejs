@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link href="/css/info/order_inquiry.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- isUserLoggedIn과 loginedMember를 헤더에 전달하여 로그인 상태를 유지 -->
+    <%- include('../include/header.ejs', { isUserLoggedIn, loginedMember }) %>
+    <%- include('../include/nav.ejs') %>
+
+    <article>
+        <div class="article_wrap">
+            <h2>최근 본 상품</h2>
+            <% if (isUserLoggedIn) { %>
+                <% items.forEach(item => { %>
+                    <div class="recent-item">
+                        <a href="/product/?no=<%= item.B_NO %>">
+                            <img src="<%= item.B_IMG_NAME1 %>" alt="<%= item.B_NAME %>">
+                            <p class="name"><%= item.B_NAME %></p>
+                            <p class="price"><%= item.B_PRICE.toLocaleString('ko-KR') %>원</p>
+                        </a>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div id="recentlyViewedItems"></div>
+                <script src="/js/info/recent.js"></script> 
+            <% } %>
+        </div>
+    </article>
+
+    <%- include('../include/footer.ejs') %>
+</body>
+</html>

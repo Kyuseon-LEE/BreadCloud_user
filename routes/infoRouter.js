@@ -14,7 +14,8 @@ router.get("/order-inquiry", infoController.orderInquiry)
 router.post("/update-order-item-quantity", infoController.updateOrderItemQuantity);
 router.post("/cancel-order", infoController.cancelOrder);
 router.post("/cancel-order-item", infoController.cancelOrderItem);
-
+router.get("/recent_page", infoController.recentPage);
+router.post("/add-recently-viewed", infoController.addRecentlyViewed);
 
 
 

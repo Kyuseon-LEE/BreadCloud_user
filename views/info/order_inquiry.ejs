@@ -67,16 +67,18 @@
                                                 <p class="b_name"><%= item.B_NAME %></p>
                                             </div>
                                         </td>
-                                         <!-- 수량 -->
-                                         <td class="quantity <%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>">
+                                        <!-- 수량 -->
+                                        <td class="quantity <%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>">
                                             <span class="quantity-display <%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>"><%= item.QUANTITY %></span><br>
-                                            
-                                            <% if (item.ORDER_STATUS !== 0) { %>
+                                        
+                                            <% if (item.ORDER_STATUS === 1) { %>
+                                                <!-- ORDER_STATUS가 1일 때만 수량 변경 버튼을 표시 -->
                                                 <input type="number" class="quantity-input" value="<%= item.QUANTITY %>" style="display: none;" min="1">
                                                 <button class="quantity_save" onclick="saveQuantity(this)" style="display: none;">저장</button>
                                                 <button class="quantity_modify" onclick="toggleQuantityInput(this)">변경</button>
                                             <% } %>
                                         </td>
+                                        
                                         
                                         <td class="<%= item.ORDER_STATUS === 0 ? 'canceled' : '' %>">
                                             <%= item.PRICE.toLocaleString('ko-KR') %>
@@ -86,9 +88,11 @@
                                                 결제완료
                                                 <button class="order_cancle">주문취소</button>
                                             <% } else if (item.ORDER_STATUS == 2) { %>
-                                                배송완료
+                                                배송중
                                             <% } else if (item.ORDER_STATUS == 0) { %>
                                                 주문취소
+                                            <% } else if (item.ORDER_STATUS == 3) { %>
+                                                배송완료
                                             <% } %>
                                         </td>
                                         
@@ -112,8 +116,8 @@
                                             </td>
                                             <td rowspan="<%= orderGroup.items.length %>">
                                                 <% 
-                                                    // order_status가 1인 항목만 합산
-                                                    const activeItems = orderGroup.items.filter(item => item.ORDER_STATUS === 1);
+                                                    // order_status가 1, 2, 3인 항목만 합산
+                                                    const activeItems = orderGroup.items.filter(item => [1, 2, 3].includes(item.ORDER_STATUS));
                                                     const totalPrice = activeItems.reduce((sum, item) => sum + item.PRICE, 0); 
                                                     const finalAmount = totalPrice < 20000 && totalPrice > 0 ? totalPrice + 2500 : totalPrice;
                                                     const allItemsCancelled = activeItems.length === 0;
