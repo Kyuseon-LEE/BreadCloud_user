@@ -10,11 +10,7 @@ const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
 const notionRouter = require('./routes/notionRouter');
 const tossRouter = require('./routes/tossRouter');
-<<<<<<< HEAD
 const socketServer = require('./socketServer.js');
-
-=======
->>>>>>> 07834c912c0d0d6e97a6428d1f004a02c2f43b2a
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -76,31 +72,28 @@ socketServer(httpServer);
 httpServer.listen(3000, () => {
   console.log("Express와 Socket.io 서버가 3000번 포트에서 실행 중입니다.");
 });
-<<<<<<< HEAD
-=======
 
-io.on('connection', (socket) => {
-  console.log('클라이언트가 소켓 서버에 연결되었습니다!');
+// io.on('connection', (socket) => {
+//   console.log('클라이언트가 소켓 서버에 연결되었습니다!');
 
-  // 'chat message' 이벤트 수신
-  socket.on('chat message', (msg) => {
-    console.log('받은 메시지:', msg);
+//   // 'chat message' 이벤트 수신
+//   socket.on('chat message', (msg) => {
+//     console.log('받은 메시지:', msg);
 
-    io.emit('chat message', msg);
-  });
+//     io.emit('chat message', msg);
+//   });
 
-  socket.on('disconnect', () => {
-    console.log('사용자가 연결을 끊었습니다.');
-  });
-});
+//   socket.on('disconnect', () => {
+//     console.log('사용자가 연결을 끊었습니다.');
+//   });
+// });
 
 
-app.listen(3000);
-server.listen(4000, () => {
-  console.log('##### 소켓 서버 실행 #####');
-});
+// app.listen(3000);
+// server.listen(4000, () => {
+//   console.log('##### 소켓 서버 실행 #####');
+// });
 
 // server.listen(4000, () => {
 //   console.log('##### 소켓 서버 실행 #####');
 // });
->>>>>>> 07834c912c0d0d6e97a6428d1f004a02c2f43b2a

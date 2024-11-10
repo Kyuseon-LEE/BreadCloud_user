@@ -19,8 +19,7 @@
                 <h4>회원수정</h4>
             </div>
             <div class="content">
-                <!-- <form action="/member/id_confirm" name="signup_form" method="post" enctype="multipart/form-data"> -->
-                <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post">
+                <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post" enctype="multipart/form-data">
                     <table class="signupForm_table">
                         <%
                             if (loginedMember.M_ID !== null) {
@@ -40,6 +39,14 @@
                                     <td>닉네임</td>
                                     <td><input type="text" id="m_nickname" name="m_nickname" value="<%= loginedMember.M_NICKNAME %>" readonly></td>
                                 </tr>
+                                <tr>
+                                    <td>성별</td>
+                                    <td>
+                                        <label>남성 <input type="radio" name="m_geder" value="male" <%= loginedMember.M_GEDER === 'male' ? 'checked' : '' %> /></label>
+                                        <label>여성 <input type="radio" name="m_geder" value="female" <%= loginedMember.M_GEDER === 'female' ? 'checked' : '' %> /></label>
+                                    </td>
+                                </tr>
+
                         <%
                             if (loginedMember.M_GOOGLE_ID) {
                         %>
@@ -62,22 +69,47 @@
                             }
                         %>
                             <tr>
+                                <td>프로필 사진</td>
+                                <td>
+                                    <img class="profileImg" src="/img/profile_default.png"><br>
+                                    <input type="file" class="upload" name="upload" accept="image/*">
+                                </td>
+                            </tr>
+                            <tr>
                                 <td>휴대전화</td>
                                 <td><input type="text" id="m_phone" name="m_phone" value="<%= loginedMember.M_PHONE %>"></td>
                             </tr>
                     </table>
                     <input type="button" value="정보수정" onclick="modifyForm();">
                     <input type="reset" value="초기화">
-                    <input type="button" value="회원탈퇴" onclick="confirmDelete();">
+                    <%
+                        if (loginedMember.M_ID){
+                    %>
+                            <input type="button" value="회원탈퇴" onclick="confirmDelete();">
+                    <%
+                        }
+                    %>
                 </form>
 
-                <form action="/member/auth/kakao/unlink" id="kakaoDelete" method="post">
-                    <button type="submit">카카오 탈퇴</button>
-                </form>
+                <%
+                    if (loginedMember.M_KAKAO_ID) {
+                %>
+                        <form action="/member/auth/kakao/unlink" id="kakaoDelete" method="post">
+                            <button type="submit">회원 탈퇴</button>  <!-- 카카오 탈퇴 -->
+                        </form>
+                <%
+                    }
+                %>
 
-                <form action="/member/auth/google/unlink" id="googleDelete" method="post">
-                    <button type="submit">구글 탈퇴</button>
-                </form>
+                <%
+                    if (loginedMember.M_GOOGLE_ID) {
+                %>
+                        <form action="/member/auth/google/unlink" id="googleDelete" method="post">
+                            <button type="submit">회원 탈퇴</button>    <!-- 구글 탈퇴 -->
+                        </form>
+                <%
+                    }
+                %>
 
                 <script>
                     function confirmDelete() {
