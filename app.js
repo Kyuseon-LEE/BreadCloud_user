@@ -10,7 +10,12 @@ const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
 const notionRouter = require('./routes/notionRouter');
 const tossRouter = require('./routes/tossRouter');
+<<<<<<< HEAD
 
+=======
+const announcementRouter = require('./routes/announcementRouter');
+const socketServer = require('./socketServer.js');
+>>>>>>> 38bd3770d514c8082420901fe82c1de90e820707
 const session = require("express-session");
 const Memorystore = require('memorystore')(session);
 const compression = require('compression');
@@ -18,6 +23,7 @@ const { passportConfigure } = require('./config/passportConfigure');
 const axios = require('axios');
 const cors = require('cors');
 const passportLocalLogin = require('./middlewares/passportLocalLogin');
+const {io} = require("socket.io-client");
 
 //socket 설정
 const http = require('http');
@@ -69,6 +75,7 @@ app.use('/QnA', chatRouter);
 app.use('/api', tossRouter);
 app.use('/member', memberRouter);
 app.use('/notion', notionRouter);
+<<<<<<< HEAD
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -111,3 +118,34 @@ io.on('connection', (socket) => {
 server.listen(3000, () => {
   console.log("Express와 Socket.io 서버가 3000번 포트에서 실행 중입니다.");
 });
+=======
+app.use('/announcement', announcementRouter);
+const httpServer = require('http').createServer(app);
+socketServer(httpServer);
+
+// httpServer.listen(3000, () => {
+//   console.log("Express와 Socket.io 서버가 3000번 포트에서 실행 중입니다.");
+// });
+
+// io.on('connection', (socket) => {
+//   console.log('클라이언트가 소켓 서버에 연결되었습니다!');
+//
+//   // 'chat message' 이벤트 수신
+//   socket.on('chat message', (msg) => {
+//     console.log('받은 메시지:', msg);
+//
+//     io.emit('chat message', msg);
+//   });
+//
+//   socket.on('disconnect', () => {
+//     console.log('사용자가 연결을 끊었습니다.');
+//   });
+// });
+
+
+app.listen(3000);
+
+// server.listen(4000, () => {
+//   console.log('##### 소켓 서버 실행 #####');
+// });
+>>>>>>> 38bd3770d514c8082420901fe82c1de90e820707

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="/css/announcement/announcement_detail" rel="stylesheet">
+    <!-- script -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="/css/announcement/announcement_detail.css">
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+
+    <article>
+        <div class="article_wrap">
+            <div class="header">
+                <div>
+                    <h2>공지사항</h2>
+                </div>
+            </div>
+            <div class="content">
+                <div class="announcement_detail">
+                    <div class="title_section">
+                        <div class="title">
+                            <%= announcement.BD_TITLE %>
+                        </div>
+                        <div class="reg_date">
+                            <%= new Date(announcement.BD_REG_DATE).toLocaleString() %>
+                        </div>
+                    </div>
+                    <div class="body">
+                        <%- announcement.BD_BODY %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+
+    <%- include('../include/footer.ejs') %> 
+    
+</body>
+</html>
