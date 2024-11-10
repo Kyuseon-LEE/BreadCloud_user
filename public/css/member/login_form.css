@@ -110,7 +110,7 @@
     font-weight: bold;
     height: 56px;
     padding: 0 15px;
-    width: 29%;
+    width: 61%;
     cursor: pointer;
 }
 
@@ -118,7 +118,7 @@
     background: #d0ac88;
     color: #fff;
     border: none;
-    margin-right: 12px;
+    /* margin-right: 5px; */
 }
 
 .content input[type="reset"] {
@@ -180,8 +180,9 @@
     padding: 20px 50px;
     border-radius: 3px;
     display: flex;
-    align-items: center;
+    /* align-items: center; */
     margin: 0 auto;
+    margin-bottom: 10px;
 }
 
 .google_logo, 

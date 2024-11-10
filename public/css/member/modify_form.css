@@ -12,12 +12,6 @@
     margin-bottom: 50px;
 }
 
-/* .article_wrap .content {
-    width: 800px;
-    margin: 20px auto;
-
-} */
-
 .content form {
     text-align: center; /* 텍스트 및 버튼을 가운데 정렬 */
     margin-top: 20px; /* 위쪽 여백 */
@@ -46,6 +40,45 @@
     height: 30px;
     margin: 10px 0 20px 15px;
     padding: 10px;
+}
+
+.signupForm_table tr td a {
+    text-decoration: none;
+    margin-left: 15px;
+}
+
+.signupForm_table tr td input[type="radio"] {
+    width: 20px;
+    margin: 0 0 0 10px;
+    height: 18px;
+    padding: 0;
+}
+
+label {
+    margin: 0 0 20px 15px;
+}
+
+#nicknameCheckBtn {
+    font-size: 16px;
+    font-weight: bold;
+    height: 25px;
+    padding: 0 10px;
+    background-color: white;
+    color: #d0ac88;
+    border: 1px solid #d0ac88;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.signupForm_table tr td .profileImg {
+    min-width: 150px;
+    max-width: 150px;
+}
+
+.signupForm_table tr td .profileImg, 
+.signupForm_table tr td .uplolad {
+    display: block; /* 이미지를 block 요소로 만들어 여백 제거 */
+    margin: 0 auto; /* 수평 가운데 정렬 */
 }
 
 .content input[type="button"], 
@@ -78,124 +111,3 @@
     text-decoration-line: none;
     padding: 18px 93px;
 }
-
-
-/* .article_wrap {
-    width: 1000px;
-    margin: 50px auto;
-}
-
-article .title {
-    font-size: 24px;
-    font-weight: bold;
-    text-align: center;
-    color: #333;
-    margin-bottom: 20px;
-}
-
-.content {
-    width:400px;
-    margin-top: 10px;
-    text-align: center;
-    padding: 30px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    margin: 0 auto;
-}
-
-.content input {
-    width: 300px;
-    padding: 10px;
-    margin: 5px;
-}
-
-.content input[type="button"],
-.content input[type="reset"] {
-    width: 156px;
-}
-
-.content .profile_thum_wrap {
-    width: 200px; height: 200px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 100px;
-}
-
-.content input[name="cover_profile_thum_delete"] {
-    width: 20px;
-}
-
-.content input[name="profile_thum"] {
-    display: none;
-}
-.content input[type="button"],
-.content input[type="reset"] {
-    width:180px;
-    padding: 10px 20px;
-    background-color: #007bff;
-    border: none;
-    border-radius: 4px;
-    color: white;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-.content input[id="reset"] {
-    background-color: #6c757d;
-}
-
-.content input[type="button"]:hover,
-.content input[type="reset"]:hover {
-    opacity: 0.8;
-}
-
-
-#profile_modal_wrap {
-	position: fixed;
-	top: 0; left: 0;
-	width: 100%; height: 100%;
-	background-color: rgba(0, 0, 0, .7);
-    display: none;
-}
-
-#profile_modal_wrap .profile_thum_close {
-    width: 1100px;
-    margin: 50px auto 5px;
-    text-align: right;
-}
-
-#profile_modal_wrap .profile_thum_close a {
-    font-weight: bold;
-    color: #fff;
-}
-
-#profile_modal_wrap .profile_thum {
-    display: flex;
-    width: 1100px;
-    margin: 0 auto;
-    padding: 15px 0;
-    background-color: rgba(255, 255, 255, 1);
-}
-
-#profile_modal_wrap .profile_thum div.pre_btn,
-#profile_modal_wrap .profile_thum div.next_btn {
-    width: 100px;
-    text-align: center;
-}
-
-#profile_modal_wrap .profile_thum div.thum {
-    width: 900px;
-    text-align: center;
-}
-
-
-.add{
-    width:100%;
-    height:100%;
-    object-fit: cover;
-}
-
-.thum img{
-    max-width:900px;
-    height:500px;
-} */

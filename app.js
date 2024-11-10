@@ -71,6 +71,7 @@ app.use('/QnA', chatRouter);
 app.use('/api', tossRouter);
 app.use('/member', memberRouter);
 app.use('/notion', notionRouter);
+app.use('/announcement', announcementRouter);
 
 const server = http.createServer(app);
 const io = new Server(server, {
@@ -113,3 +114,5 @@ io.on('connection', (socket) => {
 server.listen(3000, () => {
   console.log("Express와 Socket.io 서버가 3000번 포트에서 실행 중입니다.");
 });
+
+

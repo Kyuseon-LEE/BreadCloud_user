@@ -19,8 +19,7 @@
                 <h4>회원가입(구글 추가 정보 입력)</h4>
             </div>
             <div class="content">
-                <!-- <form action="/member/id_confirm" name="signup_form" method="post" enctype="multipart/form-data"> -->
-                <form action="/member/google_signup_confirm" name="google_signup_form" method="post">
+                <form action="/member/google_signup_confirm" name="google_signup_form" method="post" enctype="multipart/form-data">
                     <table class="signupForm_table">
                         <tr>
                             <td>닉네임</td>
@@ -28,6 +27,20 @@
                                 <input type="text" id="m_nickname" name="m_nickname" placeholder="닉네임을 입력하세요">
                                 <button type="button" id="nicknameCheckBtn">중복확인</button><br>
                                 <span id="nicknameStatus"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>성별</td>
+                            <td>
+                                <label>남성 <input type="radio" name="m_geder" value="male" /></label>
+                                <label>여성 <input type="radio" name="m_geder" value="female" /></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>프로필 사진</td>
+                            <td>
+                                <img class="profileImg" src="/img/profile_default.png"><br>
+                                <input type="file" class="upload" name="upload" accept="image/*">
                             </td>
                         </tr>
                         <tr>
