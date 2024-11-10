@@ -5,16 +5,16 @@
   <title>Chat Window</title>
   <link rel="stylesheet" href="/css/QnA/chatting.css">
   <!-- script -->
-  <script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.slim.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <script src="/js/QnA/chatting.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
 </head>
 
 <body>
   <div id="chat"></div>
   <div class="message_wrap">
-    <input id="message" name="message" type="text" placeholder="메시지를 입력하세요.">
+    <input id="message_input" name="message_input" type="text" placeholder="메시지를 입력하세요.">
     <div class="side">
       <div><img src="/img/imageIcon.png" id="photoIcon" onclick="$('#imageInput').click();"></div>
       <input type="file" id="imageInput" style="display: none;">

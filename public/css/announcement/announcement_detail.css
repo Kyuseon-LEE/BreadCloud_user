@@ -1,0 +1,85 @@
+/* 전체 래퍼 */
+.article_wrap {
+    width: 70%;
+    margin: 200px auto;
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #333;
+    padding-top: 40px;
+}
+
+/* 페이지 상단 제목 스타일 */
+.article_wrap .header {
+    text-align: center;
+    margin-top: 50px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #333;
+}
+
+.article_wrap .header h2 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 공지사항 상세내용 */
+.announcement_detail {
+    background-color: #fff;
+    padding: 40px;
+    margin-top: 30px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 제목과 날짜 섹션 */
+.title_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+/* 공지사항 제목 */
+.announcement_detail .title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+}
+
+/* 등록 날짜 오른쪽 정렬 */
+.announcement_detail .reg_date {
+    font-size: 14px;
+    color: #888;
+    text-align: right;
+}
+
+/* 공지사항 본문 */
+.announcement_detail .body {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #555;
+    margin-top: 20px;
+    white-space: pre-line;
+}
+
+/* 본문 내 이미지 스타일 */
+.announcement_detail .body img {
+    max-width: 100%;
+    height: auto;
+    margin: 20px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 본문 내 링크 스타일 */
+.announcement_detail .body a {
+    color: #0073e6;
+    text-decoration: underline;
+}
+
+.announcement_detail .body a:hover {
+    color: #005bb5;
+    text-decoration: none;
+}

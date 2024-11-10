@@ -31,7 +31,7 @@
             </li>            
         </ul>
         <ul class="menu_bar">
-            <li><a href="#none">공지사항</a></li>
+            <li><a href="/announcement/list">공지사항</a></li>
             <li><a href="/product/review">상품 후기</a></li>
             <li><a href="/product/q&a">상품 Q&A</a></li>
             <li id="openChatBtn"><a href="#none">1:1 문의</a></li>
@@ -45,7 +45,7 @@
     <script>
         function openChatPopup() {
         
-          window.open('/QnA/chatting', 'ChatWindow', 'width=500,height=600,scrollbars=no');
+          window.open(`/QnA/chatting`, 'ChatWindow', 'width=500,height=600,scrollbars=no');
         }
     
         document.getElementById('openChatBtn').addEventListener('click', openChatPopup);
