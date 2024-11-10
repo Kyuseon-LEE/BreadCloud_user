@@ -5,10 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dc8d5c79-402a-4c21-b026-64acbc0c8ed8" name="변경" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/jsLibraryMappings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/middlewares/passportLocalLogin.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/views/include/header.ejs" beforeDir="false" afterPath="$PROJECT_DIR$/views/include/header.ejs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -18,8 +17,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="JavaScript File" />
         <option value="CSS File" />
+        <option value="JavaScript File" />
       </list>
     </option>
   </component>
@@ -45,7 +44,7 @@
     "javascript.nodejs.core.library.configured.version": "22.11.0",
     "javascript.nodejs.core.library.typings.version": "22.9.0",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/third_project/BreadCloud/views/announcement",
+    "last_opened_file_path": "D:/third_project/BreadCloud",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -65,6 +64,9 @@
       <recent name="D:\third_project\BreadCloud\lib\announcement" />
       <recent name="D:\third_project\BreadCloud\public\css\announcement" />
       <recent name="D:\third_project\BreadCloud\routes" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\third_project\BreadCloud\middlewares" />
     </key>
   </component>
   <component name="SharedIndexes">
@@ -86,6 +88,7 @@
       <workItem from="1729923388829" duration="1936000" />
       <workItem from="1729935553387" duration="5366000" />
       <workItem from="1731232471156" duration="9970000" />
+      <workItem from="1731243149834" duration="92000" />
     </task>
     <servers />
   </component>
