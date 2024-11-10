@@ -28,7 +28,7 @@
                 <div class="announcement_detail">
                     <div class="title_section">
                         <div class="title">
-                            <%= announcement.BD_TITLE %>
+                            <span class="prefix"><%= announcement.BD_PREFIX%></span>&nbsp;<%= announcement.BD_TITLE %>
                         </div>
                         <div class="reg_date">
                             <%= new Date(announcement.BD_REG_DATE).toLocaleString() %>
@@ -37,11 +37,17 @@
                     <div class="body">
                         <%- announcement.BD_BODY %>
                     </div>
+                    <div class="button-group" onclick="listBtnClick()"><button>목록</button></div>
                 </div>
             </div>
         </div>
     </article>
 
+    <script>
+        function listBtnClick() {
+            location.href = '/announcement/list';
+        }
+    </script>
 
     <%- include('../include/footer.ejs') %> 
     

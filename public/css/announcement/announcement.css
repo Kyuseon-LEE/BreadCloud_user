@@ -1,102 +1,164 @@
-div.article_wrap {
+.article_wrap {
     width: 70%;
-    margin: 0 auto;
+    margin: 150px auto;
+    font-family: Arial, sans-serif;
 }
 
-div.article_wrap .header {
+.header {
     display: flex;
-    justify-content: center;
-    margin-top: 200px;
-    border-bottom: 2px solid rgb(51, 51, 51);
-    padding-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #333;
+    padding-bottom: 15px;
 }
 
-div.article_wrap .header div {
+.header div {
     display: flex;
     margin-left: 20px;
 }
 
-div.article_wrap .header span {
+.header span {
     margin-left: 10px;
     margin-top: 20px;
     color: #666;
 }
 
-div.article_wrap .header select#faq-category {
+.header select#faq-category {
     border-radius: 4px;
     text-align: center;
     width: 150px;
 }
 
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin: 0;
+}
 
-/* contnet */
-
-div.article_wrap .content table {
+.content table {
     width: 100%;
     border-collapse: collapse;
     text-align: left;
 }
 
-div.article_wrap .content table:last-child {
+.content table thead tr {
+    border-bottom: 1px solid #333;
+}
+
+.content table th,
+.content table td {
+    padding: 20px;
+}
+
+.content table td {
+    padding: 15px;
+}
+
+.content table tbody tr {
+    border-bottom: 1px solid #ddd;
+}
+
+.content table th:first-child,
+.content table td:first-child {
+    width: 20%;
+}
+
+.content table th:last-child,
+.content table td:last-child {
+    width: 40%;
+}
+
+.content table:last-child {
     text-align: center;
 }
 
-div.article_wrap .content table thead tr {
-    border-bottom: 1px solid rgb(51, 51, 51);
-}
-
-div.article_wrap .content table th {
-    padding: 20px;
-}
-div.article_wrap .content table td {
-    padding: 15px;
-}
-div.article_wrap .content table td:hover {
+.content table td:hover {
     cursor: pointer;
-}
-
-/* list들인데 li로 교체할 예정 */
-div.article_wrap .content table tbody tr {
-    border-bottom: 1px solid #ddd;
 }
 
 #pagination_wrap {
     text-align: center;
     margin: 30px;
 }
+
 #pagination_wrap button {
     background-color: #fff;
     padding: 5px 10px;
     border: 1px solid #fff;
     font-size: 1.1em;
-}
-#pagination_wrap button:hover {
     cursor: pointer;
-
 }
-/* slide content */
-.faq-content-row td{
+
+.faq-content-row td {
     padding: 0;
 }
+
 .faq-content {
     display: none;
     padding: 100px 0;
     background-color: #fff;
-}
-.faq-content:hover {
     cursor: default;
 }
 
-div.article_wrap .content table th:first-child,
-div.article_wrap .content table td:first-child {
-    width: 10%;
-}
-
-div.article_wrap .content table th:last-child,
-div.article_wrap .content table td:last-child {
-    width: 90%;
-}
-
-.page-number.active{
+.page-number.active {
     color: #ff3636;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.content table td:nth-child(1) {
+    width: 50px;
+}
+
+.content table td:nth-child(2) {
+    width: 650px;
+    text-align: left;
+}
+
+.content table td:nth-child(3),
+.content table td:nth-child(4) {
+    width: 100px;
+}
+
+.search-options {
+    display: flex;
+    align-items: center;
+}
+
+.sort-options select {
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.search input {
+    width: 250px;
+    height: 42px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #737881;
+    border: 1px solid #dde1e5;
+    border-radius: 4px;
+    background-color: #fff;
+}
+.search-button {
+    position: relative;
+    bottom: -12px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    height: 33px;
+    line-height: 33px;
+    color: #fff;
+    background-color: #bad3ff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
 }
