@@ -12,3 +12,4 @@ document.querySelector('.cus_service a').addEventListener('click', function() {
     }
     
 });
+
