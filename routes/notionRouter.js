@@ -8,5 +8,4 @@ router.post('/getlist', notionController.getList);
 
 
 
-
 module.exports = router;
