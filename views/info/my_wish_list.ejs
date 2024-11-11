@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <link rel="stylesheet" href="/css/info/my_wish_list.css">
+    <script src="/js/info/my_wish_list.js"></script> 
+</head>
+<body>
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        <div class="article_wrap">
+            <div class="wishlist-page">
+                <h2>내 위시리스트</h2>
+                <div class="wishlist-container">
+                    <% if (wishlist && wishlist.length > 0) { %>
+                        <% wishlist.forEach(function(item) { %>
+                            <div class="wishlist-item">
+                                <button class="remove-button" onclick="removeFromMyWishlist('<%= item.B_NO %>')"></button>
+                                <a href="/product/?no=<%= item.B_NO %>">
+                                    <img src="<%= item.B_IMG_NAME1 %>" alt="<%= item.B_NAME %>">
+                                    <p class="name"><%= item.B_NAME %></p>
+                                    <p class="price"><%= Number(item.B_PRICE).toLocaleString('ko-KR') %></p>
+                                </a>
+                                <div class="button-group">
+                                    <button class="order" onclick="addToWishlist('<%= item.B_NO %>')">장바구니</button>
+                                    <button class="order" onclick="addToOrder('<%= item.B_NO %>')">주문하기</button>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p>My Wishlist에 추가된 제품이 없습니다.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </article>
+    
+
+    <%- include('../include/footer.ejs') %>
+</body>
+</html>

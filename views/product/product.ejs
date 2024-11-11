@@ -67,7 +67,7 @@
                         <div class="buy">
                             <p><a href="#none" onclick="addToOrder('<%= selectedBread.B_NO %>')">BUY IT NOW</a></p>
                             <p><a href="#none" onclick="addToWishlist('<%= selectedBread.B_NO %>')">CART</a></p>
-                            <p><a href="#none">WISH LIST</a></p>                        
+                            <p><a href="#none" onclick="addToMyWishlist('<%= selectedBread.B_NO %>')">WISH LIST</a></p>                        
                         </div>
                     
                 </div>
@@ -85,6 +85,7 @@
 <%- include('../include/footer.ejs') %>
 
 <script src="/js/product/product.js"></script>
+<script src="/js/info/my_wish_list.js"></script>
 
 <script>
     function changeQuantity(amount, breadId) {

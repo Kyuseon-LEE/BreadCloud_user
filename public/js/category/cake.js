@@ -24,7 +24,7 @@ function axios_cake_list(pageNum, sortOption) {
                         </a>
                         <input type="hidden" name="b_no" value="${cake.B_NO}">
                         <div class="box">
-                            <p><a href="#none">WISH</a></p>
+                            <p><a href="#none" onclick="addToMyWishlist(${cake.B_NO})">WISH</a></p>
                             <p><a href="#none" onclick="addToCart(${cake.B_NO})">ADD</a></p> 
                         </div>
                         <a href="/product/?no=${cake.B_NO}">
