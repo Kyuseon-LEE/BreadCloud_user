@@ -36,10 +36,27 @@
 }
 
 .signupForm_table tr td input {
-    width: 500px;
+    width: 550px;
     height: 30px;
     margin: 10px 0 20px 15px;
     padding: 10px;
+}
+
+.signupForm_table tr td input[type="radio"] {
+    width: 20px;
+    margin: 0 0 0 10px;
+    height: 18px;
+    padding: 0;
+}
+
+label {
+    margin: 0 0 20px 15px;
+}
+
+.signupForm_table tr td select {
+    margin-left: 15px;
+    width: 150px;
+    height: 30px;
 }
 
 .signupForm_table tr td a {
@@ -83,7 +100,9 @@ label {
 
 .content input[type="button"], 
 .content input[type="reset"], 
-.content .deleteBtn {
+.content .deleteBtn, 
+#kakaoDelete button, 
+#googleDelete button {
     font-size: 16px;
     font-weight: bold;
     height: 56px;
@@ -93,7 +112,9 @@ label {
 }
 
 .content input[type="button"], 
-.content .deleteBtn {
+.content .deleteBtn, 
+#kakaoDelete button, 
+#googleDelete button {
     background: #d0ac88;
     color: #fff;
     border: none;
