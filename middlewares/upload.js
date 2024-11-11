@@ -37,6 +37,8 @@ const uploads = {
 
                         // 파일의 URL 형식 경로를 저장
                         req.filePath = `http://breadcloud.ddns.net/profiles/${m_id}/${remoteFileName}`;
+
+                        console.log('File uploaded, req.filePath:', req.filePath); // 추가된 로그
                     }
 
                     await sftp.end();

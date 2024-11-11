@@ -19,8 +19,8 @@
                 <h4>회원수정</h4>
             </div>
             <div class="content">
-                <!-- <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post" enctype="multipart/form-data"> -->
-                <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post">
+                <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post" enctype="multipart/form-data">
+                <!-- <form action="/member/modify_confirm" id="modify_form" name="modify_form" method="post"> -->
                     <table class="signupForm_table">
                         <%
                             if (loginedMember.M_ID !== null) {
@@ -82,13 +82,13 @@
                         <%
                             }
                         %>
-                            <!-- <tr>
+                            <tr>
                                 <td>프로필 사진</td>
                                 <td>
                                     <img class="profileImg" src="/img/profile_default.png"><br>
                                     <input type="file" class="upload" name="upload" accept="image/*">
                                 </td>
-                            </tr> -->
+                            </tr>
                             <tr>
                                 <td>휴대전화</td>
                                 <td><input type="text" id="m_phone" name="m_phone" value="<%= loginedMember.M_PHONE %>"></td>

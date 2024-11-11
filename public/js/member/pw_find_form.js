@@ -58,9 +58,10 @@
 
                         // 서버에서 보낸 다른 정보를 사용하여 추가 작업을 할 수 있음
                         // 예를 들어, 비밀번호 변경 화면으로 이동하거나 상태를 표시할 수 있음
-                        if (response.status === 200) {
+                        if (response.message === '임시 비밀번호가 이메일로 발송되었습니다.') {
                             // 예: 비밀번호 변경 화면으로 리디렉션
                             // window.location.href = '/member/password_change';
+                            window.location.href = '/member/pw_sendmail';  // 임시 비밀번호 발송 후 페이지
                         }
 
                         // 비밀번호 찾기 실패 처리

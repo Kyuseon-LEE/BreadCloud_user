@@ -10,7 +10,7 @@ const sendMail = (toMail, tempPassword) => {
         secure: false, // STARTTLS 사용
         auth: {
             user: 'breadcloud111@gmail.com', // 발신자 이메일
-            pass: 'bhoz jrov qucz bkvt', // gmail 앱 비밀번호
+            pass: 'bhozjrovquczbkvt', // gmail 앱 비밀번호
         },
     });
 

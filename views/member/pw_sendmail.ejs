@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="/css/member/login_form.css" rel="stylesheet" type="text/css">
+    <script src="/js/member/login_form.js"></script>
+</head>
+<body>
+    
+    <%- include('../include/header.ejs')%>
+    <%- include('../include/nav.ejs')%>
+
+    <article>
+        <div class="article_wrap">
+            <span>이메일이 발송 되었습니다</span>
+            <span>로그인 후에 비밀번호를 변경해주세요</span>
+            <a href="/member/login">로그인</a>
+        </div>
+    </article>
+
+    <%- include('../include/footer.ejs')%>
+    
+</body>
+</html>
