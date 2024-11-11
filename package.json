@@ -37,7 +37,9 @@
     "socket": "^0.14.20",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1",
-    "uuid": "^11.0.2"
+    "ssh2-sftp-client": "^11.0.0",
+    "uuid": "^11.0.2",
+    "uuid4": "^2.0.3"
   },
   "main": "app.js",
   "directories": {

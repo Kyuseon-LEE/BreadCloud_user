@@ -19,7 +19,7 @@ const { passportConfigure } = require('./config/passportConfigure');
 const axios = require('axios');
 const cors = require('cors');
 const passportLocalLogin = require('./middlewares/passportLocalLogin');
-
+const multer = require('multer');
 
 //socket 설정
 const http = require('http');

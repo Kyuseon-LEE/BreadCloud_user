@@ -10,6 +10,15 @@ function kakaoSignupForm() {
         alert('닉네임은 10글자 이하로 입력해주세요');
         form.m_nickname.focus();
 
+    } else if (!form.m_gender.value) {
+        alert('성별을 선택해주세요');
+        return false;
+
+    } else if (form.m_age.value === '') {
+        alert('연령대를 선택해주세요');
+        form.m_age.focus();
+        return false;
+
     } else if (form.m_mail.value === '') {
         alert('이메일을 입력하세요');
         form.m_mail.focus();
