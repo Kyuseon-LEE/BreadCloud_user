@@ -39,9 +39,37 @@
                     </div>
                 </div>
                 <div class="product_info">
+                    <%
+                        // 기본 가격을 표시할 변수
+                        let displayedPrice = selectedBread.B_PRICE;
+
+                        // loginedMember가 존재하고 MG_NO가 2 이상인 경우에만 회원 등급에 따른 가격을 설정
+                        if (loginedMember && loginedMember.MG_NO > 1) {
+                            // gradePrice 배열에서 loginedMember.MG_NO와 일치하는 가격 찾기
+                            const matchedGrade = gradePrice.find(price => price.MG_NO === loginedMember.MG_NO);
+                            if (matchedGrade) {
+                                displayedPrice = matchedGrade.B_GRADE_PRICE;
+                            }
+                        }
+                    %>
+
                     <h1><%= selectedBread.B_NAME %></h1>
                     <p><span>상품종류 </span><%= selectedBread.BC_NAME %></p>
-                    <p><span>판매가 </span><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+
+                    <% if (displayedPrice !== selectedBread.B_PRICE) { %>
+                        <!-- 회원 등급 할인가가 있을 경우 -->
+                        <p style="text-decoration: line-through;">
+                            <span>판매가 </span><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원
+                        </p>
+                        <p>
+                            <span>등급 할인가 </span><%= Number(displayedPrice).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원
+                        </p>
+                    <% } else { %>
+                        <!-- 할인가가 없는 경우 -->
+                        <p><span>판매가 </span><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원</p>
+                    <% } %>
+
+                    <p><span>적립금</span><%= Number(selectedBread.B_POINT).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
                     <p><span>국내·해외배송 </span>국내배송</p>
                     <p><span>배송방법 </span>택배</p>
                     <p><span>배송비 </span>2,500원(20,000원 이상 구매 시 무료)</p>
@@ -49,8 +77,9 @@
                     <p class="min">(최소주문수량 1개 이상)</p>
 
                     <div class="price_info">
+
                         <p><%= selectedBread.B_NAME %></p>
-                    
+
                         <span id="base_price" style="display: none;"><%= selectedBread.B_PRICE %></span>
                         <input type="hidden" id="max_quantity" value="<%= selectedBread.B_LIMIT_SALES_COUNT %>">
                     
@@ -59,9 +88,9 @@
                             <input type="number" id="quantity_<%= selectedBread.B_NO %>" class="quantity" value="1" min="1" readonly />
                             <button onclick="changeQuantity(1, '<%= selectedBread.B_NO %>')">+</button>
                         </div>
-                        
+
                         <div class="total_price">
-                            <h3 class="price" id="total_price"><%= Number(selectedBread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원</h3>
+                            <h3 class="price" id="total_price"><%= Number(displayedPrice).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원</h3>
                             <h2 class="total">TOTAL</h2>
                         </div>
                         <div class="buy">
