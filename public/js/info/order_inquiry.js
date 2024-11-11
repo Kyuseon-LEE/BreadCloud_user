@@ -19,15 +19,16 @@ function toggleQuantityInput(button) {
 }
 
 // 수량 저장 함수
-async function saveQuantity(button, limit) {
+async function saveQuantity(button) {
     const td = button.closest(".quantity");
     const quantityInput = td.querySelector(".quantity-input");
     const newQuantity = parseInt(quantityInput.value, 10);
+    const maxQuantity = 10; // 최대 수량 제한 설정
 
-    // B_LIMIT_SALES_COUNT 제한 초과 확인
-    if (newQuantity > limit) {
-        alert(`최대 수량은 ${limit}개입니다.`); // 최대 수량 표시
-        quantityInput.value = limit; // 최대 수량으로 설정
+    // 최대 수량 초과 확인
+    if (newQuantity > maxQuantity) {
+        alert(`최대 수량은 ${maxQuantity}개입니다.`); // 최대 수량 표시
+        quantityInput.value = maxQuantity; // 최대 수량으로 설정
         return;
     }
 
@@ -64,6 +65,7 @@ async function saveQuantity(button, limit) {
         alert("수량 업데이트 중 오류가 발생했습니다.");
     }
 }
+
 
 // 서버에 수량을 업데이트 요청하고 가격을 반영
 function updateOrderItemQuantity(productId, quantity, td) {

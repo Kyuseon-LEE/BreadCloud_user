@@ -9,6 +9,7 @@ const memberRouter = require('./routes/memberRouter');
 const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
 const notionRouter = require('./routes/notionRouter');
+const searchRouter = require('./routes/searchRouter');
 const tossRouter = require('./routes/tossRouter');
 const announcementRouter = require('./routes/announcementRouter');
 
@@ -72,6 +73,7 @@ app.use('/api', tossRouter);
 app.use('/member', memberRouter);
 app.use('/notion', notionRouter);
 app.use('/announcement', announcementRouter);
+app.use('/search', searchRouter);
 
 const server = http.createServer(app);
 const io = new Server(server, {

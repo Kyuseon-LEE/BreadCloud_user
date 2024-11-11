@@ -90,7 +90,7 @@
                         </div>
 
                         <div class="total_price">
-                            <h3 class="price" id="total_price"><%= Number(displayedPrice).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %>원</h3>
+                            <h3 class="price" id="total_price"><%= Number(displayedPrice).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></h3>
                             <h2 class="total">TOTAL</h2>
                         </div>
                         <div class="buy">
@@ -121,14 +121,24 @@
         const quantityInput = document.getElementById(`quantity_${breadId}`);
         const basePrice = parseInt(document.getElementById("base_price").textContent);
         const totalPriceElement = document.getElementById("total_price");
+        const maxQuantity = "<%= selectedBread.B_LIMIT_SALES_COUNT %>";
 
         let quantity = parseInt(quantityInput.value) + amount;
-        quantity = quantity < 1 ? 1 : quantity; // 최소 수량 1로 제한
+
+        // 최소 수량 1로 제한
+        if (quantity < 1) quantity = 1;
+
+        // 최대 수량 10을 초과하는 경우 경고창 띄우고 제한
+        if (quantity > maxQuantity) {
+            alert(`최대 구매 수량은 ${maxQuantity}개입니다.`);
+            quantity = maxQuantity;
+        }
+
         quantityInput.value = quantity;
 
         // 총 가격 업데이트
         const totalPrice = basePrice * quantity;
-        totalPriceElement.textContent = totalPrice.toLocaleString('ko-KR') + "원";
+        totalPriceElement.textContent = totalPrice.toLocaleString('ko-KR');
     }
 
     function addToWishlist(breadId) {
@@ -164,19 +174,18 @@
     }
 
     function addToOrder(breadId) {
-    const quantityInput = document.getElementById(`quantity_${breadId}`);
-    if (!quantityInput) {
-        console.error(`수량 입력 필드를 찾을 수 없습니다. breadId: ${breadId}`);
-        return;
+        const quantityInput = document.getElementById(`quantity_${breadId}`);
+        if (!quantityInput) {
+            console.error(`수량 입력 필드를 찾을 수 없습니다. breadId: ${breadId}`);
+            return;
+        }
+        const quantity = quantityInput.value;
+
+        // 선택한 상품과 수량을 쿼리 파라미터로 추가하여 바로 이동
+        window.location.href = `/info/order-now?breadId=${breadId}&quantity=${quantity}`;
     }
-    const quantity = quantityInput.value;
-
-    // 선택한 상품과 수량을 쿼리 파라미터로 추가하여 바로 이동
-    window.location.href = `/info/order-now?breadId=${breadId}&quantity=${quantity}`;
-}
-
-
 </script>
+
     
 </body>
 </html>

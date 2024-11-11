@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+
+    <link href="/css/search/search.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="/js/info/recent.js"></script> 
+    <script src="/js/info/my_wish_list.js"></script> 
+</head>
+<body>
+    
+    <%- include('../include/header.ejs') %>
+    <%- include('../include/nav.ejs') %>
+    <article>
+        
+        <div class="article_wrap">
+            <h2>"<%= query %>" 검색 결과</h2>
+            <% if (products && products.length > 0) { %>
+                <% 
+                    let sortedProducts = products.sort((a, b) => new Date(b.B_REG_DATE) - new Date(a.B_REG_DATE));
+                %>
+                <% sortedProducts.forEach(function(bread) { %>
+                    <div class="new_bread_item">                   
+                        <a href="/product/?no=<%= bread.B_NO %>" onclick="saveToRecentlyViewed('<%= bread.B_NO %>', '<%= bread.B_NAME %>', '<%= bread.B_IMG_NAME1 %>', '<%= bread.B_PRICE %>')">
+                            <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
+                        </a>   
+                        <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
+                        <div class="box">
+                            <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
+                            <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
+                        </div>
+                        <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
+                        <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                        <p class="score">평점 <%= bread.B_RANK %></p>
+                        <p class="score">리뷰 <%= bread.review_count %></p>
+                    </div>  
+                <% }); %>
+            <% } else { %>
+                <p>검색 결과가 없습니다.</p>
+            <% } %>
+            
+            
+    </article>
+
+    
+    
+
+    <%- include('../include/footer.ejs') %>
+
+    
+</body>
+</html>
