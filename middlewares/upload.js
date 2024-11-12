@@ -6,7 +6,7 @@ const path = require('path');
 
 const uploads = {
     
-    UPLOAD_PROFILE_IMG : (m_id) => {
+    UPLOAD_PROFILE_IMG : () => {
         const upload = multer({
             storage: multer.memoryStorage(),
             limits: { fileSize: 10 * 1024 * 1024 },
@@ -29,14 +29,21 @@ const uploads = {
                     if (req.file) {
                         const uuid = uuid4();
                         const extName = path.extname(req.file.originalname);
+                        const remoteDirectoryPath = `/home/profiles/${req.body.m_id}`;
                         const remoteFileName = `${uuid}${extName}`;
-                        const remoteFilePath = `/home/profiles/${m_id}/${remoteFileName}`;
+                        const remoteFilePath = `/home/profiles/${req.body.m_id}/${remoteFileName}`;
+
+                        if (!(await sftp.exists(remoteDirectoryPath))) {
+                            await sftp.mkdir(remoteDirectoryPath, true);
+
+                            await sftp.chmod(remoteDirectoryPath, 0o777);
+                        }
 
                         // Buffer를 사용하여 파일을 SFTP 서버로 전송 
                         await sftp.put(req.file.buffer, remoteFilePath);
 
                         // 파일의 URL 형식 경로를 저장
-                        req.filePath = `http://breadcloud.ddns.net/profiles/${m_id}/${remoteFileName}`;
+                        req.filePath = `http://breadcloud.ddns.net/profiles/${req.body.m_id}/${remoteFileName}`;
 
                         console.log('File uploaded, req.filePath:', req.filePath); // 추가된 로그
                     }

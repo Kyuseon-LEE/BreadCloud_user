@@ -4,7 +4,6 @@ const passportLocalLogin = require('../middlewares/passportLocalLogin');
 const passport = require("passport");
 const router = require("express").Router();
 const upload = require('../middlewares/upload');
-const req =require('express/lib/request');
 // const uploadLocal = require('../middlewares/uploadLocal');
 
 router.get('/signup_form', memberController.signupForm);
