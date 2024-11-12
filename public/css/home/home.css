@@ -82,7 +82,7 @@ a:hover{
     height:50px;
     background-color: rgba(1,1,1, 0.4);
     position: absolute;
-    bottom:120px;
+    bottom:115px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -224,4 +224,29 @@ a:hover{
     text-align: center;
     font-family: 'Jost', 'Noto Sans KR', sans-serif;
     color: #777
+}
+/* 이미지와 텍스트를 포함하는 div */
+.image-container {
+    position: relative;
+    display: inline-block;
+    width: 100%; /* 이미지 크기 맞추기 */
+    height: 330px;
+}
+
+
+/* 품절상품 텍스트 박스 */
+.out-of-stock-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* 검정색 배경 + 투명도 */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 2;
 }

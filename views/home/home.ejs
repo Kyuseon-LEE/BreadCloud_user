@@ -1,47 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <%- include('../include/title.ejs') %>
+<%- include('../include/title.ejs') %>
 
-    <link href="/css/home/home.css" rel="stylesheet" type="text/css">
-    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="/js/info/recent.js"></script> 
-    <script src="/js/info/my_wish_list.js"></script> 
-</head>
+<link href="/css/home/home.css" rel="stylesheet" type="text/css">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="/js/info/recent.js"></script> 
+<script src="/js/info/my_wish_list.js"></script> 
+
 <body>
-    
     <%- include('../include/header.ejs') %>
     <%- include('../include/nav.ejs') %>
     <%- include('../include/mainimg.ejs') %>
     <article>
-        
         <div class="article_wrap">
             <p class="line"> </p>
             <h2>New Product</h2>
             <p class="word">새로 입고된 상품들을 알아보세요.</p>
             <div class="new_bread_item_wrap">
                 <% 
-                    let sortedBreads = breads.sort((a, b) => new Date(b.B_REG_DATE) - new Date(a.B_REG_DATE)).slice(0, 4);
+                    // bs_no가 3인 상품을 제외하고, 나머지 상품들만 표시
+                    let visibleBreads = breads.filter(bread => bread.BS_NO !== 3); // BS_NO가 3인 상품 제외
+                    let sortedBreads = visibleBreads.sort((a, b) => new Date(b.B_REG_DATE) - new Date(a.B_REG_DATE)).slice(0, 4);
                 %>
                 <% sortedBreads.forEach(function(bread) { %>
-                    <div class="new_bread_item">                   
+                    <div class="new_bread_item">
                         <a href="/product/?no=<%= bread.B_NO %>" onclick="saveToRecentlyViewed('<%= bread.B_NO %>', '<%= bread.B_NAME %>', '<%= bread.B_IMG_NAME1 %>', '<%= bread.B_PRICE %>')">
-                            <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
-                        </a>   
+                            <div class="image-container <%= bread.BS_NO === 2 ? 'out-of-stock' : '' %>">
+                                <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
+                                <% if (bread.BS_NO === 2) { %>
+                                    <div class="out-of-stock-box">품절상품</div>
+                                <% } else if (bread.BS_NO === 4) { %>
+                                    <div class="out-of-stock-box">판매준비중</div>
+                                <% } %>
+                            </div>
+                        </a>
+                        
                         <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
-                        <div class="box">
+                        
+                        <!-- BS_NO가 2나 4가 아닐 때만 'WISH'와 'ADD' 버튼 표시 -->
+                        <div class="box" style="<%= (bread.BS_NO === 2 || bread.BS_NO === 4) ? 'display: none;' : '' %>">
                             <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
                             <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
                         </div>
+                
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
                         <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
                         <p class="score">평점 <%= bread.B_RANK %></p>
                         <p class="score">리뷰 <%= bread.review_count %></p>
                     </div>
-                    
                 <% }); %>
+                
             </div>         
         </div>
         <div class="article_wrap2">
@@ -50,19 +56,26 @@
             <p class="word">최고 인기 제품, 지금 확인해보세요</p>
             <div class="best_bread_item_wrap">
                 <% 
-                    
-                    let rankedBreads = breads.sort((a, b) => b.B_RANK - a.B_RANK).slice(0, 8);
+                    // bs_no가 3인 상품을 제외하고, 나머지 상품들만 표시
+                    let visibleRankedBreads = breads.filter(bread => bread.BS_NO !== 3); // BS_NO가 3인 상품 제외
+                    let rankedBreads = visibleRankedBreads.sort((a, b) => b.B_RANK - a.B_RANK).slice(0, 8);
                 %>
                 <% rankedBreads.forEach(function(bread) { %>
                     <div class="best_bread_item">
                         <a href="/product/?no=<%= bread.B_NO %>" onclick="saveToRecentlyViewed('<%= bread.B_NO %>', '<%= bread.B_NAME %>', '<%= bread.B_IMG_NAME1 %>', '<%= bread.B_PRICE %>')">
-                            <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
+                            <div class="image-container <%= bread.BS_NO === 2 ? 'out-of-stock' : '' %>">
+                                <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
+                                <% if (bread.BS_NO === 2) { %>
+                                    <div class="out-of-stock-box">품절상품</div>
+                                <% } %>
+                            </div>
                         </a>
                         
-                        <div class="box">
+                        <div class="box" style="<%= bread.BS_NO === 2 ? 'display: none;' : '' %>">
                             <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
                             <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
                         </div>
+                        
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
                         <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
                         <p class="score">평점 <%= bread.B_RANK %> </p>
@@ -84,9 +97,6 @@
             <p>신선한 재료로 매일 구워낸 정성 가득한 풍부한 맛과 향을 즐겨보세요!</p>
         </div>
     </article>
-
-    
-    
 
     <%- include('../include/footer.ejs') %>
 
@@ -114,10 +124,6 @@
             })
             .catch(error => console.error('Error:', error));
         }
-
-
     </script>
-        
-    
 </body>
 </html>

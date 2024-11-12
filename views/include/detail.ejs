@@ -2,143 +2,151 @@
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     
 <section>
-        <div class="section_wrap">
-            <ul class="bar">
-                <li onclick="showSection('detail', this)" class="active">Detail</li>
-                <li onclick="showSection('review', this)">Review (<%= reviewCount %>)</li>
-                <li onclick="showSection('qa', this)">Q&A (<%= qnaCount %>)</li>
-                <li onclick="showSection('info', this)">Info</li>
-            </ul>
-            
-            <div id="detail" class="content-section active">
-                <div class="detail">
-                    <% if (selectedBread && selectedBread.B_DETAIL_IMG_NAME) { %>
-                        <img src="<%= selectedBread.B_DETAIL_IMG_NAME %>" alt="<%= selectedBread.B_NAME %>">
-                    <% } else { %>
-                        <p>이미지가 없습니다.</p>
-                    <% } %>
-                </div>
+    <div class="section_wrap">
+        <ul class="bar">
+            <li onclick="showSection('detail', this)" class="active">Detail</li>
+            <li onclick="showSection('review', this)">Review (<%= reviewCount %>)</li>
+            <li onclick="showSection('qa', this)">Q&A (<%= qnaCount %>)</li>
+            <li onclick="showSection('info', this)">Info</li>
+        </ul>
+        
+        <div id="detail" class="content-section active">
+            <div class="detail">
+                <% if (selectedBread && selectedBread.B_DETAIL_IMG_NAME) { %>
+                    <img src="<%= selectedBread.B_DETAIL_IMG_NAME %>" alt="<%= selectedBread.B_NAME %>">
+                <% } else { %>
+                    <p>이미지가 없습니다.</p>
+                <% } %>
             </div>
-            
-            <div id="review" class="content-section">
-                <div class="review">
-                    <div class="list_wrap">
-                        <h2>Review</h2>
-                        <ul class="list">
-                            <% if (reviews.length === 0) { %>
-                                <li class="no_reviews">게시물이 없습니다.</li>
-                            <% } else { %>
-                                <% reviews.forEach(review => { %>
-                                    <li class="review_card">
-                                        <div class="review_header">
-                                            <div class="review_rating">
-                                                <% for (let i = 1; i <= 5; i++) { %>
-                                                    <span class="star"><%= i <= review.R_RATING ? '★' : '☆' %></span>
-                                                <% } %>
-                                            </div>
-                                            
-                                            <% if (review.M_ID) { %>
-                                                <span class="review_author">작성자: <%= review.M_ID %></span>
-                                            <% } else { %>
-                                                <span class="review_author">작성자: 비회원</span>
+        </div>
+        
+        <div id="review" class="content-section">
+            <div class="review">
+                <div class="list_wrap">
+                    <h2>Review</h2>
+                    <ul class="list">
+                        <% if (reviews.length === 0) { %>
+                            <li class="no_reviews">게시물이 없습니다.</li>
+                        <% } else { %>
+                            <% reviews.forEach(review => { %>
+                                <li class="review_card">
+                                    <div class="review_header">
+                                        <div class="review_rating">
+                                            <% for (let i = 1; i <= 5; i++) { %>
+                                                <span class="star"><%= i <= review.R_RATING ? '★' : '☆' %></span>
                                             <% } %>
                                         </div>
-                                        <div class="review_content">
-                                            <p class="review_comment"><%= review.R_COMMENT %></p>
-                                        </div>
-                                        <div class="review_footer">
-                                            <span class="review_date"><%= review.R_REG_DATE.toLocaleString() %></span>
-                                        </div>
-                                    </li>
-                                <% }) %>
-                                
-                            <% } %>
-                        </ul>
-                                    
+                                        
+                                        <% if (review.WRITER) { %>
+                                            <span class="review_author">작성자: <%= review.WRITER %></span>
+                                        <% } else { %>
+                                            <span class="review_author">작성자: 비회원</span>
+                                        <% } %>
+                                        
+                                    </div>
+                                    <div class="review_content">
+                                        <p class="review_comment"><%= review.R_COMMENT %></p>
+                                    </div>
+                                    <div class="review_footer">
+                                        <span class="review_date"><%= review.R_REG_DATE.toLocaleString() %></span>
+                                    </div>
+                                </li>
+                            <% }) %>
+                        <% } %>
+                    </ul>
+                </div>
+        
+                <% if (loginedMember) { %>
+                    <div class="write_wrap">
+                        <form action="/product/review?b_no=<%= selectedBread.B_NO %>" name="write_form" method="POST">
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="rating" value="5" required />
+                                <label for="star5" title="5 stars">★</label>
+                                <input type="radio" id="star4" name="rating" value="4" />
+                                <label for="star4" title="4 stars">★</label>
+                                <input type="radio" id="star3" name="rating" value="3" />
+                                <label for="star3" title="3 stars">★</label>
+                                <input type="radio" id="star2" name="rating" value="2" />
+                                <label for="star2" title="2 stars">★</label>
+                                <input type="radio" id="star1" name="rating" value="1" />
+                                <label for="star1" title="1 star">★</label>
+                            </div>
+                            <p class="choice">별점을 선택해주세요.</p>
+                            <input type="text" id="comment" name="comment" required placeholder="리뷰를 작성해주세요." maxlength="500">
+                            <button type="button" onclick="writeForm()">리뷰 작성</button>
+                        </form>
                     </div>
-            
+                <% } %>
+            </div>
+        </div>
+        
+        <div id="qa" class="content-section" data-bno="<%= selectedBread.B_NO %>">
+            <div class="review">
+                <div class="qna_wrap">
+                    <h2>Q&A</h2>
+                    <% if (qnaList.length === 0) { %>
+                        <p class="no_reviews">게시물이 없습니다.</p>
+                    <% } else { %>
+                        <table>
+                            <tr>
+                                <th>답변상태</th>
+                                <th>제목</th>
+                                <th>작성자</th>
+                                <th>작성일</th>
+                            </tr>
+                            <% qnaList.forEach((qna, index) => { %>
+                                <!-- 질문 -->
+                                <tr>
+                                    <td><%= qna.Q_STATUS === 0 ? '답변대기' : '답변완료' %></td>
+                                    <td class="title" onclick="toggleAnswer('<%= index %>')" style="cursor: pointer; text-align: left;">
+                                        <% if (qna.Q_SECRET === 1 && (!loginedMember || loginedMember.M_ID !== qna.WRITER)) { %>
+                                            <!-- 비밀글 설정이 되어 있고, 작성자가 아니면 "비밀글입니다" 표시 -->
+                                            비밀글입니다.
+                                        <% } else { %>
+                                            <%= qna.Q_CONTENT %>
+                                        <% } %>
+                                    </td>
+                                    <td><%= qna.WRITER %></td>
+                                    <td><%= new Date(qna.Q_DATE).toLocaleDateString() %></td>
+                                </tr>
+                                
+                                <!-- 답변 -->
+                                <tr id="answer-<%= index %>" style="display: none;">
+                                    <td class="answer" colspan="2">
+                                        <% if (qna.Q_SECRET === 1 && (!loginedMember || loginedMember.M_ID !== qna.WRITER)) { %>
+                                            <!-- 비밀글 설정이 되어 있고, 작성자가 아니면 "비밀글입니다" 표시 -->
+                                            비밀글입니다.
+                                        <% } else { %>
+                                            <p><%= qna.Q_CONTENT %></p><br>
+                                            <p>└ <span>답변</span> <%= qna.A_CONTENT ? qna.A_CONTENT : '답변 대기 중' %></p>
+                                        <% } %>
+                                    </td>
+                                    <td class="seller">판매자</td>
+                                    <td class="date">
+                                        <p><%= qna.A_DATE ? new Date(qna.A_DATE).toLocaleDateString() : '-' %></p>
+                                    </td>
+                                </tr>
+                            <% }); %>
+                        </table>
+                    <% } %>
+                    
+                    <!-- 로그인한 사용자만 Q&A 작성 버튼 표시 -->
                     <% if (loginedMember) { %>
-                        <div class="write_wrap">
-                            <form action="/product/review?b_no=<%= selectedBread.B_NO %>" name="write_form" method="POST">
-                                <div class="star-rating">
-                                    <input type="radio" id="star5" name="rating" value="5" required />
-                                    <label for="star5" title="5 stars">★</label>
-                                    <input type="radio" id="star4" name="rating" value="4" />
-                                    <label for="star4" title="4 stars">★</label>
-                                    <input type="radio" id="star3" name="rating" value="3" />
-                                    <label for="star3" title="3 stars">★</label>
-                                    <input type="radio" id="star2" name="rating" value="2" />
-                                    <label for="star2" title="2 stars">★</label>
-                                    <input type="radio" id="star1" name="rating" value="1" />
-                                    <label for="star1" title="1 star">★</label>
-                                </div>
-                                <p class="choice">별점을 선택해주세요.</p>
-                                <input type="text" id="comment" name="comment" required placeholder="리뷰를 작성해주세요." maxlength="500">
-                                <button type="button" onclick="writeForm()">리뷰 작성</button>
-                            </form>
-                        </div>
+                        <button type="button" onclick="openQnAPopup()">Q&A 작성</button>
                     <% } %>
                 </div>
             </div>
-            
-            
-            <div id="qa" class="content-section" data-bno="<%= selectedBread.B_NO %>">
-                <div class="review">
-                    <div class="qna_wrap">
-                        <h2>Q&A</h2>
-                        <% if (qnaList.length === 0) { %>
-                            <p class="no_reviews">게시물이 없습니다.</p>
-                        <% } else { %>
-                            <table>
-                                <tr>
-                                    <th>답변상태</th>
-                                    <th>제목</th>
-                                    <th>작성자</th>
-                                    <th>작성일</th>
-                                </tr>
-                                <% qnaList.forEach((qna, index) => { %>
-                                    <!-- 질문 -->
-                                    <tr>
-                                        <td><%= qna.Q_STATUS === 0 ? '답변대기' : '답변완료' %></td>
-                                        <td class="title" onclick="toggleAnswer('<%= index %>')" style="cursor: pointer; text-align: left;">
-                                            <%= qna.Q_SECRET === 1 ? '비밀글입니다.' : qna.Q_CONTENT %>
-                                        </td>
-                                        <td><%= qna.WRITER %></td>
-                                        <td><%= new Date(qna.Q_DATE).toLocaleDateString() %></td>
-                                    </tr>
-                            
-                                    <!-- 답변 -->
-                                    <tr id="answer-<%= index %>" style="display: none;">
-                                        <td class="answer" colspan="2">
-                                            <p><%= qna.Q_SECRET === 1 ? '비밀글입니다.' : qna.Q_CONTENT %></p><br>
-                                            <p>└ <span>답변</span> <%= qna.A_CONTENT ? qna.A_CONTENT : '답변 대기 중' %></p>
-                                        </td>
-                                        <td class="seller">판매자</td>
-                                        <td class="date">
-                                            <p><%= qna.A_DATE ? new Date(qna.A_DATE).toLocaleDateString() : '-' %></p>
-                                        </td>
-                                    </tr>
-                                <% }); %>
-                            </table>
-                        <% } %>
-                        
-                        <!-- 로그인한 사용자만 Q&A 작성 버튼 표시 -->
-                        <% if (loginedMember) { %>
-                            <button type="button" onclick="openQnAPopup()">Q&A 작성</button>
-                        <% } %>
-                    </div>
-                </div>
-            </div>
-            
-            
-            <div id="info" class="content-section">
-                <p>제품 정보가 표시됩니다.</p>
-            </div>
-            
-               
         </div>
-        <script src="/js/include/detail.js"></script>
         
+        
+        
+        <div id="info" class="content-section">
+            <p>제품 정보가 표시됩니다.</p>
+        </div>
+           
+    </div>
+    <script src="/js/include/detail.js"></script>
 </section>
+
     
 

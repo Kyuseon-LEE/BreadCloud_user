@@ -17,19 +17,38 @@ function axios_cake_list(pageNum, sortOption) {
 
             let list = '';
             cakelist.forEach(cake => {
+                // 품절 및 판매준비중 처리
+                let outOfStockClass = cake.BS_NO === 2 ? 'out-of-stock' : (cake.BS_NO === 4 ? 'preparing' : '');
+                let outOfStockBox = '';
+                let boxStyle = '';
+
+                if (cake.BS_NO === 2) {
+                    outOfStockBox = '<div class="out-of-stock-box">품절상품</div>';
+                    boxStyle = 'display: none;'; // 품절 시 .box 숨기기
+                } else if (cake.BS_NO === 4) {
+                    outOfStockBox = '<div class="out-of-stock-box">판매준비중</div>';
+                    boxStyle = 'display: none;'; // 판매준비중 시 .box 숨기기
+                }
+
                 list += `
                     <div class="best_bread_item">
                         <a href="/product/?no=${cake.B_NO}" onclick="saveToRecentlyViewed(${cake.B_NO}, '${cake.B_NAME}', '${cake.B_IMG_NAME1}', ${cake.B_PRICE})">
-                            <img src="${cake.B_IMG_NAME1}">
+                            <div class="image-container ${outOfStockClass}">
+                                <img src="${cake.B_IMG_NAME1}" alt="${cake.B_NAME}">
+                                ${outOfStockBox} <!-- 품절 및 판매준비중 상품에만 표시 -->
+                            </div>
                         </a>
                         <input type="hidden" name="b_no" value="${cake.B_NO}">
-                        <div class="box">
+                        
+                        <div class="box" style="${boxStyle}">
                             <p><a href="#none" onclick="addToMyWishlist(${cake.B_NO})">WISH</a></p>
                             <p><a href="#none" onclick="addToCart(${cake.B_NO})">ADD</a></p> 
                         </div>
+
                         <a href="/product/?no=${cake.B_NO}">
                             <p class="name">${cake.B_NAME}</p>
                         </a>
+
                         <p class="price">${Number(cake.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}</p>
                         <p class="score">평점 ${cake.B_RANK}</p>
                         <p class="score">리뷰 ${cake.review_count}</p>
@@ -52,8 +71,6 @@ function axios_cake_list(pageNum, sortOption) {
             console.log("[axios_cake_list] 통신에러!", error);
         });
 }
-
-
 
 // 페이지네이션 버튼 렌더링 함수
 function renderCakePaginationButtons(pageMaker, sortOption) {
@@ -84,14 +101,13 @@ function applyFilter() {
     axios_cake_list(pageNum, sortOption); // 필터 적용
 }
 
-
-function addToCart(breadId) {
+function addToCart(cakeId) {
     fetch('/info/add-to-cart', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ breadId: breadId })
+        body: JSON.stringify({ breadId: cakeId })
     })
     .then(response => {
         if (response.status === 401) {

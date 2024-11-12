@@ -42,7 +42,7 @@
                                 <% } %>
                             </div>
                         </td>
-                        <td><%= review.M_ID ? review.M_ID : "비회원" %></td>
+                        <td><%= review.WRITER%></td>
                         <td><%= review.R_REG_DATE.toISOString().split('T')[0] %></td>
                     </tr>
                     <% }); %>
