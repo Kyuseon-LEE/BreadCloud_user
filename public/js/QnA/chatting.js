@@ -49,8 +49,10 @@ $(document).ready(function() {
             })
             .then(response => {
                 console.log("[메시지 인서트] axios 통신이 성공적으로 이루어졌습니다.");
+                console.log('서버로부터 받은 데이터', response.data)
                 $('#message_input').val('');  
                 $('#imageInput').val('');  
+                $('#preview_container').css('display', 'none');
 
                 // 서버로 메시지 전송
                 socket.emit('message', {
@@ -80,9 +82,9 @@ $(document).ready(function() {
         const messageContent = $('<div>').addClass('message').text(msg.message);
         
         if (msg.imageFile) {
-            const img = $('<img>').attr('src', '/uploads/' + msg.imageFile).addClass('message-img');
+            const img = $('<img>').attr('src', '/messageImg/' + msg.imageFile).addClass('message-img');
             img.on('click', function() {
-                $('#modalImage').attr('src', '/uploads/' + msg.imageFile);
+                $('#modalImage').attr('src', '/messageImg/' + msg.imageFile);
                 $('#imageModal').show();
             });
             messageContent.append(img);
@@ -94,8 +96,30 @@ $(document).ready(function() {
         chatContainer.append(messageWrapper);
     });
 
-    // 모달 닫기
+    // 이미지 첨부 시 미리보기 표시
+    $('#imageInput').on('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            $('#preview').attr('src', e.target.result);
+            $('#preview_container').show();
+        };
+        reader.readAsDataURL(file);
+        }
+    });
+
+    // 미리보기 이미지 클릭 시 모달 창 열기
+    $('#preview').on('click', function() {
+        $('#modalImage').attr('src', $(this).attr('src'));
+        $('#imageModal').show();
+    });
+
+    // 모달 창 닫기
     $('#closeModal').on('click', function() {
         $('#imageModal').hide();
     });
+
+
+    
 });

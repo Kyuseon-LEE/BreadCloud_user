@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "dev": "pm2 start ecosystem.config.js --env dev --watch",
-    "local": "pm2 start ecosystem.config.js --env local --watch",
-    "prod": "pm2 start ecosystem.config.js --env prod --watch"
+    "dev": "pm2 start ecosystem.config.js --env dev --watch --ignore-watch=\"public/messageImg\"",
+    "local": "pm2 start ecosystem.config.js --env local --watch --ignore-watch=\"public/messageImg\"",
+    "prod": "pm2 start ecosystem.config.js --env prod --watch  --ignore-watch=\"public/messageImg\""
   },
   "dependencies": {
     "axios": "^1.7.7",

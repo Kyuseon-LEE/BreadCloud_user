@@ -110,7 +110,7 @@ io.on('connection', (socket) => {
 
   socket.on('message', (msg) => {
     const { chatRoomId, message, imageFile } = msg;
-    console.log(`[서버] roomId: ${chatRoomId} 에서 받은 메시지:`, message);
+    console.log(`[서버]  ${chatRoomId} 에서 받은 메시지:`, message, imageFile);
 
     io.to(chatRoomId).emit('chat message', {
       message: message,

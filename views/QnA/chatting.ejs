@@ -13,6 +13,9 @@
 
 <body>
   <div id="chat"></div>
+  <div id="preview_container" style="display: none;">
+    <img id="preview" alt="Preview" style="max-width: 100px; max-height: 100px;">
+  </div>
   <div class="message_wrap">
     <input id="message_input" name="message_input" type="text" placeholder="메시지를 입력하세요.">
     <div class="side">
@@ -20,9 +23,6 @@
       <input type="file" id="imageInput" style="display: none;">
       <button id="sendBtn" class="sendBtn">전송</button>
     </div>
-  </div>
-  <div id="preview_container" style="display: none;">
-    <img id="preview" alt="Preview" style="max-width: 100px; max-height: 100px;">
   </div>
 
   <!-- img modal -->
