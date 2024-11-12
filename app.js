@@ -28,12 +28,14 @@ const { Server } = require('socket.io');
 // session 설정
 const maxAge = 1000 * 60 * 30;
 const sessionObj = {
+  name: 'user',
   secret: 'green!@#$%^',
   resave: false,
   saveUninitialized: true,
   store: new Memorystore({ checkPeriod: maxAge }),
   cookie: {
     maxAge: maxAge,
+    secure: false 
   }
 };
 
@@ -73,6 +75,7 @@ app.use('/member', memberRouter);
 app.use('/notion', notionRouter);
 app.use('/announcement', announcementRouter);
 
+// 소켓 서버 설정
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
@@ -85,18 +88,28 @@ const io = new Server(server, {
 io.on('connection', (socket) => {
   console.log('클라이언트가 소켓서버에 연결되었습니다!');
 
-  // 사용자가 채팅방에 입장
   socket.on('joinRoom', (roomId) => {
     socket.join(roomId);
     console.log(`joined room: ${roomId}`);
+
+    socket.emit('joinRoom', roomId);
+    io.to(roomId).emit('userJoined', { userId: socket.id });
+
+    socket.on('leaveRoom', (roomId) => {
+      socket.leave(roomId);
+      io.to(roomId).emit('userLeave', { userId: socket.id });
+    });
   });
 
-  // 클라이언트로부터 메시지를 수신
+
+  socket.on('newChatRoom', (newRoom) => {
+    socket.broadcast.emit('newChatRoom', newRoom);
+  })
+
   socket.on('message', (msg) => {
     const { chatRoomId, message, imageFile } = msg;
     console.log(`[서버] roomId: ${chatRoomId} 에서 받은 메시지:`, message);
 
-    // 해당 roomId로만 메시지 전달
     io.to(chatRoomId).emit('chat message', {
       message: message,
       socketId: socket.id,
@@ -105,7 +118,6 @@ io.on('connection', (socket) => {
     });
   });
 
-  // 클라이언트 연결이 끊어졌을 때
   socket.on('disconnect', () => {
     console.log('클라이언트가 연결을 끊었습니다.');
   });
@@ -114,5 +126,3 @@ io.on('connection', (socket) => {
 server.listen(3000, () => {
   console.log("Express와 Socket.io 서버가 3000번 포트에서 실행 중입니다.");
 });
-
-

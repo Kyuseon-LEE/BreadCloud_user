@@ -1,7 +1,9 @@
 $(document).ready(function() {
     // 서버에 연결할 소켓 설정
     const socket = io('http://localhost:3000', {
-        withCredentials: true
+        withCredentials: true,
+        transports: ['websocket'],
+        
     });
 
     // 채팅방에 참여 (채팅룸 ID 설정)
@@ -15,6 +17,7 @@ $(document).ready(function() {
                 
                 // 해당 채팅방에 입장
                 socket.emit('joinRoom', chatRoomId);
+                socket.emit('newChatRoom', response.data);
                 
                 // 메시지 전송 함수에 chatRoomId 전달
                 sendMessage(chatRoomId);
