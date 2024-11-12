@@ -4,22 +4,14 @@ const passportLocalLogin = require('../middlewares/passportLocalLogin');
 const passport = require("passport");
 const router = require("express").Router();
 const upload = require('../middlewares/upload');
-// const uploadLocal = require('../middlewares/uploadLocal');
 
 router.get('/signup_form', memberController.signupForm);
-// router.post('/id_confirm', (req, res, next) => {
-//     console.log('req: ', req);
-//     const m_id = req.body.m_id; 
-
-//     console.log("router M_id : ", m_id);
-//     upload.UPLOAD_PROFILE_IMG(m_id)(req, res, next);  
-// }, memberController.idConfirm);
 router.post('/id_confirm', upload.UPLOAD_PROFILE_IMG(), memberController.idConfirm);
 router.get('/login', memberController.login);
 router.post('/login_confirm', passportLocalLogin);
 router.get('/signout_confirm', memberController.signoutConfirm);
 router.get('/modify_form', memberController.modifyForm);
-router.post('/modify_confirm', memberController.modifyConfirm);
+router.post('/modify_confirm',upload.UPLOAD_PROFILE_IMG(), memberController.modifyConfirm);
 router.post('/delete_confirm', memberController.deleteConfirm);
 router.post('/auth/kakao/unlink', memberController.kakaoDelete);
 router.get('/password_check', memberController.passwordCheck);
