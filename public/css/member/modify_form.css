@@ -75,16 +75,16 @@ label {
     margin: 0 0 20px 15px;
 }
 
-#nicknameCheckBtn {
+#pw_check {
     font-size: 16px;
     font-weight: bold;
-    height: 25px;
+    height: 30px;
     padding: 0 10px;
     background-color: white;
     color: #d0ac88;
     border: 1px solid #d0ac88;
     cursor: pointer;
-    margin-left: 5px;
+    margin-left: 15px;
 }
 
 .signupForm_table tr td .profileImg {
@@ -132,3 +132,17 @@ label {
     text-decoration-line: none;
     padding: 18px 93px;
 }
+
+/* modify_form.ejs 템플릿에 인라인으로 넣을 값
+style="position: absolute;
+                                    top: 677px;  
+                                    left: 68%;   
+                                    width: 30%;   
+                                    height: 56px;
+                                    background-color: #d0ac88;
+                                    color: #fff;
+                                    font-size: 16px;
+                                    font-weight: bold;
+                                    border: none;
+                                    padding: 0 15px;
+                                    cursor: pointer;" */
