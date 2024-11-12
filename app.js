@@ -9,6 +9,7 @@ const memberRouter = require('./routes/memberRouter');
 const chatRouter = require('./routes/chatRouter');
 const infoRouter = require('./routes/infoRouter');
 const notionRouter = require('./routes/notionRouter');
+const searchRouter = require('./routes/searchRouter');
 const tossRouter = require('./routes/tossRouter');
 const announcementRouter = require('./routes/announcementRouter');
 
@@ -19,7 +20,7 @@ const { passportConfigure } = require('./config/passportConfigure');
 const axios = require('axios');
 const cors = require('cors');
 const passportLocalLogin = require('./middlewares/passportLocalLogin');
-
+const multer = require('multer');
 
 //socket 설정
 const http = require('http');
@@ -74,6 +75,7 @@ app.use('/api', tossRouter);
 app.use('/member', memberRouter);
 app.use('/notion', notionRouter);
 app.use('/announcement', announcementRouter);
+app.use('/search', searchRouter);
 
 // 소켓 서버 설정
 const server = http.createServer(app);

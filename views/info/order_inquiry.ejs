@@ -44,7 +44,7 @@
                             <tbody>
                                 <% orderGroup.items.forEach((item, index) => { %>
                                     <!-- data-item-no 추가 -->
-                                    <tr class="product-item" data-item-no="<%= item.ORDER_ITEM_NO %>" data-product-price="<%= item.B_PRICE %>" >
+                                    <tr class="product-item" data-item-no="<%= item.ORDER_ITEM_NO %>" data-product-price="<%= item.B_PRICE %>" data-limit="<%= item.B_LIMIT_SALES_COUNT %>">
                                         <% if (index === 0) { %>
                                             <td rowspan="<%= orderGroup.items.length %>">
                                                 <% const allItemsCancelled = orderGroup.items.every(item => item.ORDER_STATUS === 0); %>
@@ -128,7 +128,7 @@
                                                 <% } else { %>
                                                     <%= finalAmount.toLocaleString('ko-KR') %>
                                                     <% if (totalPrice < 20000 && totalPrice > 0) { %>
-                                                        <span>(배송비 2,500원)</span>
+                                                        <br><span>(배송비 2,500원)</span>
                                                     <% } %>
                                                 <% } %>
                                             </td>

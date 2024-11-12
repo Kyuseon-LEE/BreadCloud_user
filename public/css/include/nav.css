@@ -104,3 +104,30 @@ nav{
     font-weight: lighter;
 }
 
+#search-container {
+    display: none;
+    position: absolute; /* 원하는 위치 조정 가능 */
+    top: 60px;
+    right: 0;
+    z-index:100000;
+    padding: 10px;
+    border:1px solid #ccc;
+    background-color: #fff;
+}
+
+#search-input {
+    padding: 5px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+}
+#search-container button{
+    padding :5px;
+    background-color: #d0ac88;
+    border:none;
+    color: #fff;
+    margin-left: 5px;
+    padding-bottom: 6px;
+
+}
+
+

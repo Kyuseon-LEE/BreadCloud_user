@@ -3,9 +3,16 @@ const memberController = require('../lib/member/memberController');
 const passportLocalLogin = require('../middlewares/passportLocalLogin');
 const passport = require("passport");
 const router = require("express").Router();
+const upload = require('../middlewares/upload');
+// const uploadLocal = require('../middlewares/uploadLocal');
 
 router.get('/signup_form', memberController.signupForm);
-router.post('/id_confirm', memberController.idConfirm);
+router.post('/id_confirm', (req, res, next) => {
+    const m_id = req.body.m_id; 
+
+    console.log("router M_id : ", m_id);
+    upload.UPLOAD_PROFILE_IMG(m_id)(req, res, next);  
+}, memberController.idConfirm);
 router.get('/login', memberController.login);
 router.post('/login_confirm', passportLocalLogin);
 router.get('/signout_confirm', memberController.signoutConfirm);

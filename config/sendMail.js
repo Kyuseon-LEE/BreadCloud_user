@@ -1,17 +1,22 @@
 const nodemailer = require('nodemailer');
 
 const sendMail = (toMail, tempPassword) => {
+    console.log('이메일을 보낼 주소: ', toMail);
+
     const transporter = nodemailer.createTransport({
         service: 'gmail', 
+        host: 'smtp.gmail.com', 
+        port: 587, // TLS 연결을 위한 포트
+        secure: false, // STARTTLS 사용
         auth: {
-            user: '', // 발신자 이메일
-            pass: '', // 발신자 이메일 비밀번호
+            user: 'breadcloud111@gmail.com', // 발신자 이메일
+            pass: 'bhozjrovquczbkvt', // gmail 앱 비밀번호
         },
     });
 
     const mailOptions = {
-        from: '',   // 발신자 이메일
-        to: toMail, 
+        from: 'breadcloud111@gmail.com',   // 발신자 이메일
+        to: toMail, // service에서 받은 member.M_MAIL 사용
         subject: '임시 비밀번호 발급 안내', 
         text: `안녕하세요, 요청하신 임시 비밀번호는 ${tempPassword} 입니다.`
     };

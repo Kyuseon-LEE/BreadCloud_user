@@ -53,6 +53,16 @@ label {
     margin: 0 0 20px 15px;
 }
 
+.signupForm_table tr td select {
+    margin-left: 15px;
+    width: 150px;
+    height: 30px;
+}
+
+.signupForm_table tr td select option:first-child {
+    text-align: center;
+}
+
 #nicknameCheckBtn {
     font-size: 16px;
     font-weight: bold;

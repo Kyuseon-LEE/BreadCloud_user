@@ -4,11 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <%- include('../include/title.ejs') %>
-    <link href="/css/info/order_inquiry.css" rel="stylesheet" type="text/css">
+    <link href="/css/info/recent.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- isUserLoggedIn과 loginedMember를 헤더에 전달하여 로그인 상태를 유지 -->
     <%- include('../include/header.ejs', { isUserLoggedIn, loginedMember }) %>
     <%- include('../include/nav.ejs') %>
 
@@ -18,10 +17,17 @@
             <% if (isUserLoggedIn) { %>
                 <% items.forEach(item => { %>
                     <div class="recent-item">
-                        <a href="/product/?no=<%= item.B_NO %>">
+                        <a href="/product/?no=<%= item.B_NO %>" onclick="addToRecentlyViewed({
+                            B_NO: '<%= item.B_NO %>',
+                            B_IMG_NAME1: '<%= item.B_IMG_NAME1 %>',
+                            B_NAME: '<%= item.B_NAME %>',
+                            B_PRICE: '<%= item.B_PRICE %>'
+                        })">
                             <img src="<%= item.B_IMG_NAME1 %>" alt="<%= item.B_NAME %>">
-                            <p class="name"><%= item.B_NAME %></p>
-                            <p class="price"><%= item.B_PRICE.toLocaleString('ko-KR') %>원</p>
+                            <div class="content">
+                                <p class="name"><%= item.B_NAME %></p>
+                                <p class="price"><%= item.B_PRICE.toLocaleString('ko-KR') %></p>
+                            </div>
                         </a>
                     </div>
                 <% }); %>

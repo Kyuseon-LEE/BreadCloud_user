@@ -5,9 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="dc8d5c79-402a-4c21-b026-64acbc0c8ed8" name="변경" comment="">
-      <change afterPath="$PROJECT_DIR$/middlewares/passportLocalLogin.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/config/passportConfigure.js" beforeDir="false" afterPath="$PROJECT_DIR$/config/passportConfigure.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/homeService.js" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/homeService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/product/product.ejs" beforeDir="false" afterPath="$PROJECT_DIR$/views/product/product.ejs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,16 +42,16 @@
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "main",
     "ignore.virus.scanning.warn.message": "true",
-    "javascript.nodejs.core.library.configured.version": "22.11.0",
-    "javascript.nodejs.core.library.typings.version": "22.9.0",
+    "javascript.nodejs.core.library.configured.version": "20.15.0",
+    "javascript.nodejs.core.library.typings.version": "20.15.0",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/third_project/BreadCloud",
+    "last_opened_file_path": "D:/sdh/nodejs/pjt/1111/BreadCloudAdmin",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_interpreter_path": "C:/Users/bjjed/AppData/Roaming/JetBrains/IntelliJIdea2024.2/node/versions/22.11.0/node",
+    "nodejs_interpreter_path": "node",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "settings.nodejs",
     "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.2.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
@@ -59,11 +60,11 @@
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\sdh\nodejs\pjt\1111\BreadCloud\config" />
       <recent name="D:\third_project\BreadCloud\views\announcement" />
       <recent name="D:\third_project\BreadCloud\public\js\announcement" />
       <recent name="D:\third_project\BreadCloud\lib\announcement" />
       <recent name="D:\third_project\BreadCloud\public\css\announcement" />
-      <recent name="D:\third_project\BreadCloud\routes" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\third_project\BreadCloud\middlewares" />
@@ -72,8 +73,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23726.103" />
-        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23726.103" />
+        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23339.11" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23339.11" />
       </set>
     </attachedChunks>
   </component>
@@ -88,7 +89,9 @@
       <workItem from="1729923388829" duration="1936000" />
       <workItem from="1729935553387" duration="5366000" />
       <workItem from="1731232471156" duration="9970000" />
-      <workItem from="1731243149834" duration="92000" />
+      <workItem from="1731243149834" duration="151000" />
+      <workItem from="1731264090412" duration="7408000" />
+      <workItem from="1731284349227" duration="5869000" />
     </task>
     <servers />
   </component>

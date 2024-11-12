@@ -19,14 +19,17 @@ function saveToRecentlyViewed(breadId, name, image, price) {
                 console.error("DB 저장 실패:", data.message);
                 saveToLocalStorage(breadId, name, image, price); // DB 실패 시 로컬 저장
             }
+            displayRecentlyViewedItems(); // 목록 갱신
         })
         .catch(error => {
             console.error("서버 요청 실패, DB에 저장되지 않았습니다. 로컬 저장으로 대체합니다.", error);
             saveToLocalStorage(breadId, name, image, price); // 서버 오류 시 로컬 저장
+            displayRecentlyViewedItems(); // 목록 갱신
         });
     } else {
         // 비로그인 사용자는 로컬 스토리지에 저장
         saveToLocalStorage(breadId, name, image, price);
+        displayRecentlyViewedItems(); // 목록 갱신
     }
 }
 
@@ -50,9 +53,6 @@ function saveToLocalStorage(breadId, name, image, price) {
     localStorage.setItem(recentlyViewedKey, JSON.stringify(recentlyViewed));
 }
 
-
-
-
 // 비로그인 시 최근 본 상품 목록을 화면에 표시하는 함수
 function displayRecentlyViewedItems() {
     const recentlyViewed = JSON.parse(localStorage.getItem("recentlyViewed")) || [];
@@ -68,10 +68,12 @@ function displayRecentlyViewedItems() {
     recentlyViewed.forEach(item => {
         const itemHtml = `
             <div class="recent-item">
-                <a href="/product/?no=${item.breadId}">
+                <a href="/product/?no=${item.breadId}" onclick="saveToRecentlyViewed(${item.breadId}, '${item.name}', '${item.image}', ${item.price})">
                     <img src="${item.image}" alt="${item.name}">
-                    <p class="name">${item.name}</p>
-                    <p class="price">${Number(item.price).toLocaleString('ko-KR')}원</p>
+                    <div class="content">
+                        <p class="name">${item.name}</p>
+                        <p class="price">${Number(item.price).toLocaleString('ko-KR')}</p>
+                    </div>
                 </a>
             </div>
         `;
@@ -81,4 +83,3 @@ function displayRecentlyViewedItems() {
 
 // 페이지 로드 시 최근 본 상품 목록을 화면에 표시
 document.addEventListener("DOMContentLoaded", displayRecentlyViewedItems);
-

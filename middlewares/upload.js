@@ -32,11 +32,13 @@ const uploads = {
                         const remoteFileName = `${uuid}${extName}`;
                         const remoteFilePath = `/home/profiles/${m_id}/${remoteFileName}`;
 
-                        // Buffer를 사용하여 파일을 SFTP 서버로 전송
+                        // Buffer를 사용하여 파일을 SFTP 서버로 전송 
                         await sftp.put(req.file.buffer, remoteFilePath);
 
                         // 파일의 URL 형식 경로를 저장
                         req.filePath = `http://breadcloud.ddns.net/profiles/${m_id}/${remoteFileName}`;
+
+                        console.log('File uploaded, req.filePath:', req.filePath); // 추가된 로그
                     }
 
                     await sftp.end();
@@ -50,4 +52,4 @@ const uploads = {
     }
 };
 
-// module.exports = uploads;
+module.exports = uploads;

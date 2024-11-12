@@ -34,7 +34,35 @@ const initEvents = () => {
 
         location.href = `/announcement/detail?bd_no=${bd_no}`;
     });
+
+    $(document).on('click', '.search-button', function () {
+        search();
+    });
 };
+function handleSearch(event) {
+    if (event.key === 'Enter') {
+        search();
+    }
+}
+
+function search() {
+    let searchItem = $('input[name="txtSearch"]').val();
+    if (searchItem.length < 2) {
+        alert('검색어를 2자 이상 입력해주세요.');
+        $('input[name="txtSearch"]').focus();
+
+    } else {
+        axios.get(`/announcement/search?searchItem=${searchItem}`)
+            .then(res => {
+                let list = res.data;
+                appendSearchList(list);
+                $('#pagination_wrap').hide();
+            })
+            .catch(err => {
+                alert('요청중 오류가 발생했습니다.');
+            });
+    }
+}
 
 async function getList(page) {
     if (cache[page]) {
@@ -101,11 +129,29 @@ const appendList = (list) => {
     list.forEach((item) => {
         template += `
             <tr>
-                <td>${item.BD_NO}</td>
+                <td>${item.BD_PREFIX}</td>
                 <td class="item" data-bd_no="${item.BD_NO}">${item.BD_TITLE}</td>
+                <td>${new Date(item.BD_REG_DATE).toLocaleDateString()}</td>
             </tr>
         `;
     });
 
     $('table tbody').html(template);
 }
+
+const appendSearchList = (list) => {
+    let template = ``
+
+    list.forEach((item) => {
+        template += `
+            <tr>
+                <td>${item.BD_PREFIX}</td>
+                <td class="item" data-bd_no="${item.BD_NO}">${item.BD_TITLE}</td>
+                <td>${new Date(item.BD_REG_DATE).toLocaleDateString()}</td>
+            </tr>
+        `;
+    });
+    $('table tbody').html(template);
+
+}
+

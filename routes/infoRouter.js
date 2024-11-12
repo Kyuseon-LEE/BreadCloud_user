@@ -16,6 +16,9 @@ router.post("/cancel-order", infoController.cancelOrder);
 router.post("/cancel-order-item", infoController.cancelOrderItem);
 router.get("/recent_page", infoController.recentPage);
 router.post("/add-recently-viewed", infoController.addRecentlyViewed);
+router.post("/add-to-mywishlist", infoController.addToMyWishlist);
+router.get("/mywishlist", infoController.getMyWishlistPage);
+router.delete("/remove-from-mywishlist/:breadId", infoController.removeFromMyWishlist);
 
 
 

@@ -8,6 +8,7 @@
     <link href="/css/home/home.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="/js/info/recent.js"></script> 
+    <script src="/js/info/my_wish_list.js"></script> 
 </head>
 <body>
     
@@ -31,7 +32,7 @@
                         </a>   
                         <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
                         <div class="box">
-                            <p><a href="#none">WISH</a></p>
+                            <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
                             <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
                         </div>
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
@@ -59,7 +60,7 @@
                         </a>
                         
                         <div class="box">
-                            <p><a href="#none">WISH</a></p>
+                            <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
                             <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
                         </div>
                         <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>

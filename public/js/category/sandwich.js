@@ -29,7 +29,7 @@ function axios_sandwich_list(pageNum, sortOption) {
                             <img src="${sandwich.B_IMG_NAME1}">
                         </a>
                         <div class="box">
-                            <p><a href="#none">WISH</a></p>
+                            <p><a href="#none" onclick="addToMyWishlist(${sandwich.B_NO})">WISH</a></p>
                             <p><a href="#none" onclick="addToCart(${sandwich.B_NO})">ADD</a></p> 
                         </div>
                         <a href="/product/?no=${sandwich.B_NO}">
