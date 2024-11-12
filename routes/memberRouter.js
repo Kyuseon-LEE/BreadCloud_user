@@ -15,7 +15,7 @@ router.get('/signup_form', memberController.signupForm);
 //     console.log("router M_id : ", m_id);
 //     upload.UPLOAD_PROFILE_IMG(m_id)(req, res, next);  
 // }, memberController.idConfirm);
-router.post('/id_confirm', upload.UPLOAD_PROFILE_IMG(req.body.m_id), memberController.idConfirm);
+router.post('/id_confirm', upload.UPLOAD_PROFILE_IMG(), memberController.idConfirm);
 router.get('/login', memberController.login);
 router.post('/login_confirm', passportLocalLogin);
 router.get('/signout_confirm', memberController.signoutConfirm);

@@ -72,8 +72,8 @@
                         <tr>
                             <td>프로필 사진</td>
                             <td>
-                                <img class="profileImg" src="/img/profile_default.png"><br>
-                                <input type="file" class="upload" name="upload" accept="image/*">
+                                <img class="profileImg" src="/img/profile_default.png" id="profilePreview"><br>
+                                <input type="file" class="upload" name="upload" accept="image/*" id="fileInput">
                             </td>
                         </tr>
                         <tr>
@@ -89,5 +89,22 @@
 
     <%- include('../include/footer.ejs')%>
     
+    <script>
+        // 파일 입력을 선택했을 때 미리보기 이미지 보여주기
+        document.getElementById('fileInput').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // 파일이 로드되면 미리보기 이미지 src 변경
+                    document.getElementById('profilePreview').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // 파일을 선택하지 않으면 기본 이미지로 복원
+                document.getElementById('profilePreview').src = '/img/profile_default.png';
+            }
+        });
+    </script>
 </body>
 </html>
