@@ -32,7 +32,9 @@ const statusConfig = {
     EXIST_NICKNAME: 29, 
     NICKNAME_POSSIBILITY: 30, 
     ID_FIND_SUCCESS: 31, 
-    ID_FIND_FAIL: 32
+    ID_FIND_FAIL: 32, 
+    MAIL_SEND_SUCCESS: 33, 
+    MAIL_SEND_FAIL: 34
 }
 
 module.exports = statusConfig;

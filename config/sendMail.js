@@ -1,3 +1,5 @@
+require('dotenv').config({path: '.env.email_info'});
+
 const nodemailer = require('nodemailer');
 
 const sendMail = (toMail, tempPassword) => {
@@ -9,13 +11,13 @@ const sendMail = (toMail, tempPassword) => {
         port: 587, // TLS 연결을 위한 포트
         secure: false, // STARTTLS 사용
         auth: {
-            user: 'breadcloud111@gmail.com', // 발신자 이메일
-            pass: 'bhozjrovquczbkvt', // gmail 앱 비밀번호
+            user: process.env.EMAIL_USER, // 발신자 이메일
+            pass: process.env.EMAIL_PASS, // gmail 앱 비밀번호
         },
     });
 
     const mailOptions = {
-        from: 'breadcloud111@gmail.com',   // 발신자 이메일
+        from: process.env.EMAIL_USER,   // 발신자 이메일
         to: toMail, // service에서 받은 member.M_MAIL 사용
         subject: '임시 비밀번호 발급 안내', 
         text: `안녕하세요, 요청하신 임시 비밀번호는 ${tempPassword} 입니다.`

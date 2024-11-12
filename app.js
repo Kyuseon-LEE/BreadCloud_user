@@ -21,6 +21,9 @@ const axios = require('axios');
 const cors = require('cors');
 const passportLocalLogin = require('./middlewares/passportLocalLogin');
 const multer = require('multer');
+const {handle404, handle500} = require('./middlewares/errorHandler');
+
+
 
 //socket 설정
 const http = require('http');
@@ -112,6 +115,19 @@ io.on('connection', (socket) => {
     console.log('클라이언트가 연결을 끊었습니다.');
   });
 });
+
+console.log('process.env: ', process.env);
+console.log('process.env.EMAIL_USER: ', process.env.EMAIL_USER);
+console.log('process.env.SFTP_HOST: ', process.env.SFTP_HOST);
+console.log('process.env.SFTP_PORT: ', process.env.SFTP_PORT);
+console.log('process.env.SFTP_USER: ', process.env.SFTP_USER);
+console.log('process.env.SFTP_PASSWORD: ', process.env.SFTP_PASSWORD);
+
+// 404 에러 처리 미들웨어
+app.use(handle404);
+
+// 500 에러 처리 미들웨어
+app.use(handle500);
 
 server.listen(3000, () => {
   console.log("Express와 Socket.io 서버가 3000번 포트에서 실행 중입니다.");
