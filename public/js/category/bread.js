@@ -24,19 +24,38 @@ function axios_bread_list(pageNum, sortOption) {
 
             let list = '';
             breadlist.forEach(bread => {
+                // 품절 및 판매준비중 상태 처리
+                let outOfStockClass = bread.BS_NO === 2 ? 'out-of-stock' : (bread.BS_NO === 4 ? 'preparing' : '');
+                let outOfStockBox = '';
+                let boxStyle = '';
+
+                if (bread.BS_NO === 2) {
+                    outOfStockBox = '<div class="out-of-stock-box">품절상품</div>';
+                    boxStyle = 'display: none;'; // 품절 시 .box 숨기기
+                } else if (bread.BS_NO === 4) {
+                    outOfStockBox = '<div class="out-of-stock-box">판매준비중</div>';
+                    boxStyle = 'display: none;'; // 판매준비중 시 .box 숨기기
+                }
+
                 list += `
                     <div class="best_bread_item">
                         <a href="/product/?no=${bread.B_NO}" onclick="saveToRecentlyViewed(${bread.B_NO}, '${bread.B_NAME}', '${bread.B_IMG_NAME1}', ${bread.B_PRICE})">
-                            <img src="${bread.B_IMG_NAME1}">
+                            <div class="image-container ${outOfStockClass}">
+                                <img src="${bread.B_IMG_NAME1}" alt="${bread.B_NAME}">
+                                ${outOfStockBox} <!-- 품절 및 판매준비중 상품에만 표시 -->
+                            </div>
                         </a>
                         <input type="hidden" name="b_no" value="${bread.B_NO}">
-                        <div class="box">
-                            <p><a href="#none" onclick="addToMyWishlist(${bread.B_NO})" >WISH</a></p>
+                        
+                        <div class="box" style="${boxStyle}">
+                            <p><a href="#none" onclick="addToMyWishlist(${bread.B_NO})">WISH</a></p>
                             <p><a href="#none" onclick="addToCart(${bread.B_NO})">ADD</a></p> 
                         </div>
+
                         <a href="/product/?no=${bread.B_NO}">
                             <p class="name">${bread.B_NAME}</p>
                         </a>
+
                         <p class="price">${Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 })}</p>
                         <p class="score">평점 ${bread.B_RANK}</p>
                         <p class="score">리뷰 ${bread.review_count}</p>
@@ -59,8 +78,10 @@ function axios_bread_list(pageNum, sortOption) {
             console.log("[axios_bread_list] 통신에러!", error);
         });
 }
+
 function renderPaginationButtons(pageMaker, sortOption) {
     console.log("renderPaginationButtons()");
+
     let pagination = '';
 
     // 이전 페이지 버튼
@@ -80,7 +101,6 @@ function renderPaginationButtons(pageMaker, sortOption) {
 
     $('#pagination_wrap').html(pagination); // 버튼을 페이지네이션 컨테이너에 추가
 }
-
 
 function addToCart(breadId) {
     fetch('/info/add-to-cart', {

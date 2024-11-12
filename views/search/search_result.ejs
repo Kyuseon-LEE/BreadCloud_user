@@ -20,36 +20,43 @@
             <h2>"<%= query %>" 검색 결과</h2>
             <% if (products && products.length > 0) { %>
                 <% 
-                    let sortedProducts = products.sort((a, b) => new Date(b.B_REG_DATE) - new Date(a.B_REG_DATE));
+                    // bs_no가 3인 상품을 제외하고, 나머지 상품들만 표시
+                    let visibleProducts = products.filter(bread => bread.BS_NO !== 3); // BS_NO가 3인 상품 제외
+                    let sortedProducts = visibleProducts.sort((a, b) => new Date(b.B_REG_DATE) - new Date(a.B_REG_DATE));
                 %>
-                <% sortedProducts.forEach(function(bread) { %>
-                    <div class="new_bread_item">                   
-                        <a href="/product/?no=<%= bread.B_NO %>" onclick="saveToRecentlyViewed('<%= bread.B_NO %>', '<%= bread.B_NAME %>', '<%= bread.B_IMG_NAME1 %>', '<%= bread.B_PRICE %>')">
-                            <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
-                        </a>   
-                        <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
-                        <div class="box">
-                            <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
-                            <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
+                    <% sortedProducts.forEach(function(bread) { %>
+                        <div class="new_bread_item">
+                            <a href="/product/?no=<%= bread.B_NO %>" onclick="saveToRecentlyViewed('<%= bread.B_NO %>', '<%= bread.B_NAME %>', '<%= bread.B_IMG_NAME1 %>', '<%= bread.B_PRICE %>')">
+                                <div class="image-container <%= bread.BS_NO === 2 ? 'out-of-stock' : (bread.BS_NO === 4 ? 'preparing' : '') %>">
+                                    <img src="<%= bread.B_IMG_NAME1 %>" alt="<%= bread.B_NAME %>">
+                                    <% if (bread.BS_NO === 2) { %>
+                                        <div class="out-of-stock-box">품절상품</div>
+                                    <% } else if (bread.BS_NO === 4) { %>
+                                        <div class="out-of-stock-box">판매준비중</div>
+                                    <% } %>
+                                </div>
+                            </a>
+                            
+                            <input type="hidden" name="b_no" value="<%= bread.B_NO %>">
+                            
+                            <!-- BS_NO가 2나 4가 아닐 때만 'WISH'와 'ADD' 버튼 표시 -->
+                            <div class="box" style="<%= (bread.BS_NO === 2 || bread.BS_NO === 4) ? 'display: none;' : '' %>">
+                                <p><a href="#none" onclick="addToMyWishlist('<%= bread.B_NO %>')">WISH</a></p>
+                                <p><a href="#none" onclick="addToWishlist('<%= bread.B_NO %>')">ADD</a></p>
+                            </div>
+                    
+                            <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
+                            <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
+                            <p class="score">평점 <%= bread.B_RANK %></p>
+                            <p class="score">리뷰 <%= bread.review_count %></p>
                         </div>
-                        <a href="/product/?no=<%= bread.B_NO %>"><p class="name"><%= bread.B_NAME %></p></a>
-                        <p class="price"><%= Number(bread.B_PRICE).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></p>
-                        <p class="score">평점 <%= bread.B_RANK %></p>
-                        <p class="score">리뷰 <%= bread.review_count %></p>
-                    </div>  
-                <% }); %>
+                    <% }); %>
             <% } else { %>
                 <p>검색 결과가 없습니다.</p>
             <% } %>
-            
-            
+        </div>
     </article>
 
-    
-    
-
     <%- include('../include/footer.ejs') %>
-
-    
 </body>
 </html>

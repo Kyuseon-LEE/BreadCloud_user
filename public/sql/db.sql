@@ -80,6 +80,9 @@ CREATE TABLE TBL_BREAD (
 );
 SELECT * FROM TBL_BREAD;
 UPDATE TBL_BREAD SET BS_NO = 1 WHERE B_NO = 1;
+
+SHOW events;
+
 -- 제품 보관 방법 테이블
 CREATE TABLE TBL_STORE_METHOD (
     SM_NO           INT             AUTO_INCREMENT,
@@ -422,4 +425,42 @@ WHERE
 GROUP BY 
     o.M_NO;
 
+-- 재고 변경 시 등급 반영 이벤트(1분 소요)
+DELIMITER //
+
+CREATE EVENT update_bs_no_based_on_inventory
+ON SCHEDULE EVERY 1 MINUTE
+DO
+BEGIN
+    -- B_INVENTORY가 0일 때 BS_NO를 2로 설정 (BS_NO가 3 또는 4가 아닌 경우)
+    UPDATE TBL_BREAD
+    SET BS_NO = 2
+    WHERE B_INVENTORY = 0 AND BS_NO != 2 AND BS_NO NOT IN (3, 4);
+
+    -- B_INVENTORY가 0이 아닐 때 BS_NO를 1로 설정 (BS_NO가 3 또는 4가 아닌 경우)
+    UPDATE TBL_BREAD
+    SET BS_NO = 1
+    WHERE B_INVENTORY > 0 AND BS_NO != 1 AND BS_NO NOT IN (3, 4);
+END //
+
+DELIMITER ;
+
+CREATE TABLE TBL_QNA (
+    Q_NO INT AUTO_INCREMENT,            		   -- 질문 번호
+    Q_CONTENT VARCHAR(300) NOT NULL,               -- 질문 내용
+    M_NO INT,                             		   -- 작성자
+    B_NO INT NOT NULL,							   -- 제품 번호	
+    Q_DATE TIMESTAMP DEFAULT NOW(),    			   -- 작성일
+    Q_STATUS INT DEFAULT 0,                        -- 답변 상태 (0: 답변대기, 1: 답변완료)
+    Q_SECRET INT DEFAULT 0,                        -- 비밀글 여부 (0: 공개글, 1: 비밀글)
+    A_CONTENT VARCHAR(300),                        -- 답변 내용
+    A_DATE TIMESTAMP,                              -- 답변 작성일
+    PRIMARY KEY(Q_NO),
+    FOREIGN KEY (M_NO) REFERENCES TBL_MEMBER(M_NO),
+    FOREIGN KEY (B_NO) REFERENCES TBL_BREAD(B_NO)
+);
+
+SELECT * FROM TBL_QNA;
+DROP TABLE TBL_QNA;
+SELECT * FROM TBL_QNA WHERE B_NO = 7;
 

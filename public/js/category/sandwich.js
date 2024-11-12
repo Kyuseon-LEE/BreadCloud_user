@@ -23,18 +23,38 @@ function axios_sandwich_list(pageNum, sortOption) {
 
             let list = '';
             sandwichList.forEach(sandwich => {
+                // 품절상품 및 판매준비중 처리
+                let outOfStockClass = sandwich.BS_NO === 2 ? 'out-of-stock' : (sandwich.BS_NO === 4 ? 'preparing' : '');
+                let outOfStockBox = '';
+                let boxStyle = '';
+
+                if (sandwich.BS_NO === 2) {
+                    outOfStockBox = '<div class="out-of-stock-box">품절상품</div>';
+                    boxStyle = 'display: none;'; // 품절 시 .box 숨기기
+                } else if (sandwich.BS_NO === 4) {
+                    outOfStockBox = '<div class="out-of-stock-box">판매준비중</div>';
+                    boxStyle = 'display: none;'; // 판매준비중 시 .box 숨기기
+                }
+
                 list += `
                     <div class="best_bread_item">
                         <a href="/product/?no=${sandwich.B_NO}" onclick="saveToRecentlyViewed(${sandwich.B_NO}, '${sandwich.B_NAME}', '${sandwich.B_IMG_NAME1}', ${sandwich.B_PRICE})">
-                            <img src="${sandwich.B_IMG_NAME1}">
+                            <div class="image-container ${outOfStockClass}">
+                                <img src="${sandwich.B_IMG_NAME1}" alt="${sandwich.B_NAME}">
+                                ${outOfStockBox} <!-- 품절 또는 판매준비중 상품에만 표시 -->
+                            </div>
                         </a>
-                        <div class="box">
+                        <input type="hidden" name="b_no" value="${sandwich.B_NO}">
+                        
+                        <div class="box" style="${boxStyle}">
                             <p><a href="#none" onclick="addToMyWishlist(${sandwich.B_NO})">WISH</a></p>
                             <p><a href="#none" onclick="addToCart(${sandwich.B_NO})">ADD</a></p> 
                         </div>
+
                         <a href="/product/?no=${sandwich.B_NO}">
                             <p class="name">${sandwich.B_NAME}</p>
                         </a>
+
                         <p class="price">${Number(sandwich.B_PRICE).toLocaleString('ko-KR')}</p>
                         <p class="score">평점 ${sandwich.B_RANK}</p>
                         <p class="score">리뷰 ${sandwich.review_count}</p>
@@ -55,6 +75,7 @@ function axios_sandwich_list(pageNum, sortOption) {
         })
         .catch(error => console.error("[axios_sandwich_list] Error:", error));
 }
+
 
 // 페이지네이션 버튼 렌더링 함수
 function renderSandwichPaginationButtons(pageMaker, sortOption) {

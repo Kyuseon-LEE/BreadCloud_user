@@ -34,7 +34,7 @@
                         <td><img src="<%= review.B_IMG_NAME1 %>" alt="상품 이미지" width="75"></td>
                         <td><%= review.B_NAME %></td>
                         <td><%= review.Q_CONTENT %></td>
-                        <td><%= review.M_ID ? review.M_ID : "비회원" %></td>
+                        <td><%= review.WRITER %></td>
                         <td><%= review.Q_DATE.toISOString().split('T')[0] %></td>
                     </tr>
                     <% }); %>

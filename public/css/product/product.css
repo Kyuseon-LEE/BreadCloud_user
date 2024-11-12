@@ -179,3 +179,23 @@ a:hover{
     box-sizing: border-box;
 }
 
+.end p{
+    width:600px;
+    height:65px;
+    background-color: #D0AC88;
+    color: #fff;
+    display: block;
+    text-align: center;
+    line-height: 65px;
+    font-size:1.2em;
+    margin-left:-29px;
+}
+
+.end{
+    float:left;
+    font-family: 'Jost', 'Noto Sans KR', sans-serif;
+    margin-top:50px;
+}
+.end p{
+    margin-right:10px;
+}
