@@ -171,3 +171,29 @@ h1{
     height:30px;
     padding-left:5px;
 }
+
+/* 이미지와 텍스트를 포함하는 div */
+.image-container {
+    position: relative;
+    display: inline-block;
+    width: 100%; /* 이미지 크기 맞추기 */
+    height: 330px;
+}
+
+
+/* 품절상품 텍스트 박스 */
+.out-of-stock-box {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* 검정색 배경 + 투명도 */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 2;
+}

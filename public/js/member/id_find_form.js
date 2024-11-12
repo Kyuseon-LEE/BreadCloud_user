@@ -47,7 +47,7 @@
                     data: JSON.stringify({            // 데이터를 JSON 문자열로 변환
                         nickname: nickname,
                         mail: mail
-                    }), // 서버로 닉네임 전송
+                    }), // 서버로 닉네임 전송 
                     success: function(response) {
                         console.log('서버 응답: ', response);
                         

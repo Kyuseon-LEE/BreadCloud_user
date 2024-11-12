@@ -93,11 +93,28 @@
                             <h3 class="price" id="total_price"><%= Number(displayedPrice).toLocaleString('ko-KR', { maximumFractionDigits: 0 }) %></h3>
                             <h2 class="total">TOTAL</h2>
                         </div>
-                        <div class="buy">
-                            <p><a href="#none" onclick="addToOrder('<%= selectedBread.B_NO %>')">BUY IT NOW</a></p>
-                            <p><a href="#none" onclick="addToWishlist('<%= selectedBread.B_NO %>')">CART</a></p>
-                            <p><a href="#none" onclick="addToMyWishlist('<%= selectedBread.B_NO %>')">WISH LIST</a></p>                        
-                        </div>
+
+                        <% if (selectedBread.BS_NO === 2) { %>
+                            <!-- 품절 상품일 경우 buy 부분 숨기기 -->
+                            <div class="end">
+                                <p>품절된 상품입니다.</p> 
+                            </div>
+                            <% } else if (selectedBread.BS_NO === 3){ %>
+                                <div class="end">
+                                    <p>판매 종료된 상품입니다.</p> 
+                                </div>
+                             <% } else if (selectedBread.BS_NO === 4){ %>
+                                <div class="end">
+                                    <p>판매 준비중인 상품입니다.</p> 
+                                </div> 
+                            <% } else { %>
+                                <!-- 품절이 아닌 경우 BUY 및 WISH 리스트 버튼 표시 -->
+                                <div class="buy">
+                                    <p><a href="#none" onclick="addToOrder('<%= selectedBread.B_NO %>')">BUY IT NOW</a></p>
+                                    <p><a href="#none" onclick="addToWishlist('<%= selectedBread.B_NO %>')">CART</a></p>
+                                    <p><a href="#none" onclick="addToMyWishlist('<%= selectedBread.B_NO %>')">WISH LIST</a></p>                        
+                                </div>
+                         <% } %>
                     
                 </div>
             </div>            

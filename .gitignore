@@ -2,3 +2,4 @@
 /config/.env.dev
 /config/.env.prod
 /config/.env.local
+.env.email_info

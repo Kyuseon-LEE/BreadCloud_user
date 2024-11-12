@@ -85,8 +85,10 @@
                             <tr>
                                 <td>프로필 사진</td>
                                 <td>
-                                    <img class="profileImg" src="/img/profile_default.png"><br>
-                                    <input type="file" class="upload" name="upload" accept="image/*">
+                                    <!-- 기존 프로필 이미지가 있을 경우 해당 이미지를 미리보기로 표시 -->
+                                    <img class="profileImg" id="profilePreview" 
+                                        src="<%= loginedMember.M_PROFILE_IMG ? loginedMember.M_PROFILE_IMG : '/img/profile_default.png' %>"><br>
+                                    <input type="file" class="upload" name="upload" accept="image/*" id="fileInput">
                                 </td>
                             </tr>
                             <tr>
@@ -145,6 +147,22 @@
                             deleteForm.submit(); // 폼 제출
                         }
                     }
+
+                    // 파일 입력을 선택했을 때 미리보기 이미지 표시
+                    document.getElementById('fileInput').addEventListener('change', function(event) {
+                        const file = event.target.files[0];
+                        if (file) {
+                            const reader = new FileReader();
+                            reader.onload = function(e) {
+                                // 파일이 로드되면 미리보기 이미지 src 변경
+                                document.getElementById('profilePreview').src =e.target.result;
+                            };
+                            reader.readAsDataURL(file);
+                        } else {
+                            // 파일을 선택하지 않으면 기본 이미지로 복원
+                            document.getElementById('profilePreview').src = '/img/profile_default.png';
+                        }
+                    });
                 </script>
             </div>
         </div>
