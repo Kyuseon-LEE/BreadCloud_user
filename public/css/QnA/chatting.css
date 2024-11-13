@@ -95,13 +95,16 @@ body {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .modal-content {
-    max-width: 90%;
-    max-height: 90%;
+    width: 90%;  /* 화면의 90% 너비 */
+    height: 90%; /* 화면의 90% 높이 */
+    max-width: 90%;  /* 최대 너비 90% */
+    max-height: 90%; /* 최대 높이 90% */
 }
 
 .close {

@@ -32,19 +32,23 @@ $(document).ready(function() {
     // 메시지 전송 함수
     function sendMessage(chatRoomId) {
         $('#sendBtn').on('click', (e) => {
+            console.log("###")
             e.preventDefault();
 
             const message = $('#message_input').val();
-            const imageFile = $('#imageInput')[0];
+            const input = $('#imageInput');
+            const img = input[0].files[0];
+
             const formData = new FormData();
             formData.append('message', message);
             formData.append('chatRoomId', chatRoomId);
 
-            if (imageFile && imageFile.files.length > 0) {
-                formData.append('imageFile', imageFile.files[0]);
+            if (img) {
+                formData.append('img', img);
+                console.log('첨부된 이미지 파일:', img);
             }
 
-            axios.post('/QnA/saveMessage', formData, {
+            axios.post('/QnA/saveMessage', formData, { //여기서부터
                 headers: { 'Content-Type': 'multipart/form-data' }
             })
             .then(response => {
@@ -54,11 +58,15 @@ $(document).ready(function() {
                 $('#imageInput').val('');  
                 $('#preview_container').css('display', 'none');
 
+                let message = response.data.message;
+                let imageUrl = response.data.imageUrl;
+                let chatRoomId = response.data.isUser.M_ID;
+
                 // 서버로 메시지 전송
                 socket.emit('message', {
                     chatRoomId,
                     message,
-                    imageFile: imageFile.files.length > 0 ? imageFile.files[0].name : null
+                    imageUrl
                 });
             })
             .catch(error => {
@@ -74,6 +82,7 @@ $(document).ready(function() {
         let userSocketId = socket.id;  // 자신의 소켓 ID
         const chatContainer = $('#chat');
         const messageWrapper = $('<div>').addClass('message-wrapper');
+        const imageUrl = msg.imageUrl;
 
         // 소켓 ID로 메시지 스타일 변경
         const isUserMessage = msg.socketId === userSocketId;
@@ -81,17 +90,16 @@ $(document).ready(function() {
         const messageDiv = $('<div>').addClass(isUserMessage ? 'user-message' : 'other-message');
         const messageContent = $('<div>').addClass('message').text(msg.message);
         
-        if (msg.imageFile) {
-            const img = $('<img>').attr('src', '/messageImg/' + msg.imageFile).addClass('message-img');
+        if (imageUrl != null) {
+            const img = $('<img>').attr('src', imageUrl).addClass('message-img');
             img.on('click', function() {
-                $('#modalImage').attr('src', '/messageImg/' + msg.imageFile);
+                $('#modalImage').attr('src', imageUrl);
                 $('#imageModal').show();
             });
             messageContent.append(img);
         }
 
-        const messageTime = $('<div>').addClass('message-time').text(msg.time);
-        messageDiv.append(messageContent).append(messageTime);
+        messageDiv.append(messageContent);
         messageWrapper.append(messageDiv);
         chatContainer.append(messageWrapper);
     });
@@ -120,6 +128,4 @@ $(document).ready(function() {
         $('#imageModal').hide();
     });
 
-
-    
 });

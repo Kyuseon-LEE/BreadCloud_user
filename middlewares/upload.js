@@ -56,7 +56,56 @@ const uploads = {
                 }
             });
         };
-    }
+    },
+    CHAT_IMG_UPLOAD: () => {
+        const upload = multer({
+            storage: multer.memoryStorage(),
+            limits: { fileSize: 100 * 1024 * 1024 },
+        });
+    
+        return async (req, res, next) => {
+            await upload.single('img')(req, res, async (err) => {
+                if (err) {
+                    console.error("Multer error:", err);
+                    return next(err);
+                }
+    
+                const sftp = new SFTPClient();
+    
+                try {
+                    console.log("Connecting to SFTP...");
+                    await sftp.connect({
+                        host: process.env.SFTP_HOST,
+                        port: 22,
+                        username: process.env.SFTP_USER,
+                        password: process.env.SFTP_PASSWORD,
+                    });
+    
+                    // 단일 파일 업로드를 위해 req.file로 접근
+                    if (req.file) {
+                        const extName = Date.now() + path.extname(req.file.originalname);
+                        // const remoteFileName = `${uuid}${extName}`;
+                        const remoteFilePath = `/home/chat/${extName}`;
+    
+                        // 파일을 SFTP 서버로 업로드
+                        await sftp.put(req.file.buffer, remoteFilePath);
+                        console.log(`File uploaded to: ${remoteFilePath}`);
+    
+                        // 파일 URL을 req.filePaths에 저장
+                        req.filePath = `http://breadcloud.ddns.net/chat/${extName}`;
+                    }
+    
+                    await sftp.end();
+                    console.log("SFTP connection closed.");
+                    next();
+                } catch (sftpErr) {
+                    console.error("SFTP error:", sftpErr);
+                    await sftp.end();
+                    return next(sftpErr);
+                }
+            });
+        };
+    },
 };
 
 module.exports = uploads;

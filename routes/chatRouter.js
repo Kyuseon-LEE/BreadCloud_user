@@ -1,19 +1,14 @@
 const router = require("express").Router();
 const chatService = require('../lib/QnA/chatService');
-const upload = require('../lib/QnA/imgService');
+const { CHAT_IMG_UPLOAD } = require('../middlewares/upload');
 
 router.get("/chatting", (req, res) => {
    chatService.chatting(req, res);
 });
-router.post('/saveMessage', upload.single('imageFile'), (req, res) => {
-   chatService.saveMessage(req, res);
-});
-router.post('/joinChatRoom', (req, res) => {
-   chatService.joinChatRoom(req, res);
-})
-router.post('/selectMessage', upload.single('imageFile'), (req, res) => {
-   chatService.selectMessage(req, res);
-})
+
+router.post('/saveMessage', CHAT_IMG_UPLOAD(), chatService.saveMessage);
+router.post('/joinChatRoom', CHAT_IMG_UPLOAD(), chatService.joinChatRoom);
+router.post('/selectMessage', CHAT_IMG_UPLOAD(), chatService.selectMessage);
 
 
 module.exports = router;

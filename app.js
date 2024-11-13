@@ -90,15 +90,20 @@ const io = new Server(server, {
   }
 });
 
+const chatRoomsUnreadCount = {};  // 채팅방의 unread count를 저장하는 객체
 io.on('connection', (socket) => {
   console.log('클라이언트가 소켓서버에 연결되었습니다!');
 
   socket.on('joinRoom', (roomId) => {
     socket.join(roomId);
     console.log(`joined room: ${roomId}`);
-
     socket.emit('joinRoom', roomId);
     io.to(roomId).emit('userJoined', { userId: socket.id });
+
+    // 해당 채팅방에 대한 unread count 초기화
+    if (!chatRoomsUnreadCount[roomId]) {
+      chatRoomsUnreadCount[roomId] = 0;
+    }
 
     socket.on('leaveRoom', (roomId) => {
       socket.leave(roomId);
@@ -106,26 +111,30 @@ io.on('connection', (socket) => {
     });
   });
 
-
-  socket.on('newChatRoom', (newRoom) => {
-    socket.broadcast.emit('newChatRoom', newRoom);
-  })
-
   socket.on('message', (msg) => {
-    const { chatRoomId, message, imageFile } = msg;
-    console.log(`[서버]  ${chatRoomId} 에서 받은 메시지:`, message, imageFile);
+    const { chatRoomId, message, imageUrl, a_id } = msg;
+    console.log(`[서버] ${chatRoomId} 에서 받은 메시지:`, message, imageUrl, a_id);
 
+    // 메시지가 들어올 때마다 해당 채팅방의 unread count 증가
+    if (chatRoomsUnreadCount[chatRoomId] !== undefined) {
+      chatRoomsUnreadCount[chatRoomId]++;
+    }
+
+    // 메시지를 해당 채팅방으로 전송
     io.to(chatRoomId).emit('chat message', {
       message: message,
       socketId: socket.id,
       time: new Date().toLocaleString(),
-      imageFile: imageFile
+      imageUrl: imageUrl,
+      a_id: a_id
     });
   });
 
   socket.on('disconnect', () => {
     console.log('클라이언트가 연결을 끊었습니다.');
   });
+
+  
 });
 
 console.log('process.env: ', process.env);
