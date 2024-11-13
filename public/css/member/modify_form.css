@@ -13,7 +13,7 @@
 }
 
 .content form {
-    text-align: center; /* 텍스트 및 버튼을 가운데 정렬 */
+    text-align: left; /* 텍스트 및 버튼을 가운데 정렬 */
     margin-top: 20px; /* 위쪽 여백 */
 }
 
@@ -75,16 +75,16 @@ label {
     margin: 0 0 20px 15px;
 }
 
-#nicknameCheckBtn {
+#pw_check {
     font-size: 16px;
     font-weight: bold;
-    height: 25px;
+    height: 30px;
     padding: 0 10px;
     background-color: white;
     color: #d0ac88;
     border: 1px solid #d0ac88;
     cursor: pointer;
-    margin-left: 5px;
+    margin-left: 15px;
 }
 
 .signupForm_table tr td .profileImg {
@@ -132,3 +132,48 @@ label {
     text-decoration-line: none;
     padding: 18px 93px;
 }
+
+.content {
+    position: relative;
+}
+
+.content #modifyBtn {
+    position: relative;
+    left: 13px;
+}
+
+.content #resetBtn {
+    position: relative;
+    left: 20px;
+}
+
+.content #localDelete {
+    position: relative;
+    left: 30px;
+}
+
+.content #kakaoDelete, 
+.content #googleDelete {
+    position: relative;
+    top: -76px;
+    left: 580px;
+}
+
+/* .content input[type="button"], 
+.content input[type="reset"], {
+
+} */
+
+/* modify_form.ejs 템플릿에 인라인으로 넣을 값
+style="position: absolute;
+                                    top: 677px;  
+                                    left: 68%;   
+                                    width: 30%;   
+                                    height: 56px;
+                                    background-color: #d0ac88;
+                                    color: #fff;
+                                    font-size: 16px;
+                                    font-weight: bold;
+                                    border: none;
+                                    padding: 0 15px;
+                                    cursor: pointer;" */
