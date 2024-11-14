@@ -26,5 +26,5 @@ router.post('/id_find_confirm', memberController.idFindConfirm);
 router.get('/pw_find_form', memberController.pwFindForm);
 router.post('/pw_find_confirm', memberController.pwFindConfirm);
 router.get('/pw_sendmail', memberController.pwSendmail);
-
+router.get('/membership', memberController.membershipPage);
 module.exports = router;

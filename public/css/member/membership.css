@@ -1,0 +1,101 @@
+/* 멤버쉽 아티클 컨테이너 */
+.membership-article-wrap {
+    max-width: 600px;
+    margin: 200px auto;
+    padding: 30px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* 멤버쉽 제목 스타일 */
+.membership-title h4 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 현재 및 다음 등급을 옆으로 나란히 배치 */
+.membership-grades {
+    display: flex;
+    justify-content: center; /* 하나만 있을 때 중앙 배치 */
+    align-items: center;
+    gap: 20px;
+}
+
+/* 각 등급 박스 스타일 */
+.membership-current-grade,
+.membership-next-grade {
+    flex-basis: 48%;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    max-width: 280px; /* 최대 너비 고정 */
+    flex-grow: 0; /* 여백 확장 방지 */
+}
+
+/* 등급 제목 스타일 */
+.membership-content h4 {
+    font-size: 18px;
+    color: #34495e;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* 등급 이름 스타일 */
+.membership-grade-name {
+    font-size: 22px;
+    font-weight: 600;
+    color: #34495e;
+    margin: 15px 0;
+}
+
+/* 등급 이미지 스타일 */
+.membership-grade-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #ecf0f1;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.membership-grade-image img {
+    width: 100px;
+    height: 200px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.membership-grade-image img:hover {
+    transform: scale(1.05);
+}
+
+/* 총 결제 금액 및 다음 등급 안내 스타일 */
+.membership-content p {
+    font-size: 16px;
+    color: #000;
+    margin: 12px 0;
+}
+
+.membership-content .highlight {
+    font-size: 18px;
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* 반응형 스타일 */
+@media (max-width: 600px) {
+    .membership-grades {
+        flex-direction: column;
+    }
+}

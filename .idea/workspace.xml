@@ -6,8 +6,13 @@
   <component name="ChangeListManager">
     <list default="true" id="dc8d5c79-402a-4c21-b026-64acbc0c8ed8" name="변경" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/middlewares/upload.js" beforeDir="false" afterPath="$PROJECT_DIR$/middlewares/upload.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/member/memberController.js" beforeDir="false" afterPath="$PROJECT_DIR$/lib/member/memberController.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/member/memberDao.js" beforeDir="false" afterPath="$PROJECT_DIR$/lib/member/memberDao.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/member/memberService.js" beforeDir="false" afterPath="$PROJECT_DIR$/lib/member/memberService.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/css/include/nav.css" beforeDir="false" afterPath="$PROJECT_DIR$/public/css/include/nav.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/routes/memberRouter.js" beforeDir="false" afterPath="$PROJECT_DIR$/routes/memberRouter.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/include/header.ejs" beforeDir="false" afterPath="$PROJECT_DIR$/views/include/header.ejs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/include/nav.ejs" beforeDir="false" afterPath="$PROJECT_DIR$/views/include/nav.ejs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,8 +22,8 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="CSS File" />
         <option value="JavaScript File" />
+        <option value="CSS File" />
       </list>
     </option>
   </component>
@@ -44,7 +49,7 @@
     "javascript.nodejs.core.library.configured.version": "22.11.0",
     "javascript.nodejs.core.library.typings.version": "22.9.0",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/third_project/BreadCloud/config",
+    "last_opened_file_path": "D:/1114/BreadCloudAdmin",
     "list.type.of.created.stylesheet": "CSS",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -53,17 +58,17 @@
     "nodejs_interpreter_path": "C:/Users/bjjed/AppData/Roaming/JetBrains/IntelliJIdea2024.2/node/versions/22.11.0/node",
     "nodejs_package_manager_path": "npm",
     "settings.editor.selected.configurable": "settings.nodejs",
-    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.2.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
+    "ts.external.directory.path": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2024.1.4\\plugins\\javascript-plugin\\jsLanguageServicesImpl\\external",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\sdh\nodejs\pjt\1114\BreadCloud\views\member" />
+      <recent name="D:\sdh\nodejs\pjt\1114\BreadCloud\config" />
       <recent name="D:\third_project\BreadCloud\config" />
       <recent name="D:\sdh\nodejs\pjt\1111\BreadCloud\config" />
       <recent name="D:\third_project\BreadCloud\views\announcement" />
-      <recent name="D:\third_project\BreadCloud\public\js\announcement" />
-      <recent name="D:\third_project\BreadCloud\lib\announcement" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\third_project\BreadCloud\middlewares" />
@@ -92,6 +97,10 @@
       <workItem from="1731264090412" duration="7408000" />
       <workItem from="1731284349227" duration="5869000" />
       <workItem from="1731394122980" duration="1143000" />
+      <workItem from="1731555976881" duration="593000" />
+      <workItem from="1731557436967" duration="1513000" />
+      <workItem from="1731562662789" duration="9414000" />
+      <workItem from="1731577990621" duration="2511000" />
     </task>
     <servers />
   </component>
