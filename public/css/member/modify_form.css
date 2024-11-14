@@ -88,8 +88,15 @@ label {
 }
 
 .signupForm_table tr td .profileImg {
-    min-width: 150px;
-    max-width: 150px;
+    /* min-width: 150px;
+    max-width: 150px; */
+    width: 150px;             /* 이미지 크기 */
+    height: 150px;            /* width와 height를 동일하게 설정 */
+    border-radius: 50%;       /* 원형으로 만들기 */
+    object-fit: cover;        /* 이미지 중앙을 유지하며 잘리게 */
+    display: block;
+    margin: 0 auto;           /* 수평 가운데 정렬 */
+    padding-top: 6px;
 }
 
 .signupForm_table tr td .profileImg, 
@@ -97,6 +104,47 @@ label {
     display: block; /* 이미지를 block 요소로 만들어 여백 제거 */
     margin: 0 auto; /* 수평 가운데 정렬 */
 }
+
+/* 모달의 기본 스타일 - 숨겨진 상태로 시작 */
+.signupForm_table tr td .modal {
+    display: none; /* 기본적으로 보이지 않게 설정 */
+    position: fixed;
+    z-index: 1000;
+    padding-top: 190px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* 반투명 배경 */
+}
+
+/* 모달 이미지 스타일 */
+.signupForm_table tr td .modal .modal-content {
+    margin: auto;
+    display: block;
+    max-width: 60%;
+    max-height: 60%;
+}
+
+/* 닫기 버튼 스타일 */
+.signupForm_table tr td .modal .close {
+    position: absolute;
+    /* top: 20px; */
+    top: 150px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.signupForm_table tr td .modal .close:hover,
+.signupForm_table tr td .modal .close:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 
 .content input[type="button"], 
 .content input[type="reset"], 

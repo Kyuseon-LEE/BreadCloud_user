@@ -53,6 +53,7 @@
         const zipcode = localStorage.getItem('zipcode') || '';
         const address = localStorage.getItem('address') || '';
         const deliveryMessage = localStorage.getItem('deliveryMessage') || '';
+        const usedPoints = parseInt(localStorage.getItem('usedPoints') || '0'); // 로컬 스토리지에서 usedPoints 가져오기
     
         // 데이터가 제대로 로드되었는지 확인
         console.log("quantities:", quantities);
@@ -63,6 +64,7 @@
         console.log("zipcode:", zipcode);
         console.log("address:", address);
         console.log("deliveryMessage:", deliveryMessage);
+        console.log("usedPoints:", usedPoints);
     
         // 홈으로 이동하는 함수
         function goToHome() {
@@ -71,6 +73,9 @@
     
         // 결제 확인을 위해 Toss 결제 확인 API 호출
         document.addEventListener("DOMContentLoaded", async () => {
+            const usedPoints = parseInt(localStorage.getItem('usedPoints')) || 0; // 로컬 스토리지에서 usedPoints 가져오기
+            console.log("전송할 usedPoints:", usedPoints);
+
             try {
                 const response = await fetch('/api/toss/confirm-payment', {
                     method: 'POST',
@@ -86,10 +91,11 @@
                         phoneNumber,
                         zipcode,
                         address,
-                        deliveryMessage
+                        deliveryMessage,
+                        usedPoints // 여기에 usedPoints 추가
                     })
                 });
-    
+
                 const data = await response.json();
                 if (data.success) {
                     console.log('결제 확인 성공');
@@ -102,6 +108,7 @@
                     localStorage.removeItem('zipcode');
                     localStorage.removeItem('address');
                     localStorage.removeItem('deliveryMessage');
+                    localStorage.removeItem('usedPoints'); // 사용한 적립금 데이터도 삭제
                 } else {
                     alert('결제 확인에 실패했습니다.');
                 }
@@ -109,7 +116,9 @@
                 console.error('결제 확인 중 오류 발생:', err);
             }
         });
+
     </script>
+    
     
     <style>
         body {

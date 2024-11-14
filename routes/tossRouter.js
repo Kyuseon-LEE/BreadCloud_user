@@ -1,4 +1,3 @@
-// routes/tossRoutes.js
 const express = require('express');
 const tossController = require('../lib/toss/tossController');
 const router = express.Router();

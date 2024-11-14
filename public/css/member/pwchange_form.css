@@ -42,6 +42,12 @@
     padding: 10px;
 }
 
+.signupForm_table tr td p {
+    margin: -7px 0 10px 15px;
+    font-size: 13px;
+    color: red;
+}
+
 .signupForm_table tr td input[type="radio"] {
     width: 20px;
     margin: 0 0 0 10px;
