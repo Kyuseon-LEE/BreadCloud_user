@@ -26,6 +26,13 @@
     border-collapse: collapse; /* 테이블의 경계가 겹치는 것을 방지 */
 }
 
+.content form p {
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: red;
+    text-align: left;
+}
+
 .signupForm_table tr {
     border-bottom: solid 1px #ddd;
 }
@@ -40,6 +47,12 @@
     height: 30px;
     margin: 10px 0 20px 15px;
     padding: 10px;
+}
+
+.signupForm_table tr td p {
+    margin: -7px 0 10px 15px;
+    font-size: 13px;
+    color: red;
 }
 
 .signupForm_table tr td input[type="radio"] {
@@ -76,8 +89,13 @@ label {
 }
 
 .signupForm_table tr td .profileImg {
-    min-width: 150px;
-    max-width: 150px;
+    width: 150px;             /* 이미지 크기 */
+    height: 150px;            /* width와 height를 동일하게 설정 */
+    border-radius: 50%;       /* 원형으로 만들기 */
+    object-fit: cover;        /* 이미지 중앙을 유지하며 잘리게 */
+    display: block;
+    margin: 0 auto;           /* 수평 가운데 정렬 */
+    padding-top: 6px;
 }
 
 .signupForm_table tr td .profileImg, 
@@ -107,4 +125,8 @@ label {
     background-color: white;
     color: #d0ac88;
     border: 1px solid #d0ac88;
+}
+
+.content #idFindFormBtn {
+    margin-bottom: 30px;
 }
