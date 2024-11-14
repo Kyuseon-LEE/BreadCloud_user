@@ -20,15 +20,20 @@
             </div>
             <div class="content">
                 <form action="/member/id_confirm" name="signup_form" method="post" enctype="multipart/form-data">
-                <!-- <form action="/member/id_confirm" name="signup_form" method="post"> -->
                     <table class="signupForm_table">
                         <tr>
                             <td>아이디</td>
-                            <td><input type="text" class="id_confirm" id="m_id" name="m_id" placeholder="아이디를 입력하세요"></td>
+                            <td>
+                                <input type="text" class="id_confirm" id="m_id" name="m_id" placeholder="아이디를 입력하세요">
+                                <p>※ 알파벳과 숫자를 포함해 6자 이상 적어주세요.</p>
+                            </td>
                         </tr>
                         <tr>
                             <td>비밀번호</td>
-                            <td><input type="password" id="m_pw" name="m_pw" placeholder="비밀번호를 입력하세요"></td>
+                            <td>
+                                <input type="password" id="m_pw" name="m_pw" placeholder="비밀번호를 입력하세요">
+                                <p>※ 알파벳과 숫자, 특수문자를 포함해 8자 이상 적어주세요.</p>
+                            </td>
                         </tr>
                         <tr>
                             <td>비밀번호 확인</td>
