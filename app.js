@@ -92,6 +92,11 @@ const io = new Server(server, {
 io.on('connection', (socket) => {
   console.log('소켓이 연결되었습니다.!');  
   socket.join('chatChatRoom');
+  socket.on('newChatRoom', (data) => {
+    console.log('새 채팅방 정보:', data);
+
+    io.emit('newChatRoom', data);
+  })
 
   socket.on('joinRoom', (data) => {
     const adminId = data.adminId;  // 관리자 ID (관리자일 경우에만 값이 존재)
