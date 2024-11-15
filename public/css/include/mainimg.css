@@ -7,13 +7,13 @@ section{
     margin: 0 auto;
     position: relative;
     overflow: hidden;
-    margin-top:102px;
+    margin-top:115px;
 }
 
 .slider {
     position: relative;
     width: 1920px; 
-    height: 760px;
+    height: 600px;
     list-style: none;
     padding: 0;
     margin: 0;

@@ -89,38 +89,80 @@ const io = new Server(server, {
     credentials: true,
   }
 });
-
-const chatRoomsUnreadCount = {};  // 채팅방의 unread count를 저장하는 객체
 io.on('connection', (socket) => {
-  console.log('클라이언트가 소켓서버에 연결되었습니다!');
+  console.log('소켓이 연결되었습니다.!');  
+  socket.join('chatChatRoom');
+  socket.on('newChatRoom', (data) => {
+    console.log('새 채팅방 정보:', data);
 
-  socket.on('joinRoom', (roomId) => {
+    io.emit('newChatRoom', data);
+  })
+
+  socket.on('joinRoom', (data) => {
+    const adminId = data.adminId;  // 관리자 ID (관리자일 경우에만 값이 존재)
+    const roomId = data.chatRoomId;
     socket.join(roomId);
-    console.log(`joined room: ${roomId}`);
     socket.emit('joinRoom', roomId);
-    io.to(roomId).emit('userJoined', { userId: socket.id });
+    io.to(roomId).emit('userJoined', { userId: socket.id, roomId });
 
-    // 해당 채팅방에 대한 unread count 초기화
-    if (!chatRoomsUnreadCount[roomId]) {
-      chatRoomsUnreadCount[roomId] = 0;
+    // 방에 관리자가 이미 존재하는지 확인
+    socket.isAdmin = adminId ? true : false;
+    let isAdminPresent = false;
+    const roomSockets = io.sockets.adapter.rooms.get(roomId);
+
+    if (roomSockets) {
+      for (let socketId of roomSockets) {
+        const userSocket = io.sockets.sockets.get(socketId);
+        if (userSocket.isAdmin) {
+          isAdminPresent = true;
+          break;
+        }
+      }
+    }
+    
+    // 관리자가 연결된 경우 다른 유저에게 알림을 표시
+    if (socket.isAdmin) {
+      socket.broadcast.to(roomId).emit("play join", "관리자가 연결되었습니다.");
     }
 
-    socket.on('leaveRoom', (roomId) => {
+    // 방을 떠나는 이벤트
+    socket.on('leaveRoom', () => {
       socket.leave(roomId);
-      io.to(roomId).emit('userLeave', { userId: socket.id });
+      io.to(roomId).emit('상담이 종료되었습니다.', { userId: socket.id });
     });
   });
 
+  // 메시지 이벤트 처리
   socket.on('message', (msg) => {
     const { chatRoomId, message, imageUrl, a_id } = msg;
-    console.log(`[서버] ${chatRoomId} 에서 받은 메시지:`, message, imageUrl, a_id);
+   
 
-    // 메시지가 들어올 때마다 해당 채팅방의 unread count 증가
-    if (chatRoomsUnreadCount[chatRoomId] !== undefined) {
-      chatRoomsUnreadCount[chatRoomId]++;
+    // 관리자가 방에 없을 경우에만 count 알림 전송
+    const roomSockets = io.sockets.adapter.rooms.get(chatRoomId);
+    let isAdminPresent = false;
+
+    if (roomSockets) {
+      for (let socketId of roomSockets) {
+        const userSocket = io.sockets.sockets.get(socketId);
+        if (userSocket.isAdmin) {
+          isAdminPresent = true;
+          break;
+        }
+      }
     }
 
-    // 메시지를 해당 채팅방으로 전송
+    if (!isAdminPresent) {
+      io.to('chatChatRoom').emit('count', {
+        chatRoomId: chatRoomId,
+        senderId: socket.id,
+        message: message,
+        a_id: a_id
+      });
+    }
+
+
+
+    // 특정 채팅방으로 메시지 전송
     io.to(chatRoomId).emit('chat message', {
       message: message,
       socketId: socket.id,
@@ -130,19 +172,13 @@ io.on('connection', (socket) => {
     });
   });
 
+  // 사용자 연결 해제 처리
   socket.on('disconnect', () => {
     console.log('클라이언트가 연결을 끊었습니다.');
   });
-
-  
 });
 
-console.log('process.env: ', process.env);
-console.log('process.env.EMAIL_USER: ', process.env.EMAIL_USER);
-console.log('process.env.SFTP_HOST: ', process.env.SFTP_HOST);
-console.log('process.env.SFTP_PORT: ', process.env.SFTP_PORT);
-console.log('process.env.SFTP_USER: ', process.env.SFTP_USER);
-console.log('process.env.SFTP_PASSWORD: ', process.env.SFTP_PASSWORD);
+
 
 // 404 에러 처리 미들웨어
 app.use(handle404);

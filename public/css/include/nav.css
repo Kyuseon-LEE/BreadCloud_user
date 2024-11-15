@@ -130,4 +130,8 @@ nav{
 
 }
 
-
+.membership {
+    margin-top: 15px;
+    max-width: 50px;
+    max-height: 50px;
+}

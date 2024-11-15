@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%- include('../include/title.ejs') %>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="/css/member/membership.css" rel="stylesheet" type="text/css">
+
+</head>
+<body>
+
+<%- include('../include/header.ejs') %>
+<%- include('../include/nav.ejs') %>
+
+<article>
+    <div class="membership-article-wrap">
+        <div class="membership-title">
+            <h4>멤버쉽</h4>
+        </div>
+        <div class="membership-content">
+            <%
+            let currentGradeName = '';
+            let nextGradeName = '';
+            let amountToNextGrade = null;
+
+            let totalPayment = (total && total[0]) ? parseInt(total[0].TOTAL_PAYMENT) : 0;
+
+            (grade || []).forEach(function(item, index) {
+                if (loginedMember && loginedMember.MG_NO === item.MG_NO) {
+                    currentGradeName = item.MG_NAME;
+
+                    if (index + 1 < grade.length) {
+                        nextGradeName = grade[index + 1].MG_NAME;
+                        amountToNextGrade = grade[index + 1].MG_MIN_PAYMENT - totalPayment;
+                    }
+                }
+            });
+            %>
+
+            <div class="membership-grades">
+                <% if (loginedMember.MG_NO === 4) { %>
+                    <div class="membership-current-grade">
+                        <h4>최고등급</h4>
+                        <p class="membership-grade-name"><%= currentGradeName %></p>
+                        <div class="membership-grade-image">
+                            <img src="/img/<%= currentGradeName %>.png" alt="<%= currentGradeName %> 등급 이미지">
+                        </div>
+                        <p>고객님의 총 결제 금액은 <span style="font-weight: bolder"><%= totalPayment.toLocaleString() %>원</span>입니다.</p>
+                    </div>
+                <% } else { %>
+                    <!-- 최고 등급이 아닐 경우 -->
+                    <div class="membership-current-grade">
+                        <h4>현재등급</h4>
+                        <p class="membership-grade-name"><%= currentGradeName %></p>
+                        <div class="membership-grade-image">
+                            <img src="/img/<%= currentGradeName %>.png" alt="<%= currentGradeName %> 등급 이미지">
+                        </div>
+                        <p>고객님의 총 결제 금액은 <span style="font-weight: bolder"><%= totalPayment.toLocaleString() %>원</span>입니다.</p>
+                    </div>
+
+                    <div class="membership-next-grade">
+                        <h4>다음등급</h4>
+                        <p class="membership-grade-name"><%= nextGradeName %></p>
+                        <div class="membership-grade-image">
+                            <img src="/img/<%= nextGradeName %>.png" alt="<%= nextGradeName %> 등급 이미지">
+                        </div>
+                        <p>다음 등급 도달까지 <span style="font-weight: bolder"><%= amountToNextGrade.toLocaleString() %>원</span> 남았습니다.</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</article>
+
+<%- include('../include/footer.ejs') %>
+
+</body>
+</html>

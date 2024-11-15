@@ -12,6 +12,36 @@
             <li><a href="/category/sandwich">SandWich</a></li>
         </ul>
         <ul class="info">
+            <%
+            if (loginedMember) {
+            if (loginedMember.MG_NO === 1) {
+            %>
+            <li>
+                <img class="membership" src="/img/일반.png" onclick="memberShip()" alt="일반 인장">
+            </li>
+            <%
+            } else if (loginedMember.MG_NO === 2) {
+            %>
+                <li>
+                    <img class="membership" src="/img/브론즈.png" onclick="memberShip()" alt="브론즈 인장">
+                </li>
+
+            <%
+            } else if (loginedMember.MG_NO === 3) {
+            %>
+                <li>
+                    <img class="membership" src="/img/실버.png" onclick="memberShip()" alt="실버 인장">
+                </li>
+            <%
+            } else if (loginedMember.MG_NO === 4) {
+            %>
+                <li>
+                    <img class="membership" src="/img/골드.png" onclick="memberShip()" alt="골드 인장">
+                </li>
+
+            <%
+            }}
+            %>
             <li>
                 <a href="/info/mywishlist" class="material-symbols-outlined">
                     person
@@ -34,3 +64,9 @@
         </ul>
     </div>
 </nav>
+
+<script>
+    function memberShip() {
+        location.href = '/member/membership';
+    }
+</script>

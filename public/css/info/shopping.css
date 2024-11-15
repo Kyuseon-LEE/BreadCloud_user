@@ -156,14 +156,14 @@ a:hover{
 
 .quantity_control button{
     width:30px;
-    height:30px;
+    height:30.5px;
     border-radius: 0;
     border:1px solid #ccc;
     background-color: #fff;
 }
 .quantity_control input{
     width: 45px;
-    height:28px;
+    height:29px;
     line-height: 25px;
     border-radius: 0;
     border:1px solid #ccc;

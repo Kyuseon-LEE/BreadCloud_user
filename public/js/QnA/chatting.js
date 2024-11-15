@@ -16,9 +16,20 @@ $(document).ready(function() {
                 const chatRoomId = response.data.chatRoomId;
                 
                 // 해당 채팅방에 입장
-                socket.emit('joinRoom', chatRoomId);
+                socket.emit('joinRoom', {chatRoomId});
                 socket.emit('newChatRoom', response.data);
-                
+                socket.on("play join", (msg) => {
+                    console.log("msg", msg);
+                    const chatContainer = $('#chat');
+                    const messageWrapper = $('<div>').addClass('enter-wrapper');
+                    $('#waitting').hide();
+                    const messageDiv = $('<div>').addClass('join-message');
+                    const messageContent = $('<span>').addClass('message').text(msg);  
+                    
+                    messageDiv.append(messageContent);
+                    messageWrapper.append(messageDiv);
+                    chatContainer.append(messageWrapper);
+                })
                 // 메시지 전송 함수에 chatRoomId 전달
                 sendMessage(chatRoomId);
             })

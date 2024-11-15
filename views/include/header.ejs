@@ -5,29 +5,28 @@
 <header>
     <div class="header_wrap">
         <ul class="menu">
-
             <%
-                if (!loginedMember) {
+            if (loginedMember) {
             %>
-                <li><a href="/member/signup_form">회원가입</a></li>
-                <li><a href="/member/login">로그인</a></li> 
-            <%
+            <li><a href="/member/modify_form">정보수정</a></li>
+            <li><a href="/member/signout_confirm">로그아웃</a></li>
+            <li><a href="/info/order-inquiry">주문조회</a></li>
+                <%
                 } else {
-            %>
-                <li><a href="/member/modify_form">정보수정</a></li>
-                <li><a href="/member/signout_confirm">로그아웃</a></li>
-                <li><a href="/info/order-inquiry">주문조회</a></li>
+                %>
+            <li><a href="/member/signup_form">회원가입</a></li>
+            <li><a href="/member/login">로그인</a></li>
             <%
-                }
+            }
             %>
-                <li><a href="/info/recent_page">최근본상품</a></li>        
-
-            <li class="cus_service"><a href="#none">고객센터 
-                <span class="material-symbols-outlined">
-                    keyboard_arrow_down
-                </span></a>
-                
-            </li>            
+            <li><a href="/info/recent_page">최근본상품</a></li>
+            <li class="cus_service">
+                <a href="#none">고객센터
+                    <span class="material-symbols-outlined">
+                keyboard_arrow_down
+            </span>
+                </a>
+            </li>
         </ul>
         <ul class="menu_bar">
             <li><a href="/announcement/list">공지사항</a></li>
