@@ -7,7 +7,8 @@
             <li onclick="showSection('detail', this)" class="active">Detail</li>
             <li onclick="showSection('review', this)">Review (<%= reviewCount %>)</li>
             <li onclick="showSection('qa', this)">Q&A (<%= qnaCount %>)</li>
-            <li onclick="showSection('info', this)">Info</li>
+            <li style="display: none;" onclick="showSection('info', this)">Info</li>
+
         </ul>
         
         <div id="detail" class="content-section active">

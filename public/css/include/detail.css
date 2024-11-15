@@ -17,9 +17,9 @@ li{
     margin-bottom:150px;
 }
 .section_wrap .bar{
-    padding :0 300px;
     border-bottom: 1px solid #ccc;
     height:70px;
+    padding : 0 400px;
 }
 .section_wrap .bar li{
     float:left;
