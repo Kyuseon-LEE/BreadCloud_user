@@ -6,7 +6,8 @@
     <%- include('../include/title.ejs') %>
     <link href="/css/info/shopping.css" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@100;200;300;400;500;600;700;800;900&family=Noto+Sans+KR:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="/js/product/review.js"></script>   
+    <script src="/js/product/review.js"></script>
+    <script src="/js/info/my_wish_list.js"></script> 
 </head>
 <body>
     
@@ -53,7 +54,7 @@
                                 </div>
                                 
                                 <div class="button_container">
-                                    <a href="#none" class="button1">관심상품</a>
+                                    <a href="#none" onclick="addToMyWishlist('<%= item.B_NO %>')" class="button1">관심상품</a>
                                     <a href="/info/order-selected?selectedItems=<%= item.B_NO %>" class="button2">주문하기</a>
                                 </div>
                             </div>
