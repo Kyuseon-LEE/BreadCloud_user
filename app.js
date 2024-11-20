@@ -133,9 +133,52 @@ io.on('connection', (socket) => {
   });
 
   // 메시지 이벤트 처리
-  socket.on('message', (msg) => {
+  socket.on('message', async (msg) => {
     const { chatRoomId, message, imageUrl, a_id } = msg;
-   
+
+
+    // 특정 채팅방으로 메시지 전송
+    io.to(chatRoomId).emit('chat message', {
+      message: message,
+      socketId: socket.id,
+      time: new Date().toLocaleString(),
+      imageUrl: imageUrl,
+      a_id: a_id
+    });
+
+    try {
+        // 방의 소켓 정보를 가져옴
+        const roomSockets = io.sockets.adapter.rooms.get(chatRoomId);
+        let isAdminPresent = false;
+
+        // 방에 관리자가 있는지 확인
+        if (roomSockets) {
+            for (let socketId of roomSockets) {
+                const userSocket = io.sockets.sockets.get(socketId);
+                if (userSocket.isAdmin) {
+                    isAdminPresent = true;
+                    break;
+                }
+            }
+        }
+
+        // 관리자가 없는 경우에만 봇 응답 생성
+        if (!isAdminPresent) {
+            const botResponse = await generateBotResponse(msg);
+            io.to(chatRoomId).emit('bot message', {
+                message: botResponse,
+            });
+        } else {
+            console.log("관리자가 방에 있으므로 봇 응답을 보내지 않습니다.");
+        }
+    } catch (error) {
+        console.error('봇 응답 생성 중 오류:', error);
+
+        // 에러 메시지를 클라이언트로 전송
+        io.to(chatRoomId).emit('bot message', {
+            message: '챗봇 응답 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.',
+        });
+    }
 
     // 관리자가 방에 없을 경우에만 count 알림 전송
     const roomSockets = io.sockets.adapter.rooms.get(chatRoomId);
@@ -160,16 +203,6 @@ io.on('connection', (socket) => {
       });
     }
 
-
-
-    // 특정 채팅방으로 메시지 전송
-    io.to(chatRoomId).emit('chat message', {
-      message: message,
-      socketId: socket.id,
-      time: new Date().toLocaleString(),
-      imageUrl: imageUrl,
-      a_id: a_id
-    });
   });
 
   // 사용자 연결 해제 처리
@@ -177,6 +210,36 @@ io.on('connection', (socket) => {
     console.log('클라이언트가 연결을 끊었습니다.');
   });
 });
+
+async function generateBotResponse(msg) {
+  let message = msg.message;
+  let chatRoomId = msg.chatRoomId;
+  let imageUrl = msg.imageUrl;
+  
+  if (!message.trim()) {
+    return '메시지를 입력하세요!';
+  }
+
+  const validMessage = /^[A-Za-z0-9가-힣\s!@#%^&*()_+={}\[\]:;,.?~<>|\\/-]+$/;
+  if (!validMessage.test(message)) {
+    return '특수기호나 숫자가 포함된 메시지는 정상적으로 처리되지 않을 수 있습니다. 다시 입력해 주세요.';
+  }
+  if(imageUrl) {
+    return '죄송합니다. 챗봇은 이미지를 인식하지 못합니다.관리자 연결을 기다려주세요.';
+  }
+
+  try {
+    // 서버로 메시지를 보내고 봇의 응답을 받는 비동기 처리
+    const res = await axios.post('http://localhost:3000/QnA/getBotMessage', { message, chatRoomId });
+    console.log("봇 메시지 가져오기 성공!", res.data.BOT_RES_MESSAGE);
+
+    return res.data.BOT_RES_MESSAGE; // 봇 응답 반환
+
+  } catch (err) {
+    console.log("봇 메시지 가져오기에 실패!", err);
+    return '챗봇 응답을 받는 데 실패했습니다. 다시 시도해 주세요.';
+  }
+}
 
 
 

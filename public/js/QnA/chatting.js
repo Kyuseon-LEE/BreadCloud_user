@@ -6,6 +6,7 @@ $(document).ready(function() {
         
     });
 
+
     // 채팅방에 참여 (채팅룸 ID 설정)
     function chatRoom() {
         console.log("[클라이언트] chatRoom()");
@@ -85,34 +86,41 @@ $(document).ready(function() {
             });
         });
     }
-
-    // 서버에서 메시지 수신
-    socket.on('chat message', (msg) => {
-        console.log("[클라이언트] 받은 메시지:", msg);
-
-        let userSocketId = socket.id;  // 자신의 소켓 ID
+    function renderMessage(msg, isUserMessage) {
         const chatContainer = $('#chat');
         const messageWrapper = $('<div>').addClass('message-wrapper');
-        const imageUrl = msg.imageUrl;
-
-        // 소켓 ID로 메시지 스타일 변경
-        const isUserMessage = msg.socketId === userSocketId;
-
         const messageDiv = $('<div>').addClass(isUserMessage ? 'user-message' : 'other-message');
         const messageContent = $('<div>').addClass('message').text(msg.message);
-        
-        if (imageUrl != null) {
-            const img = $('<img>').attr('src', imageUrl).addClass('message-img');
+    
+        if (msg.imageUrl) {
+            const img = $('<img>').attr('src', msg.imageUrl).addClass('message-img');
             img.on('click', function() {
-                $('#modalImage').attr('src', imageUrl);
+                $('#modalImage').attr('src', msg.imageUrl);
                 $('#imageModal').show();
             });
             messageContent.append(img);
         }
-
+    
         messageDiv.append(messageContent);
         messageWrapper.append(messageDiv);
         chatContainer.append(messageWrapper);
+    }
+
+    
+    // 서버에서 chat message 수신
+    socket.on('chat message', (msg) => {
+        console.log("[클라이언트] 받은 메시지:", msg);
+    
+        const isUserMessage = msg.socketId === socket.id; // 본인의 메시지 여부 확인
+        renderMessage(msg, isUserMessage);
+    });
+
+      // 서버에서 bot message 수신
+      socket.on('bot message', (botResponse) => {
+        console.log("bot message", botResponse);
+    
+        // bot message는 항상 'other-message'로 렌더링
+        renderMessage(botResponse, false);
     });
 
     // 이미지 첨부 시 미리보기 표시

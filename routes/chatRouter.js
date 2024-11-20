@@ -12,5 +12,6 @@ router.post('/selectMessage', CHAT_IMG_UPLOAD(), chatService.selectMessage);
 router.post('/checkCulomn', (req, res) => {
    chatService.checkCulomn(req, res);
 })
+router.post('/getBotMessage', CHAT_IMG_UPLOAD(), chatService.getBotMessage);
 
 module.exports = router;
