@@ -3,3 +3,5 @@
 /config/.env.prod
 /config/.env.local
 .env.email_info
+.env
+/config/passportConfigure.js
