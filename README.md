@@ -1,4 +1,4 @@
-# Node_moim_user - Node.js 백엔드
+# BreadCloud_USER - Node.js 백엔드
 Node.js를 활용하여 빵과 관련된 상품 판매 및 리뷰 서비스를 제공하는 웹 애플리케이션의 사용자 관련 기능을 담당하는 백엔드 서버입니다. .
 
 ##  사용 기술 스택
